@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.bak
+*.bak_*
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Environment variables & secrets (CRITICAL: Do not commit sensitive keys)
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+logs/
+*.log
+_tmp_*/
+*.tmp
+*.temp
+
+# Large scan workspaces & local data / media assets
+work_*_scan/
+hub/repository/
+hub/cache/
+hub/incoming/
+hub/logs/
+hub/quarantine/
+hub/_pushed_archive/
+
+# Editor / IDE directories
+.idea/
+.vscode/
+*.swp
+*.swo
+.workbuddy/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---- scripts/ 机器生成产物（2026-12-06 归档治理）----
+# 这些是脚本运行时产出的报告/扫描结果，每次执行都会变，不应入库。
+# 保留规则而非逐个文件名，避免后续同类文件再次污染工作区。
+scripts/*_report.json
+scripts/*_result.json
+scripts/full_scan_result.json
+scripts/*_details.json
+scripts/deprecated_broken_questions_list.json
+scripts/archive/tmp_out/
+scripts/*.bak
+scripts/*.bak_*

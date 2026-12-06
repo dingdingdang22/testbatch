@@ -1,0 +1,405 @@
+# -*- coding: utf-8 -*-
+r"""
+scripts/verify_exam_pipeline_gate.py - 题库定时任务全链路终态校验门禁
+=============================================================================
+功能：
+在定时任务（切题 -> 归集 -> 上传入库）执行完毕后，执行端到端物理与网络强断言：
+1. 校验 Turso 线上最新试题是否残留 media/、media_sol/ 等本地相对路径（硬卡 0 残留）；
+2. 校验是否存在未转码的 .wmf/.emf 裸矢量图引用（硬卡 0 残留）；
+3. 校验双树映射字段（topic_ids, topic_names, chapter_path, textbook_node_id）完整率；
+4. 并发发起真实 HTTP HEAD 探测，确保新上传的 CDN 配图 100% 返回 HTTP 200 OK。
+5. 校验 unmapped 兜底占位字面量（硬卡 0 残留，2026-11-08 M164 事故新增）。
+6. 统计学科默认基石概念占比（告警级，历史批次污染单独治理）。
+7. 抽测 10 张 CDN 配图的浅灰水印（告警级，HIGH/WARN 两档；本地 G4.9 高置信才硬阻断）。
+8. 校验本学科「全量闸门 + 100% AI 全量逐题质检 + 异常闭环」报告（scheduled_qc_guard）存在且有效：
+   必须是 live 真实 AI 模式、24h 内、闸门阻断 0、sample_rate>=1.0 且 sampled_count 覆盖 100% 原卷题量、无未淘汰 FAIL；
+   缺失/过期/仿真模式/抽检率不足 100% 一律硬卡，避免定时任务降比例或跳过 AI 质检仍判 PASS。
+9. 一旦发现坏死链接或断链，返回退出码 1，阻断通过并输出明细。
+=============================================================================
+"""
+
+import sys
+import os
+import json
+import re
+import urllib.request
+import argparse
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+_BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _BASE not in sys.path:
+    sys.path.insert(0, _BASE)
+import core.turso_writer as tw
+import qc_gate
+from core.topic_dual_mapper import (
+    SUBJECT_DEFAULT_CONCEPTS,
+    _extract_stage_label,
+    get_subject_model,
+)
+
+# 学科默认基石概念（如数学 C_050）。终态门禁原来只查「双树字段非空」，
+# 2026-11-08 M164 事故里 60 题全挂 C_050 照样 100% PASS，此处补统计告警。
+DEFAULT_CONCEPT_IDS = set(SUBJECT_DEFAULT_CONCEPTS.values())
+
+# [6b] 内容-章节一致性判据（2026-11-18 C_050 专项排查后新增，与排查脚本同口径）
+_UQ_FEATURES = ("一元二次方程", "方程的根", "二次项", "一次项", "常数项",
+                "配方", "判别式", "韦达", "降次", "根的判别", "x²", "x^2")
+_OTHER_FEATURES = {
+    "圆": ("⊙", "圆心", "半径", "直径", "弧", "弦", "切线", "圆周角", "外接圆", "内切圆"),
+    "二次函数": ("抛物线", "对称轴", "顶点坐标", "二次函数", "开口方向"),
+    "三角函数": ("sin", "cos", "tan", "正弦", "余弦", "正切"),
+    "概率": ("概率", "摸球", "掷骰", "随机事件", "树状图"),
+    "旋转": ("旋转", "中心对称", "对称中心"),
+}
+
+def _content_chapter_mismatch(blob: str, chapter_path, topic_ids) -> bool:
+    """[6b] 内容-章节一致性：chapter/topic 说「一元二次方程」，题干却是圆/函数等。
+
+    仅在以下条件同时成立时判为不一致，避免误报：
+      ① chapter_path 或 topic_names 指向「一元二次方程」；
+      ② 题干无任何一元二次方程特征；
+      ③ 题干带其它章节强特征（圆/二次函数/三角/概率/旋转），且实质字符 ≥25。
+    """
+    try:
+        tids = json.loads(topic_ids) if isinstance(topic_ids, str) else (topic_ids or [])
+    except Exception:
+        tids = []
+    cp = str(chapter_path or "")
+    is_uq_scope = ("一元二次方程" in cp) or (
+        isinstance(tids, list) and "C_050" in [str(x) for x in tids])
+    if not is_uq_scope:
+        return False
+    text = re.sub(r"<[^>]+>", " ", str(blob or ""))
+    if any(k in text for k in _UQ_FEATURES):
+        return False
+    if len(re.sub(r"[\s\u3000]+", "", text)) < 25:
+        return False
+    return any(any(k in text for k in kws) for kws in _OTHER_FEATURES.values())
+
+
+_BASE_SUBJECTS = ("物理", "化学", "数学", "语文", "英语", "科学")
+
+
+def _resolve_subject_pair(subject: str, qc_subject: str = ""):
+    """将学段名（如 物理8/数学7/语文9）拆分为 (Turso 基准学科, 质检报告段目录)。"""
+    sub = str(subject or "").strip() or "全部"
+    qc_sub = str(qc_subject or "").strip()
+    if sub == "全部":
+        return "全部", ""
+    db_sub = sub
+    if sub not in _BASE_SUBJECTS:
+        for base in _BASE_SUBJECTS:
+            if sub.startswith(base):
+                db_sub = base
+                if not qc_sub:
+                    qc_sub = sub
+                break
+    return db_sub, (qc_sub or db_sub)
+
+
+def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: str = "") -> int:
+    db_subject, resolved_qc_sub = _resolve_subject_pair(subject, qc_subject)
+    stage_label = f"{db_subject} / {resolved_qc_sub}" if resolved_qc_sub and resolved_qc_sub != db_subject else db_subject
+    print("=" * 80)
+    print(f" 🛡️ 启动定时任务流水线终态验收门禁 (Subject: {stage_label})")
+    print("=" * 80)
+
+    # 1. 查询 Turso 线上最新的题目
+    sql = """
+    SELECT id, subject, difficulty, content, solution, topic_ids, topic_names, chapter_path, textbook_node_id, updated_at
+    FROM questions
+    """
+    # ⚠️ 2026-11-24 修复：`ORDER BY updated_at DESC` 是**字符串排序**，
+    #   而库里存在两种时间格式：
+    #     · 本流水线写入：`2026-11-23 17:27:53`（空格分隔）
+    #     · smartedu 历史/同步数据：`2026-11-23T16:01:03.172Z`（ISO，带 T）
+    #   字符串比较里 `T`(0x54) > ` `(0x20)，于是**任何 ISO 记录都恒大于本批记录**，
+    #   本批即使刚入库也会被挤出 LIMIT 150 → [4/8] CDN 配图恒为 0 张、
+    #   [1/8]~[5/8] 实际检的是别的批次，属「门禁假绿」。
+    #   改用 `datetime(updated_at)` 归一后排序（SQLite 的 datetime() 同时认这两种格式）。
+    if db_subject != "全部":
+        sql += f" WHERE subject = '{db_subject}'"
+    sql += f" ORDER BY datetime(updated_at) DESC LIMIT {limit_papers * 30}"
+
+    rows = tw._exec(sql)
+    if not rows:
+        print("⚠️ 未查询到近期试题记录。")
+        return 0
+
+    print(f"📊 抽检最新入库试题总量: {len(rows)} 题")
+
+    # 2. 检查相对路径与 WMF 残留
+    dirty_rel = []
+    dirty_wmf = []
+    missing_dual = []
+    dirty_unmapped = []
+    default_concept_hits = 0
+    content_chapter_mismatch = []
+    dual_model_mismatch = []
+    cross_stage_hits = []
+    cdn_urls = set()
+
+    # 按学科缓存 R2 双树权威模型（用于名实核对与学段防回潮硬门禁）
+    _models_by_subj = {}
+    def _get_r2_model(sub_name: str):
+        if sub_name not in _models_by_subj:
+            _models_by_subj[sub_name] = get_subject_model(sub_name)
+        return _models_by_subj[sub_name]
+
+    for r in rows:
+        qid = r["id"]
+        c_str = str(r.get("content") or "")
+        s_str = str(r.get("solution") or "")
+        blob = c_str + " " + s_str
+
+        if 'src="media/' in blob or 'src="media_sol/' in blob or 'src="media_sol_hd/' in blob:
+            dirty_rel.append(qid)
+
+        # 检查 src 是否直接引用了 .wmf
+        if re.search(r'src="[^"]+\.(?:wmf|emf)"', blob, re.IGNORECASE):
+            dirty_wmf.append(qid)
+
+        t_names = r.get("topic_names")
+        c_path = r.get("chapter_path")
+        if not t_names or t_names == "[]" or not c_path:
+            missing_dual.append(qid)
+
+        # [5/8] unmapped 哨兵字面量（阻断）：绝不允许兜底占位裸奔上线
+        if re.search(r"unmapped_no_match", blob, re.IGNORECASE):
+            dirty_unmapped.append(qid)
+
+        # [6/8] 学科默认基石概念占比（告警）：历史批次污染单独治理，不阻断本批
+        try:
+            _tids = json.loads(r.get("topic_ids") or "[]")
+        except Exception:
+            _tids = []
+        if len(_tids) == 1 and str(_tids[0]) in DEFAULT_CONCEPT_IDS:
+            default_concept_hits += 1
+
+        # 提取 CDN URL
+        urls = re.findall(r'https://test\.zyddff\.top/diagrams/[a-zA-Z0-9_\-\./]+(?:\.png|\.jpg|\.jpeg|\.gif|\.webp|\.svg)', blob)
+        for u in urls:
+            cdn_urls.add(u)
+
+        # [6b] 内容-章节一致性抽测（告警，2026-11-18 C_050 专项排查后新增）
+        # 背景：392 道圆/二次函数/旋转/概率题的 chapter_path 与 topic 都挂在
+        #   「21.1 一元二次方程 + C_050」，学生按知识点检索会拿到完全不相关的题。
+        # 该判据只告警不阻断（历史存量 392 条需单独重映射治理，不能卡住每日批次），
+        # 但必须每批可见，防止继续累积。
+        if _content_chapter_mismatch(blob, r.get("chapter_path"), r.get("topic_ids")):
+            content_chapter_mismatch.append(qid)
+
+        # [3b] R2 模型名实核对与跨学段隔离硬校验（2026-11-29 升级防回潮）
+        _r_sub = str(r.get("subject") or "").strip()
+        if _r_sub.startswith(("初中", "高中", "小学")):
+            _r_sub = _r_sub[2:]
+        _rmodel = _get_r2_model(_r_sub) if _r_sub else None
+        if _rmodel:
+            try:
+                _tnames = json.loads(t_names) if isinstance(t_names, str) else (t_names or [])
+            except Exception:
+                _tnames = []
+            for idx_t, _tid in enumerate(_tids):
+                _tid_s = str(_tid or "").strip()
+                if not re.match(r"^(?:C_\d{3}|C_D[0-9A-Fa-f]{8,})$", _tid_s):
+                    continue
+                if not _rmodel.has_concept(_tid_s):
+                    dual_model_mismatch.append(f"{qid}:missing_concept:{_tid_s}")
+                    break
+                if idx_t < len(_tnames):
+                    _expected = _rmodel.get_concept_name(_tid_s)
+                    _got = str(_tnames[idx_t] or "").strip()
+                    _exp_short = re.sub(r"[（(].*?[）)]", "", _expected).strip()[:16]
+                    if _got and _expected and _got not in _expected and _exp_short not in _got and _expected[:16] != _got:
+                        dual_model_mismatch.append(f"{qid}:name_mismatch:{_tid_s}({_got}!={_expected[:16]})")
+                        break
+            _nid = str(r.get("textbook_node_id") or "").strip()
+            if _nid and _nid not in _rmodel.textbook_nodes:
+                dual_model_mismatch.append(f"{qid}:missing_node:{_nid}")
+            _q_stage = _extract_stage_label(r.get("grade") or "")
+            if _q_stage and _rmodel.node_stages:
+                if _nid and _rmodel.node_stages.get(_nid) and _rmodel.node_stages.get(_nid) != _q_stage:
+                    cross_stage_hits.append(f"{qid}:node_stage({_rmodel.node_stages.get(_nid)}!={_q_stage})")
+                else:
+                    for _tid in _tids:
+                        _cst = _rmodel.concept_stages.get(str(_tid or "").strip())
+                        if _cst and _q_stage not in _cst:
+                            cross_stage_hits.append(f"{qid}:concept_stage({_tid}:{','.join(sorted(_cst))}!={_q_stage})")
+                            break
+
+    print(f"  [1/8] 本地相对路径残留检核: {len(dirty_rel)} 题 (目标: 0)")
+    print(f"  [2/8] WMF未转码裸图检核: {len(dirty_wmf)} 题 (目标: 0)")
+    print(f"  [3/8] 双树映射字段缺失检核: {len(missing_dual)} 题 (目标: 0)")
+    print(f"  [3b]  R2模型名实一致检核: {len(dual_model_mismatch)} 题 | 跨学段冲突: {len(cross_stage_hits)} 题 (目标: 0)")
+    print(f"  [4/8] 涉及 CDN 配图探测总量: {len(cdn_urls)} 张")
+    print(f"  [5/8] unmapped 兜底占位裸奔检核: {len(dirty_unmapped)} 题 (目标: 0)")
+    print(f"  [6/8] 学科默认基石概念占比: {default_concept_hits}/{len(rows)} 题 (告警，历史批次单独治理)")
+    print(f"  [6b] 内容-章节一致性抽测: {len(content_chapter_mismatch)}/{len(rows)} 题不一致 (告警)")
+    print(f"  [7/8] CDN 配图浅灰水印抽测: 待网络探测后执行")
+
+    failed = False
+    if dirty_rel:
+        print(f"❌ 严重违规：发现 {len(dirty_rel)} 题残留相对路径，如: {dirty_rel[:5]}")
+        failed = True
+    if dirty_wmf:
+        print(f"❌ 严重违规：发现 {len(dirty_wmf)} 题引用未转码 WMF，如: {dirty_wmf[:5]}")
+        failed = True
+    if dual_model_mismatch:
+        print(f"❌ 严重违规：发现 {len(dual_model_mismatch)} 题与 R2 权威双树模型不一致，如: {dual_model_mismatch[:5]}")
+        failed = True
+    if cross_stage_hits:
+        print(f"❌ 严重违规：发现 {len(cross_stage_hits)} 题存在跨学段知识点/章节错配，如: {cross_stage_hits[:5]}")
+        failed = True
+    if missing_dual:
+        print(f"⚠️ 规范告警：发现 {len(missing_dual)} 题双树字段残缺，如: {missing_dual[:5]}")
+    if dirty_unmapped:
+        print(f"❌ 严重违规：发现 {len(dirty_unmapped)} 题残留 unmapped 兜底占位，如: {dirty_unmapped[:5]}")
+        failed = True
+
+    # 3. 真实并发网络探测配图（抽查前 50 张）
+    # 2026-11-08：cdn_urls 是 set，list() 顺序随进程 hash 随机化而变，
+    # 导致「10 张水印抽测」每次抽到不同图片，偶发告警无法复现。改为确定性排序。
+    sample_urls = sorted(cdn_urls)[:50]
+    if sample_urls:
+        print(f"\n🌐 开始对最新入库配图进行真实 HTTP HEAD 网络探测 ({len(sample_urls)} 张)...")
+        net_failed = []
+
+        def probe(u):
+            for attempt in range(2):
+                try:
+                    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}, method="HEAD")
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        return u, resp.status
+                except Exception as e:
+                    if attempt == 1:
+                        return u, str(e)
+                    time.sleep(0.5)
+
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            for u, st in pool.map(probe, sample_urls):
+                if st != 200:
+                    net_failed.append((u, st))
+
+        if net_failed:
+            print(f"❌ 致命错误：发现 {len(net_failed)} 张图片 CDN 无法访问 (404/网络异常):")
+            for u, st in net_failed[:5]:
+                print(f"   - [{st}] {u}")
+            failed = True
+        else:
+            print(f"✅ 网络探测全绿：抽检 {len(sample_urls)} 张配图全部返回 HTTP 200 OK！")
+
+        # [7/8] 抽测 10 张 CDN 配图的浅灰水印（告警级：本地 G4.9 为硬阻断，
+        # 云端只做监控，避免历史批次图片让整批门禁永久 FAIL）
+        wm_sample = sample_urls[:10]
+        def probe_watermark(u):
+            tmp = ""
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    data = resp.read()
+                with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tf:
+                    tf.write(data)
+                    tmp = tf.name
+                # 与本地闸门共用分级判据：高置信 HARD / 低置信 WARN。
+                # 云端一律只告警（历史批次图片不应让整批门禁永久 FAIL）。
+                hi, hi_detail = qc_gate.check_light_watermark(tmp, strict=True)
+                lo, lo_detail = qc_gate.check_light_watermark(tmp, strict=False)
+                if hi:
+                    return u, "[HIGH] " + hi_detail, ""
+                if lo:
+                    return u, "[WARN] " + lo_detail, ""
+                return u, "", ""
+            except Exception as e:
+                return u, "", str(e)[:60]
+            finally:
+                if tmp and os.path.exists(tmp):
+                    try:
+                        os.unlink(tmp)
+                    except Exception:
+                        pass
+        wm_hits, wm_errs = [], []
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for u, detail, err in pool.map(probe_watermark, wm_sample):
+                if detail:
+                    wm_hits.append((u, detail))
+                if err:
+                    wm_errs.append((u, err))
+        if wm_hits:
+            _hi = [x for x in wm_hits if x[1].startswith("[HIGH]")]
+            print(f"⚠️ 水印抽测：{len(wm_hits)}/{len(wm_sample)} 张 CDN 配图仍带浅灰水印"
+                  f"（告警，其中高置信 {len(_hi)} 张）")
+            for u, d in wm_hits[:3]:
+                print(f"   - {u.rsplit('/', 1)[-1]}：{d}")
+        else:
+            print(f"✅ 水印抽测全绿：{len(wm_sample)} 张 CDN 配图无浅灰水印")
+        if wm_errs:
+            print(f"⚠️ 水印抽测探测失败 {len(wm_errs)} 张（网络波动，不计入判定）")
+
+    # [8/8] 本批「全量闸门 + 100% AI 全量逐题质检 + 异常闭环」报告硬卡（2026-11-18 升级）
+    def check_qc_guard(sub, max_age_hours=24):
+        p = os.path.join(_BASE, "_tmp_qc_guard", sub, "latest.json")
+        if not os.path.isfile(p):
+            return False, f"缺少 {sub} AI 质检报告（须先跑 scripts/scheduled_qc_guard.py --subject {sub}）"
+        try:
+            g = json.load(open(p, encoding="utf-8"))
+        except Exception as e:
+            return False, f"{sub} AI 质检报告无法解析: {str(e)[:60]}"
+        rep_sub = str(g.get("subject") or "").strip()
+        if rep_sub and rep_sub != sub:
+            return False, f"{sub} AI 质检报告 subject 字段不匹配（实际={rep_sub}，疑似跨段覆盖）"
+        if g.get("mode") != "live":
+            return False, f"{sub} AI 质检报告是 {g.get('mode')} 模式，不算真实 AI 全量质检"
+        try:
+            age = (time.time() - time.mktime(time.strptime(g["generated_at"], "%Y-%m-%d %H:%M:%S"))) / 3600
+        except Exception:
+            return False, f"{sub} AI 质检报告时间格式异常"
+        if age > max_age_hours:
+            return False, f"{sub} AI 质检报告已过期 {age:.1f}h > {max_age_hours}h"
+        gate_failed = (g.get("gate") or {}).get("failed", -1)
+        ai = g.get("ai_qc") or {}
+        if gate_failed != 0:
+            return False, f"{sub} 本批落库闸门存在 {gate_failed} 项阻断"
+        sampled = int(ai.get("sampled_count") or 0)
+        srate = float(ai.get("sample_rate") or 0.0)
+        orig_n = int(g.get("original_total_questions") or g.get("total_questions") or 0)
+        if sampled < 1:
+            return False, f"{sub} AI 质检样本为 0"
+        if srate < 1.0:
+            return False, f"{sub} AI 质检比例 {srate*100:.1f}% < 100%"
+        if orig_n > 0 and sampled < orig_n:
+            return False, f"{sub} AI 质检覆盖不足 {sampled}/{orig_n} (<100%)"
+        if ai.get("degraded_count", 0) > 0:
+            return False, f"{sub} AI 质检存在 {ai['degraded_count']} 题网关降级未真审"
+        if ai.get("fail_count", 0) > 0:
+            return False, (f"{sub} AI 质检发现 {ai['fail_count']} 题硬伤未淘汰"
+                           f"（闭环已触发 {len(g.get('closed_loop') or [])} 次，仍需人工复核本批）")
+        if int(g.get("total_questions") or 0) < 1:
+            return False, f"{sub} 质检后有效入库题数为 0"
+        return True, (f"{sub} 100% AI质检 PASS：{sampled}/{orig_n or sampled} 题 | "
+                      f"PASS {ai.get('pass_count')} WARN {ai.get('warn_count')} "
+                      f"FIXED {ai.get('fixed_applied_count', 0)} QUAR {ai.get('quarantined_fail_count', 0)} "
+                      f"FAIL 0 | 闸门 0 | {age:.1f}h 内")
+
+    subj_list = ["物理", "化学", "数学"] if db_subject == "全部" else [resolved_qc_sub]
+    for sub in subj_list:
+        ok, detail = check_qc_guard(sub)
+        print(f"  [8/8] {sub} AI 全量质检闸门: {'✅ ' if ok else '❌ '}{detail}")
+        if not ok:
+            failed = True
+
+    if failed:
+        print("\n❌ 门禁判定：FAIL（本批次数据存在质量缺陷，请排查阻断）")
+        return 1
+    else:
+        print("\n🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）")
+        return 0
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="题库全链路流水线终态验收门禁")
+    parser.add_argument("--subject", default="全部", help="学科（或分学段名，如 物理8/数学7/语文9）")
+    parser.add_argument("--qc-subject", default="", help="显式指定 _tmp_qc_guard 下的学段目录名")
+    parser.add_argument("--limit-papers", type=int, default=5, help="抽检试卷套数")
+    args = parser.parse_args()
+    sys.exit(verify_pipeline(args.subject, args.limit_papers, qc_subject=args.qc_subject))

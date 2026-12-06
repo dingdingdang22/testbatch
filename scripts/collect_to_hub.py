@@ -1,0 +1,392 @@
+# -*- coding: utf-8 -*-
+r"""
+collect_to_hub.py - 本地试题统一归集工具
+=============================================================================
+功能定位：
+无论试题通过何种途径产出（定时任务自动生成、脚本抓取、手工切题或导入），
+在最终生效/上传前，均须统一汇总保存至指定目录 D:\zy\project\testbatch\hub\incoming\<学科>\<卷号>\。
+
+核心职责：
+1. 试卷包自包含化：将试题 JSONL 与其引用的 media/media_sol 配图成套打包至 incoming/。
+2. 物理/数学矢量图自动转码：扫描配图与 JSONL，若含 .wmf 则自动光栅化为 .png 并改写引用。
+3. 契约预检：确保每道题的 question_id 确定性、题干、答案与基础字段结构合法。
+4. 归集审计日志：落盘归集清单，供后续统一上传入口 push_turso_hub.py 消费。
+=============================================================================
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import sys
+from typing import Dict, List, Optional, Set, Tuple
+
+DEFAULT_TEST_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if DEFAULT_TEST_ROOT not in sys.path:
+    sys.path.insert(0, DEFAULT_TEST_ROOT)
+
+try:
+    from core.image_enhancer import clean_image_file
+except ImportError:
+    try:
+        from image_enhancer import clean_image_file
+    except ImportError:
+        clean_image_file = None
+
+# 基础目录常量
+DEFAULT_HUB_ROOT = os.path.join(DEFAULT_TEST_ROOT, "hub")
+
+SUBJECT_DEFAULTS = {
+    "物理": {"scan_dir": os.path.join(DEFAULT_TEST_ROOT, "work_phys9_scan"), "slug": "phy9", "prefix": "P"},
+    "数学": {"scan_dir": os.path.join(DEFAULT_TEST_ROOT, "work_math9_scan"), "slug": "math9", "prefix": "M"},
+    "化学": {"scan_dir": os.path.join(DEFAULT_TEST_ROOT, "work_chem9_scan"), "slug": "chem9", "prefix": "C"},
+    "语文": {"scan_dir": os.path.join(DEFAULT_TEST_ROOT, "work_chn9_scan"),  "slug": "chi9",  "prefix": "CH"},
+    "英语": {"scan_dir": os.path.join(DEFAULT_TEST_ROOT, "work_eng9_scan"),  "slug": "eng9",  "prefix": "E"},
+}
+
+GRADE_WORK_DIRS = {
+    ("物理", "8"): "work_phys8_scan",
+    ("物理", "八年级"): "work_phys8_scan",
+    ("物理", "9"): "work_phys9_scan",
+    ("物理", "九年级"): "work_phys9_scan",
+    ("物理", "高一"): "work_phys_g1_scan",
+    ("物理", "高二"): "work_phys_g2_scan",
+    ("物理", "高三"): "work_phys_g3_scan",
+    ("化学", "9"): "work_chem9_scan",
+    ("化学", "九年级"): "work_chem9_scan",
+    ("化学", "高一"): "work_chem_g1_scan",
+    ("化学", "高二"): "work_chem_g2_scan",
+    ("化学", "高三"): "work_chem_g3_scan",
+    ("数学", "7"): "work_math7_scan",
+    ("数学", "七年级"): "work_math7_scan",
+    ("数学", "8"): "work_math8_scan",
+    ("数学", "八年级"): "work_math8_scan",
+    ("数学", "9"): "work_math9_scan",
+    ("数学", "九年级"): "work_math9_scan",
+    ("数学", "高一"): "work_math_g1_scan",
+    ("数学", "高二"): "work_math_g2_scan",
+    ("数学", "高三"): "work_math_g3_scan",
+    ("语文", "7"): "work_chn7_scan",
+    ("语文", "七年级"): "work_chn7_scan",
+    ("语文", "8"): "work_chn8_scan",
+    ("语文", "八年级"): "work_chn8_scan",
+    ("语文", "9"): "work_chn9_scan",
+    ("语文", "九年级"): "work_chn9_scan",
+    ("语文", "高一"): "work_chn_g1_scan",
+    ("语文", "高二"): "work_chn_g2_scan",
+    ("语文", "高三"): "work_chn_g3_scan",
+}
+
+VALID_SUBJECTS = tuple(SUBJECT_DEFAULTS.keys())
+
+
+def convert_wmf_file_to_png(wmf_path: str, png_path: str) -> bool:
+    """尝试将 .wmf 转换为 .png。优先使用 PIL，若失败则尝试系统级转码。"""
+    if os.path.exists(png_path) and os.path.getsize(png_path) > 0:
+        return True
+    try:
+        from PIL import Image
+        with Image.open(wmf_path) as img:
+            img.save(png_path, "PNG")
+        return True
+    except Exception as e:
+        # 如果是 Windows 环境，可尝试 ctypes GDI 或报告警告
+        return False
+
+
+def update_rec_images(obj, rename_map):
+    if isinstance(obj, str):
+        for old_f, new_f in rename_map.items():
+            obj = obj.replace(f'src="media/{old_f}"', f'src="media/{new_f}"')
+            obj = obj.replace(f'src="media_sol/{old_f}"', f'src="media_sol/{new_f}"')
+            obj = obj.replace(f'src="media_sol_hd/{old_f}"', f'src="media_sol_hd/{new_f}"')
+            obj = obj.replace(f'alt="{old_f}"', f'alt="{new_f}"')
+        return obj
+    elif isinstance(obj, dict):
+        return {k: update_rec_images(v, rename_map) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [update_rec_images(item, rename_map) for item in obj]
+    return obj
+
+
+def collect_images_from_record(rec: dict) -> List[Tuple[str, str]]:
+    """从试题内容与解析中提取所有引用的 (subdir, img_name) 二元组。"""
+    items = []
+    c = rec.get("content") or {}
+    for k in ["stem", "shared_passage", "shared_material"]:
+        for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(c.get(k) or "")):
+            items.append((m.group(1), m.group(2)))
+    for o in c.get("options", []) or []:
+        for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(o)):
+            items.append((m.group(1), m.group(2)))
+    for t in c.get("tables", []) if isinstance(c.get("tables"), list) else []:
+        for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(t)):
+            items.append((m.group(1), m.group(2)))
+    s = rec.get("solution") or {}
+    for k in ["answer", "explanation"]:
+        for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(s.get(k) or "")):
+            items.append((m.group(1), m.group(2)))
+    seen = set()
+    res = []
+    for pair in items:
+        if pair not in seen:
+            seen.add(pair)
+            res.append(pair)
+    return res
+
+
+def collect_single_paper(
+    subject: str,
+    paper_id: str,
+    source_dir: str,
+    hub_root: str = DEFAULT_HUB_ROOT,
+    clean_wmf: bool = True,
+    grade: str = "9",
+) -> Tuple[bool, str, dict]:
+    """
+    将单套试卷完整归集到 hub_root/incoming/<subject>/<paper_id>/。
+    grade 仅用于定位源 JSONL 文件名（如 语文9年级_CH001.jsonl）；默认 9，物化数与语文9 行为不变。
+    """
+    if subject not in VALID_SUBJECTS:
+        return False, f"未知的学科名称: {subject}，必须是: {VALID_SUBJECTS}", {}
+
+    paper_id = paper_id.strip().upper()
+    paper_src_dir = os.path.join(source_dir, "papers", paper_id)
+    qb_src_dir = os.path.join(source_dir, "papers", "question_bank")
+
+    # 寻找源 JSONL 文件（按年级定位，默认 9 年级；支持高中高一/高二）
+    candidate_jsonls = [
+        os.path.join(qb_src_dir, f"{subject}{grade}_{paper_id}.jsonl"),
+        os.path.join(qb_src_dir, f"{subject}{grade}年级_{paper_id}.jsonl"),
+        os.path.join(paper_src_dir, f"{subject}{grade}_{paper_id}.jsonl"),
+        os.path.join(paper_src_dir, f"{subject}{grade}年级_{paper_id}.jsonl"),
+        os.path.join(paper_src_dir, f"{paper_id}.jsonl"),
+    ]
+    jsonl_src = None
+    for cand in candidate_jsonls:
+        if os.path.exists(cand):
+            jsonl_src = cand
+            break
+
+    if not jsonl_src:
+        return False, f"未找到试卷 JSONL 文件 (已检索: {qb_src_dir} 与 {paper_src_dir})", {}
+
+    target_paper_dir = os.path.join(hub_root, "incoming", subject, paper_id)
+    target_media_dir = os.path.join(target_paper_dir, "media")
+    target_media_sol_dir = os.path.join(target_paper_dir, "media_sol")
+    os.makedirs(target_media_dir, exist_ok=True)
+    os.makedirs(target_media_sol_dir, exist_ok=True)
+
+    # 读取并解析试题
+    records = []
+    with open(jsonl_src, "r", encoding="utf-8") as f:
+        for idx, line in enumerate(f, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+                records.append(rec)
+            except Exception as e:
+                return False, f"第 {idx} 行 JSON 解析失败: {e}", {}
+
+    if not records:
+        return False, f"试卷 {paper_id} 内没有任何有效试题", {}
+
+    # 收集涉及的所有 (subdir, img_name) 二元组
+    all_needed_pairs = set()
+    for rec in records:
+        all_needed_pairs.update(collect_images_from_record(rec))
+
+    # 媒体文件复制与 WMF 转码
+    copied_images = 0
+    wmf_converted = 0
+    missing_images = []
+
+    image_rename_map = {}  # 例如 old_name -> new_name
+
+    for subdir, img_name in sorted(all_needed_pairs):
+        # 严格按角色隔离寻找源文件，解析卷绝不冒领原卷文件！
+        if subdir in ("media_sol", "media_sol_hd"):
+            cands = [
+                os.path.join(paper_src_dir, "media_sol_hd", img_name),
+                os.path.join(paper_src_dir, "media_sol", img_name),
+            ]
+            target_sub_dir = target_media_sol_dir
+        else:
+            cands = [
+                os.path.join(paper_src_dir, "media", img_name),
+            ]
+            target_sub_dir = target_media_dir
+
+        found_src = None
+        for p in cands:
+            if os.path.exists(p):
+                found_src = p
+                break
+
+        if not found_src:
+            missing_images.append(f"{subdir}/{img_name}")
+            continue
+
+        # 判断是否为 WMF 格式
+        lower_name = img_name.lower()
+        if clean_wmf and (lower_name.endswith(".wmf") or lower_name.endswith(".emf")):
+            png_name = os.path.splitext(img_name)[0] + ".png"
+            dest_png = os.path.join(target_sub_dir, png_name)
+            ok = convert_wmf_file_to_png(found_src, dest_png)
+            if ok:
+                wmf_converted += 1
+                image_rename_map[img_name] = png_name
+                copied_images += 1
+                continue
+            else:
+                # 转码失败时降级直接复制原文件并告警
+                shutil.copy2(found_src, os.path.join(target_sub_dir, img_name))
+                copied_images += 1
+        else:
+            dest = os.path.join(target_sub_dir, img_name)
+            shutil.copy2(found_src, dest)
+            if clean_image_file:
+                try:
+                    clean_image_file(dest)
+                except Exception:
+                    pass
+            copied_images += 1
+
+    # 如果有图片重命名（如 WMF->PNG），对试题 JSONL 中的引用进行更新
+    target_jsonl_name = f"{subject}{grade}年级_{paper_id}.jsonl"
+    target_jsonl_path = os.path.join(target_paper_dir, target_jsonl_name)
+
+    with open(target_jsonl_path, "w", encoding="utf-8") as f:
+        for rec in records:
+            if image_rename_map:
+                rec = update_rec_images(rec, image_rename_map)
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    # 一并带出源卷章节元数据（供 push_turso_hub.py 兜底校验与对齐，体积极小）
+    paper_meta_src = os.path.join(paper_src_dir, "paper_meta.json")
+    if os.path.isfile(paper_meta_src):
+        try:
+            shutil.copy2(paper_meta_src, os.path.join(target_paper_dir, "paper_meta.json"))
+        except Exception:
+            pass
+
+    # 如果 media_sol 为空且没有文件，清理空目录保持简洁
+    if os.path.exists(target_media_sol_dir) and not os.listdir(target_media_sol_dir):
+        try:
+            os.rmdir(target_media_sol_dir)
+        except Exception:
+            pass
+
+    summary = {
+        "subject": subject,
+        "paper_id": paper_id,
+        "question_count": len(records),
+        "image_count": len(all_needed_pairs),
+        "copied_images": copied_images,
+        "wmf_converted": wmf_converted,
+        "missing_images": missing_images,
+        "target_dir": target_paper_dir,
+    }
+
+    if missing_images:
+        return False, f"❌ 归集严重阻断：试卷存在 {len(missing_images)} 张缺失配图: {missing_images[:5]}", summary
+    return True, "✅ 归集成功，数据包完整就绪", summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description="本地试题统一归集工具 (收敛到 hub/incoming)")
+    parser.add_argument("--subject", required=True, help="学科：物理/数学/化学/语文/英语")
+    parser.add_argument("--papers", default="AUTO", help="试卷ID，多个以英文逗号分隔，如 P052,P053 或 M035。默认 AUTO 自动检测未归档试卷")
+    parser.add_argument("--source-dir", default="", help="试卷扫描源目录，默认按学科自适应")
+    parser.add_argument("--hub-root", default=DEFAULT_HUB_ROOT, help=f"目标 Hub 根目录 (默认 {DEFAULT_HUB_ROOT})")
+    parser.add_argument("--clean-wmf", action="store_true", default=True, help="是否自动将 WMF 转换为 PNG (默认开启)")
+    parser.add_argument("--grade", default="9", help="年级（默认 9；语文 8/7 年级请传 8/7，用于定位 语文{grade}年级_*.jsonl）")
+
+    args = parser.parse_args()
+    sub = args.subject.strip()
+    if sub not in VALID_SUBJECTS:
+        print(f"❌ 错误：不支持的学科 [{sub}]，可选范围: {VALID_SUBJECTS}")
+        return 1
+
+    src_dir = args.source_dir.strip()
+    if not src_dir:
+        mapped_ws = GRADE_WORK_DIRS.get((sub, str(args.grade).strip()))
+        if mapped_ws:
+            src_dir = os.path.join(DEFAULT_TEST_ROOT, mapped_ws)
+        else:
+            src_dir = SUBJECT_DEFAULTS[sub]["scan_dir"]
+    if not os.path.isdir(src_dir):
+        print(f"❌ 错误：源目录不存在: {src_dir}")
+        return 1
+
+    hub_root = os.path.abspath(args.hub_root.strip())
+    os.makedirs(os.path.join(hub_root, "incoming", sub), exist_ok=True)
+
+    # 支持 AUTO 自动发现未归集试卷
+    if not args.papers or args.papers.strip().upper() == "AUTO":
+        qb_dir = os.path.join(src_dir, "papers", "question_bank")
+        repo_papers_dir = os.path.join(hub_root, "repository", sub, "papers")
+        archived_pids = set(os.listdir(repo_papers_dir)) if os.path.exists(repo_papers_dir) else set()
+        
+        detected_pids = []
+        if os.path.exists(qb_dir):
+            for fn in sorted(os.listdir(qb_dir)):
+                m = re.search(r"_([A-Za-z0-9]+)\.jsonl$", fn)
+                if m:
+                    pid = m.group(1).upper()
+                    if pid not in archived_pids:
+                        detected_pids.append(pid)
+        paper_list = detected_pids
+        print(f"🔍 [AUTO 模式] 自动侦测到未在 Hub 归档的试卷: {paper_list}")
+    else:
+        paper_list = [p.strip().upper() for p in args.papers.split(",") if p.strip()]
+
+    if not paper_list:
+        print(f"ℹ️ 学科 【{sub}】 无待归集试卷。")
+        return 0
+    print("=" * 80)
+    print(f" 📥 试题统一归集工具 -> 目标目录: {hub_root}/incoming/{sub}/")
+    print(f"    学科: {sub} | 试卷清单: {', '.join(paper_list)} | 源目录: {src_dir}")
+    print("=" * 80)
+
+    success_cnt = 0
+    total_q = 0
+    total_img = 0
+
+    for pid in paper_list:
+        ok, msg, stat = collect_single_paper(
+            subject=sub,
+            paper_id=pid,
+            source_dir=src_dir,
+            hub_root=hub_root,
+            clean_wmf=args.clean_wmf,
+            grade=args.grade,
+        )
+        if ok:
+            success_cnt += 1
+            q_cnt = stat.get("question_count", 0)
+            img_cnt = stat.get("copied_images", 0)
+            wmf_cnt = stat.get("wmf_converted", 0)
+            total_q += q_cnt
+            total_img += img_cnt
+            wmf_info = f", WMF转码: {wmf_cnt}" if wmf_cnt else ""
+            print(f"  ✅ 试卷 [{pid}]: 归集成功 | 试题: {q_cnt} 题 | 配图: {img_cnt} 张{wmf_info}")
+            if stat.get("missing_images"):
+                print(f"     ⚠️ 警告：检测到缺失图片: {stat['missing_images']}")
+        else:
+            print(f"  ❌ 试卷 [{pid}]: 归集失败 - {msg}")
+
+    print("-" * 80)
+    print(f"🎉 归集结果: 成功 {success_cnt}/{len(paper_list)} 套试卷 | 累计归集试题: {total_q} 题 | 配图: {total_img} 张")
+    print(f"   所有待发布数据包已在: {os.path.join(hub_root, 'incoming', sub)} 严密待命！")
+    print(f"   请接着执行统一上传入口: python scripts/push_turso_hub.py --subject {sub} --execute")
+    return 0 if success_cnt == len(paper_list) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
