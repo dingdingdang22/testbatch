@@ -22,8 +22,18 @@ python convert_wmf_to_png.py --dir D:/zy/project/testbatch/work_eng9_scan --scal
 # 转换后自动重写 HTML 与 JSONL 里的 media 引用
 python convert_wmf_to_png.py --dir D:/zy/project/testbatch/work_eng9_scan --rewrite
 ```
+
+修复记录
+--------
+- 2.1.0 (2026-12-06):
+  * 现象：部分历史 WMF/EMF 几何图被渲染为 9901x9028 等近万像素 1px 细线巨图，前端缩略后线条几乎全白不可见。
+  * 根因：.emf 分支无脑乘 scale 放大且无尺寸上限；历史已落盘 PNG 仅检查 >=2800px 未拦截 1500~2799px 极细线淡图。
+  * 修法：.emf 分支增加最大边长 2000px 上限（超限先按需加粗细线再 LANCZOS 缩放到 1600px）；convert_dir 补充 1500px+ 且暗像素占比 <0.3% 的极细线淡图自愈判定。
+  * 影响面：convert_wmf_to_png.py 全量 WMF/EMF 转换流程。
 """
 from __future__ import annotations
+
+__version__ = "2.1.0"
 
 import argparse
 import hashlib
@@ -36,7 +46,7 @@ import sys
 from typing import Dict, List, Tuple
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageFilter
 except ImportError:                                        # pragma: no cover
     print("需要 Pillow：pip install Pillow")
     raise
@@ -207,9 +217,26 @@ def wmf_to_png(src: str, dst: str, scale: int = 6) -> Tuple[bool, str]:
                 w, h = im.size
                 if w <= 0 or h <= 0:
                     return False, "EMF 尺寸为 0"
-                big = im.convert("RGB").resize((w * scale, h * scale), Image.LANCZOS)
+                rgb = im.convert("RGB")
+                tw, th = w * scale, h * scale
+                if max(tw, th) > 2000:
+                    # 防止大画布 EMF 放大后产生近万像素 1px 细线巨图
+                    import numpy as np
+                    arr = np.array(rgb.convert("L"))
+                    dark_ratio = float((arr < 200).mean())
+                    ratio = 1600.0 / max(w, h) if max(w, h) > 2000 else 1600.0 / max(tw, th)
+                    if max(w, h) > 2000:
+                        if dark_ratio < 0.005:
+                            # 原图已是超大图且细线极淡：先形态学加粗再下采样
+                            k_size = max(3, min(15, int(round(max(w, h) / 1600.0)) * 2 + 1))
+                            rgb = rgb.filter(ImageFilter.MinFilter(k_size))
+                        big = rgb.resize((max(1, int(w * ratio)), max(1, int(h * ratio))), Image.LANCZOS)
+                    else:
+                        big = rgb.resize((max(1, int(tw * ratio)), max(1, int(th * ratio))), Image.LANCZOS)
+                else:
+                    big = rgb.resize((tw, th), Image.LANCZOS)
             big.save(dst, "PNG", optimize=True)
-            return True, f"emf-gdi {w}x{h} → {w * scale}x{h * scale}"
+            return True, f"emf-gdi {w}x{h} → {big.width}x{big.height}"
         except Exception as e:                             # noqa: BLE001
             return False, f"{type(e).__name__}: {e}"
 
@@ -332,6 +359,12 @@ def convert_dir(root: str, scale: int = 6, dry_run: bool = False,
                                 if _min_l >= 250:
                                     # ★ 2026-11-26 全白无前景像素废图自愈
                                     is_junk = True
+                                elif max(ex.width, ex.height) >= 1500:
+                                    import numpy as np
+                                    _arr = np.array(ex.convert("L"))
+                                    if float((_arr < 200).mean()) < 0.003:
+                                        # ★ 2026-12-06 1500px+ 极细线淡图（缩略后不可见）自愈
+                                        is_junk = True
                                 elif force:
                                     sh = _sharpness(ex)
                                     if sh < MIN_SHARPNESS:

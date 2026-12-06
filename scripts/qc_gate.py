@@ -38,8 +38,18 @@ rep = qc_gate.gate_file(fp, papers_root, subject=subject, grade=grade)
 if rep.failed:
     raise SystemExit(f"落库质检未通过（{rep.failed} 项阻断），已中止入库")
 ```
+
+修复记录
+--------
+- 2.1.0 (2026-12-06):
+  * 现象：9901x9028 1px 细线巨图在前端缩略后线条消失不可见。
+  * 根因：check_image 仅校验文件存在/非空/扩展名，未校验畸形巨图(>=2800px)与极细线淡图(>=1500px 且暗像素 <0.3%)。
+  * 修法：在 check_image 中阻断 >=2800px 畸形巨图、>=1500px 极细线淡图及大图纯白废图。
+  * 影响面：G4 本地配图健康度闸门。
 """
 from __future__ import annotations
+
+__version__ = "2.1.0"
 
 import argparse
 import json
@@ -1083,6 +1093,19 @@ def check_image(path: str) -> Tuple[bool, str]:
             from PIL import Image
             with Image.open(path) as im:
                 w, h = im.size
+                # ★ 2026-12-06 阻断畸形巨图与极细线不可见废图（如 9901x9028 1px 细线图）
+                if max(w, h) >= 2800:
+                    ok, reason = False, f"图片尺寸异常过大 ({w}x{h} >= 2800px)，细线缩略后不可见"
+                elif w * h >= 10000:
+                    gray = im.convert("L")
+                    min_l, _ = gray.getextrema()
+                    if min_l >= 250:
+                        ok, reason = False, f"纯白空白废图 ({w}x{h}, min_l={min_l})"
+                    elif max(w, h) >= 1500:
+                        import numpy as np
+                        dark_ratio = float((np.array(gray) < 200).mean())
+                        if dark_ratio < 0.003:
+                            ok, reason = False, f"超大图极细线不可见 ({w}x{h}, dark={dark_ratio:.3%})"
             # 注意：**不能用尺寸判水印**。实测数学卷里 14×36 的图是题目表格里的
             # 数字碎片（真实内容），按尺寸一刀切会误伤 39+ 道题。
             # 水印改由「跨题重复使用」特征在文件级判定（见 check_file_reuse）。
