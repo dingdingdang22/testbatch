@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-ai_random_qc_engine.py - 基于本地 AI 的试题全量质检与异常自进化闭环引擎 (v2.1.0)
+ai_random_qc_engine.py - 基于本地 AI 的试题全量质检与异常自进化闭环引擎 (v2.2.0)
 =============================================================================
 核心功能规范：
 1. 质检覆盖率 (Full 100% QC Coverage):
@@ -20,11 +20,16 @@ ai_random_qc_engine.py - 基于本地 AI 的试题全量质检与异常自进化
    - 一旦质检发现缺陷 (FAIL 或包含 BLOCKER 缺陷)：
      * 自动分析根因，注入活跃负样本库 (active_negative_bank.json)；
      * 触发全库历史试题排查与根因修复/淘汰闭环。
+
+修复记录：
+- v2.2.0 (2026-12-06):
+  * 现象：源卷错印重复项（「任选两个…a²-1，a²-1，a²-2a+1」）与开放性解答题误标 fill_blank 漏过质检进入客观诊断池。
+  * 修法：静态守卫新增 DUPLICATE_CANDIDATE_IN_STEM 与 Q_TYPE_MISCLASSIFIED（无填空槽开放解答误标 fill_blank）；Prompt 补充源卷待选重复与题型错配硬拦规则。
 =============================================================================
 """
 from __future__ import annotations
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 import argparse
 import copy
@@ -740,6 +745,7 @@ class TeacherPerspectiveAuditor:
 ## 2. 学科专项校验
 - **数学/物理**：
   - 检查 LaTeX 公式是否完整（如分式、根号、积分、矢量箭头、上下标是否丢失或变成乱码，如 `R===15Ω`、`由I=可得`）。
+  - 检查题干是否存在源卷错印/不可读缺陷：如「从下列 N 个代数式/条件中任选…」列表出现重复项（如 `a²-1，a²-1，a²-2a+1`），或题干末尾残留未切分的大题标题（如 `\n四、`、`\n五、`），或开放性解答/作图/证明题被错标为 `fill_blank` 填空题（`question_type` 错配）。存在源卷错印重复或题干读不通时必须置 `is_pass: false`（`root_cause: SOURCE_FACT_ERROR` / `Q_TYPE_MISCLASSIFIED`）。
   - 检查图片占位符 `{{{{IMG_xxx}}}}` 是否与题干描述一致（如题干提到“如图1所示”，必须有对应的图片占位符；若某图片占位符实为页眉横线、装订线或防盗水印，请从数组中剔除）。
   - 注意兼容性约定：标注为「行内公式贴片(qb-inline-formula)」的 `{{{{IMG_xxx}}}}` 属于本项目合法行内公式图，不可仅因“看不到图内算式符号”就直接判定残缺；仅有文本断句残迹（如「已知，」「且，」）或关键几何/电路整图缺失时才判缺陷。
 - **化学**：
@@ -1086,6 +1092,47 @@ class TeacherPerspectiveAuditor:
                     root_cause="ANSWER_MISSING_BLOCKER",
                     suggested_fix="从解析中提取有效结论写入 solution.answer；若解析无结论则淘汰或待人工补录"
                 ))
+
+        # 检查题干待选枚举重复（如「任选两个：a²-1，a²-1，a²-2a+1」）与开放解答误标 fill_blank
+        if not is_compound:
+            _dup_m = re.search(
+                r"(?:下列|下面|给出|从以下)[^\n。！？]{0,40}?(?:任选|选取|选择|选出)[^\n。！？:：．.]{0,30}[：:．.\s]\s*([^\n。！？]{4,120})",
+                stem_plain,
+            )
+            if _dup_m:
+                _seg = re.split(r"，\s*(?:然后|再|并|试|求|请|使|令)|[。；;]", _dup_m.group(1))[0]
+                _parts = [re.sub(r"\s+", "", _x).replace("﹣", "-").replace("−", "-").strip() for _x in re.split(r"[，,、]", _seg)]
+                _parts = [_p for _p in _parts if _p]
+                if 2 <= len(_parts) <= 8:
+                    _seen = set()
+                    for _p in _parts:
+                        if len(_p) < 2 or re.fullmatch(r"\d+", _p):
+                            continue
+                        if _p in _seen:
+                            defects.append(TeacherDefect(
+                                dimension="READABILITY",
+                                severity=SEVERITY_BLOCKER,
+                                target_field="content.stem",
+                                evidence=f"题干待选列表存在重复项 {_p!r}（{_parts}），源卷疑似错印导致读不通",
+                                root_cause="DUPLICATE_CANDIDATE_IN_STEM",
+                                suggested_fix="核对原卷或淘汰该错印题目，严禁将重复待选列表题入库"
+                            ))
+                            break
+                        _seen.add(_p)
+
+            if q_type in ("fill_blank", "word_filling") and not re.search(r"_{2,}|（\s*）|\(\s*\)|\[blank", stem_plain, re.I):
+                if re.search(
+                    r"(?:任选.{0,8}(?:两|三|一)个.{0,24}(?:构造|化简|代入|求值)|自选一个.{0,12}(?:数|值).{0,10}(?:代入)?求值|画出.{1,20}(?:关于|绕|对称|旋转|图形|图象)|求证\s*[：:]|请用.{1,15}(?:知识|方法|原理)(?:求出|证明|说明))",
+                    stem_plain,
+                ):
+                    defects.append(TeacherDefect(
+                        dimension="LOGIC_RIGOR",
+                        severity=SEVERITY_BLOCKER,
+                        target_field="q_type",
+                        evidence=f"开放性解答/自选求值/作图/证明题无填空槽却被标为 {q_type}",
+                        root_cause="Q_TYPE_MISCLASSIFIED",
+                        suggested_fix="识别无关键词大题头（如「三、（本大题…）」）并正确归类为 short_answer，严禁按 fill_blank 入库"
+                    ))
 
         # 检查是否残留未转义 Word EQ 域源码
         try:
