@@ -15,6 +15,14 @@ push_turso_hub.py - 本地题库唯一指定官方上传入口
    并同步增量刷新本地权威镜像。
 
 变更记录：
+  v1.2.0（2026-12-07 · R21）复合题 sub_questions 配图未 CDN 化。
+    症状：语文阅读/综合性学习等复合题的子题 stem 仍为 <img src="media/imageN.png">，入库后学生端子题配图裂图；
+          终态门禁 [1/8]「本地相对路径残留」只扫顶层 content/solution 字段，恒报 0，属假绿。
+    根因：collect_images_from_record() 与 to_turso_record() 均未遍历 sub_questions，
+          子题内的 <?img> 既不收集上传也不重写路径，原样透传入库。
+    修法：新增 iter_sub_texts()；两函数均补 sub_questions（stem/options/answer/analysis/explanation）；
+          「改写后仍残留相对路径」硬断言因 content 含 sub_questions 而自然覆盖到子题。
+    影响面：线上存量 38 题（全为语文）已被探针锁定，待原位修复。
   v1.1.0（2026-12-03 · R17）归档与审计日志增加「本卷确有记录入库」前置判定。
     症状：批次 20261203 物理段首轮 push 在审计日志处 KeyError: 'PEX075' 崩掉（exit=6），
           而 Turso 其实已写入 37 题；同时被 R2 SSL 抖动阻断的 PEX075/PEX076/PEX095
@@ -232,6 +240,29 @@ def save_hub_cache(hub_root: str):
             print(f"[WARN] 保存 Hub 缓存失败: {e}")
 
 
+def iter_sub_texts(sub_list) -> List[str]:
+    """R21（2026-12-07）：遍历复合题 sub_questions 内所有可能承载 <img> 的文本字段。
+
+    旧实现只处理顶层 content/solution 字段，子题（stem/answer/analysis/solution/options）
+    里的 <img src="media/..."> 既不收集也不改写 → 相对路径原样入库、学生端子题配图裂图，
+    且终态门禁 [1/8] 只扫顶层字段，检不出该残留（实测线上 38 题受影响）。
+    """
+    out: List[str] = []
+    if not isinstance(sub_list, list):
+        return out
+    for s in sub_list:
+        if not isinstance(s, dict):
+            continue
+        for k in ("stem", "answer", "analysis", "explanation"):
+            v = s.get(k)
+            if isinstance(v, str) and v:
+                out.append(v)
+        for o in s.get("options") or []:
+            if isinstance(o, str) and o:
+                out.append(o)
+    return out
+
+
 def collect_images_from_record(rec: dict) -> List[Tuple[str, str]]:
     """提取试题内容与解析中的所有 (subdir, img_name) 媒体引用二元组。"""
     items = []
@@ -244,6 +275,10 @@ def collect_images_from_record(rec: dict) -> List[Tuple[str, str]]:
             items.append((m.group(1), m.group(2)))
     for t in c.get("tables", []) if isinstance(c.get("tables"), list) else []:
         for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(t)):
+            items.append((m.group(1), m.group(2)))
+    # R21：复合题子题内的配图引用（语文阅读/综合性学习为主）
+    for st in iter_sub_texts(c.get("sub_questions")):
+        for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', st):
             items.append((m.group(1), m.group(2)))
     s = rec.get("solution") or {}
     for k in ["answer", "explanation"]:
@@ -354,6 +389,27 @@ def to_turso_record(subject: str, rec: dict, url_map: Dict[str, str], url_list: 
     for k in ("shared_material", "shared_passage"):
         if isinstance(content.get(k), str):
             content[k] = clean_ad_text(rewrite_qid_scoped_urls(rewrite_text(content[k], url_map), qid))
+    # R21（2026-12-07）：复合题 sub_questions 逐字段 CDN 改写。
+    #   旧实现只改顶层字段，子题 stem/options/answer/analysis 内的 <img src="media/...">
+    #   原样入库 → 学生端子题配图裂图（线上实测 38 题，含本批 Q_CHN8_411EED23EF）。
+    #   ★ 子题答案/解析内容一律不改语义，仅做路径重写与广告清理。
+    if isinstance(content.get("sub_questions"), list):
+        new_subs = []
+        for s in content["sub_questions"]:
+            if not isinstance(s, dict):
+                new_subs.append(s)
+                continue
+            ns = dict(s)
+            for k in ("stem", "answer", "analysis", "explanation"):
+                if isinstance(ns.get(k), str):
+                    ns[k] = rewrite_qid_scoped_urls(rewrite_text(ns[k], url_map), qid)
+            if isinstance(ns.get("options"), list):
+                ns["options"] = [
+                    rewrite_qid_scoped_urls(rewrite_text(str(o), url_map), qid) if isinstance(o, str) else o
+                    for o in ns["options"]
+                ]
+            new_subs.append(ns)
+        content["sub_questions"] = new_subs
     if isinstance(content.get("assets"), list):
         for a in content["assets"]:
             if isinstance(a, dict) and "url" in a:
