@@ -34,7 +34,8 @@ import argparse
 import subprocess
 from datetime import datetime, timedelta
 
-__version__ = "2.0.1"   # 2026-12-04：has_pending_todo 增加「源卷实体不存在且全盘同名检索为空 -> 计入 SKIPPED_EMPTY」判别（防网盘删档后每日假红 FAILED）
+__version__ = "2.0.2"   # 2026-12-06：run_step 注入 QB_WORK_DIR=cwd，根治解析器迁出 scripts/ 后物理段全卷 make_jsonl 读错 papers/ 的路径脱钩
+#                         2.0.1  2026-12-04：has_pending_todo 增加「源卷实体不存在且全盘同名检索为空 -> 计入 SKIPPED_EMPTY」判别（防网盘删档后每日假红 FAILED）
 #                         2.0.0  2026-12-03：全学科全学段(物理9/8/高一~三、化学9/高一~三、数学9/8/7/高一~三、语文9/8/7/高一~三)表驱动统一编排 + 空学段自动安全跳过(SKIPPED_EMPTY)
 #                         1.9.3  2026-12-02：新增 化学高一 / 化学高二 两个高中化学段（复用 化学 subject 入库与聚合报告）
 #                         1.9.2  2026-11-27：成功终态清除历史 error，杜绝 state DONE 仍挂「qc_guard apply failed」的假失败（含预览页/--status）
@@ -214,7 +215,7 @@ def _save(batch, st):
                 pass
 
 
-def env_for():
+def env_for(cwd=None):
     e = os.environ.copy()
     e["AI_QC_PROVIDER"] = os.environ.get("AI_QC_PROVIDER") or "agent_session"
     e["PYTHONIOENCODING"] = "utf-8"
@@ -224,6 +225,21 @@ def env_for():
     if e.get("PYTHONPATH"):
         py_paths.append(e["PYTHONPATH"])
     e["PYTHONPATH"] = os.pathsep.join(py_paths)
+    # ★ v2.0.2（2026-12-06 批次 20261207 物理段全卷误淘汰实证）：
+    #   现象：物理段 10 套候选卷 build_papers/make_html 全部 rc=0（questions=18~37），
+    #         但 make_jsonl 全挂 FileNotFoundError: 'D:\zy\project\testbatch\scripts\papers\PEX00X\orig_stream.json'，
+    #         整段 0 卷 -> status=FAILED(rc=3)。
+    #   根因：解析器已于本日迁至 <root>/scripts/，而 make_html/make_jsonl 的
+    #         WORK = os.environ.get("QB_WORK_DIR") or <脚本自身目录>。
+    #         旧口径下脚本就住在 work_phys9_scan/ 里，"自身目录" 恰好等于工作区；
+    #         迁移后 scripts/ 被当成了工作区，papers/ 与实际工作区脱钩。
+    #         即「脚本位置」与「工作区」耦合未完全解除（ws_proxy 只在代理路径设变量）。
+    #   修法：run_step 按子进程 cwd（= 学段工作区）注入 QB_WORK_DIR，使两条入口
+    #         （直跑 work_*_scan 全量脚本 / ws_proxy 薄壳）语义一致。
+    #   影响面：只补一个「此前必然错」的路径变量；仅当 cwd 确实是学段工作区
+    #         （含 papers/ 子目录）时注入，BASE 级工具调用（replenish 等）行为不变。
+    if cwd and os.path.isdir(os.path.join(cwd, "papers")):
+        e["QB_WORK_DIR"] = os.path.abspath(cwd)
     return e
 
 
@@ -234,7 +250,7 @@ def run_step(batch, stage, name, argv, cwd, timeout=STEP_TIMEOUT):
     rec = {"name": name, "cmd": " ".join(argv), "cwd": cwd}
     try:
         r = subprocess.run(
-            [PY] + argv, cwd=cwd, env=env_for(),
+            [PY] + argv, cwd=cwd, env=env_for(cwd),
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", errors="replace",
             timeout=timeout,
