@@ -36,6 +36,8 @@ except ImportError:
     except ImportError:
         clean_image_file = None
 
+from core.subject_norm import canonical_subject
+
 # 基础目录常量
 DEFAULT_HUB_ROOT = os.path.join(DEFAULT_TEST_ROOT, "hub")
 
@@ -182,6 +184,7 @@ def collect_single_paper(
 
     # 读取并解析试题
     records = []
+    normalized_subject_cnt = 0
     with open(jsonl_src, "r", encoding="utf-8") as f:
         for idx, line in enumerate(f, 1):
             line = line.strip()
@@ -189,9 +192,18 @@ def collect_single_paper(
                 continue
             try:
                 rec = json.loads(line)
+                rec_sub = str(rec.get("subject") or "").strip()
+                if rec_sub != subject:
+                    if canonical_subject(rec_sub) == subject:
+                        rec["subject"] = subject
+                        normalized_subject_cnt += 1
+                    else:
+                        return False, f"第 {idx} 行跨学科污染: rec.subject={rec_sub!r} != {subject!r}", {}
                 records.append(rec)
             except Exception as e:
                 return False, f"第 {idx} 行 JSON 解析失败: {e}", {}
+    if normalized_subject_cnt:
+        print(f"  ⚠️ 归集纠偏 [{paper_id}]: {normalized_subject_cnt} 题历史带学段后缀 subject 已归一化为 {subject!r}")
 
     if not records:
         return False, f"试卷 {paper_id} 内没有任何有效试题", {}

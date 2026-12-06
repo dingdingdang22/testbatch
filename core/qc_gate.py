@@ -44,10 +44,15 @@ if rep.failed:
   * 根因：缺少「待选集合重复项」阻断闸门（G8.14）与「开放性解答/作图/证明题误标 fill_blank」阻断闸门（G7.6）。
   * 修法：新增 G8.14 与 G7.6 纳入 BLOCKING（并与 scripts/qc_gate.py 同步）。
   * 影响面：qc_gate.py 全部学科入库质检。
+- 2.3.0 (2026-12-07):
+  * 现象：数学7/数学8 等带学段后缀的学科名（如「数学7」「数学8」）流入 JSONL 与 Turso，在前端学科筛选出现脏选项。
+  * 根因：G10 仅比对 rec.subject == 传入 subject，未强制校验 subject 必须是标准基础学科。
+  * 修法：G10 新增标准基础学科白名单（CANONICAL_SUBJECTS）硬校验，并将传入 subject 归一化为标准学科后比对（与 scripts/qc_gate.py 同步）。
+  * 影响面：G10 元数据闸门（只拦非标准学科名，零误伤标准学科）。
 """
 from __future__ import annotations
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 
 import argparse
 import json
@@ -69,6 +74,20 @@ except Exception:  # pragma: no cover - 模块缺失时降级为不阻断，但�
     _g16 = None
 
 # ── 枚举白名单 ────────────────────────────────────────────────────────────
+CANONICAL_SUBJECTS = ("物理", "数学", "化学", "语文", "英语", "科学")
+try:
+    from core.subject_norm import canonical_subject as _canonical_subject
+except Exception:
+    _STAGE_SUBJ_RE = re.compile(
+        r"^(?:初中|高中|小学)?(物理|数学|化学|语文|英语|科学)(?:[789]|[七八九]年级|初[一二三]|高[一二三])?$"
+    )
+    def _canonical_subject(raw: str) -> str:
+        s = str(raw or "").strip()
+        if not s or s in CANONICAL_SUBJECTS:
+            return s
+        m = _STAGE_SUBJ_RE.match(s)
+        return m.group(1) if m else s
+
 VALID_DIFF = ("易", "较易", "中", "较难", "难")
 VALID_QTYPE = (
     "single_choice", "multiple_choice", "fill_blank", "short_answer",
@@ -1913,14 +1932,18 @@ def gate_file(jsonl_path: str, subject: str = "", grade: str = "",
             else:
                 seen.add(qid)
 
-            if subject and rec.get("subject") != subject:
-                rep.hit("G10", where, f"subject 不符：{rec.get('subject')!r} ≠ {subject!r}")
+            rec_sub = str(rec.get("subject") or "").strip()
+            expected_sub = _canonical_subject(subject) if subject else ""
+            if not rec_sub or rec_sub not in CANONICAL_SUBJECTS:
+                rep.hit("G10", where, f"subject 非标准基础学科：{rec.get('subject')!r}（严禁携带年级/学段后缀，应属于 {CANONICAL_SUBJECTS}）")
+            elif expected_sub and rec_sub != expected_sub:
+                rep.hit("G10", where, f"subject 不符：{rec.get('subject')!r} ≠ {expected_sub!r}")
             if grade and str(rec.get("grade")) != grade:
                 rep.hit("G10", where, f"grade 不符：{rec.get('grade')!r} ≠ {grade!r}")
 
             rec_pid = (rec.get("_provenance") or {}).get("paper") or pid
             rec_media_dir = os.path.join(papers_root, rec_pid) if (rec_pid and papers_root) else media_dir
-            check_record(rec, rec_media_dir, where, rep, phase=phase, subject=subject)
+            check_record(rec, rec_media_dir, where, rep, phase=phase, subject=expected_sub or subject)
             # G12 答案自洽（英语专用）：需读 answer + explanation 跨字段比对
             check_answer_consistency(rec, where, rep)
 

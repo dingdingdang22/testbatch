@@ -33,9 +33,16 @@
         `<root>/scripts/`，文件不存在才回退旧的 `work_*_scan` 布局。
   影响面：零行为变化。物理9段 333 卷 + 物理8段 16 卷全量 parse_solution
         answer/full 逐槽位差异均为 0；ws_proxy 代理链路实跑通过。
+
+2026-12-07 v1.9.2（R34 学科名强制归一化为标准基础学科）：
+  现象：R30 将 QB_SUBJECT 直接作为学段键透传（如「数学7」「数学8」），
+        导致数学7/8生成记录的 subject 字段写入「数学7」「数学8」并污染 Turso。
+  修法：引入 core.subject_norm.canonical_subject / CANONICAL_SUBJECTS，
+        强约束 _QB_SUBJECT 永远归一化为标准基础学科名（如「数学」），
+        非标准学科名直接报错阻断，彻底杜绝学段后缀流入 JSONL 与 qc_gate。
 """
 import os, re, json, hashlib, sys
-__version__ = "1.9.1"# ★ 2026-12-06 v1.9.1：与 make_html 同步脱离位置耦合。
+__version__ = "1.9.2"# ★ 2026-12-07 v1.9.2：强约束 _QB_SUBJECT 为标准基础学科名。
 #   本文件已迁到 scripts/ 下共用，工作区必须由 QB_WORK_DIR 显式指定。
 _SELF_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = (os.path.dirname(_SELF_DIR) if os.path.basename(_SELF_DIR).lower() == "scripts"
@@ -60,9 +67,13 @@ from core.blank_render import mark_blanks
 #   「物理」写死，数学8/7 段因此把数学题映射到物理知识点树（G3.3 27 项实证：
 #   数学卷出现「机械运动」「功和机械能」「质量与密度」）。
 # R30d：`_QB_DOMAIN` = 学科名（知识点树用），`_QB_SUBJECT` = 学段键（JSONL/G10 用）。
-_QB_SUBJECT = os.environ.get("QB_SUBJECT") or "物理"
-# 学段键形如「数学8」「物理高一」；纯学科键（数学/物理/化学）本身即学科名。
-_QB_DOMAIN = re.sub(r"(8|7|高一|高二|高三)$", "", _QB_SUBJECT) or _QB_SUBJECT
+from core.subject_norm import CANONICAL_SUBJECTS, canonical_subject
+# ★ 2026-12-07 R34：QB_SUBJECT 一律强制归一化为标准基础学科名（默认「物理」）。
+_RAW_QB_SUBJECT = os.environ.get("QB_SUBJECT") or "物理"
+_QB_SUBJECT = canonical_subject(_RAW_QB_SUBJECT)
+if _QB_SUBJECT not in CANONICAL_SUBJECTS:
+    raise ValueError(f"非法 QB_SUBJECT={_RAW_QB_SUBJECT!r}（归一化={_QB_SUBJECT!r}），必须是 {CANONICAL_SUBJECTS}")
+_QB_DOMAIN = _QB_SUBJECT
 DUAL_MAPPER = TopicDualMapper(_QB_DOMAIN)
 
 _QB_GRADE = os.environ.get("QB_GRADE") or "九年级"

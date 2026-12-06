@@ -15,6 +15,10 @@ push_turso_hub.py - 本地题库唯一指定官方上传入口
    并同步增量刷新本地权威镜像。
 
 变更记录：
+  v1.2.1（2026-12-07 · R34）入库学科名强约束拦截（防数学7/数学8等学段键入库）。
+    症状：数学7/8 切题阶段误将「数学7」「数学8」写入 JSONL subject 并顺畅入库 Turso。
+    修法：validate_single_question 与 to_turso_record 强制校验 subject 必须属于
+          VALID_SUBJECTS 且与目标学科完全一致，否则阻断并隔离至 quarantine。
   v1.2.0（2026-12-07 · R21）复合题 sub_questions 配图未 CDN 化。
     症状：语文阅读/综合性学习等复合题的子题 stem 仍为 <img src="media/imageN.png">，入库后学生端子题配图裂图；
           终态门禁 [1/8]「本地相对路径残留」只扫顶层 content/solution 字段，恒报 0，属假绿。
@@ -320,6 +324,11 @@ def rewrite_qid_scoped_urls(text: str, qid: str) -> str:
 
 
 def to_turso_record(subject: str, rec: dict, url_map: Dict[str, str], url_list: List[str]) -> dict:
+    if subject not in VALID_SUBJECTS:
+        raise ValueError(f"非法入库目标学科: {subject!r}，必须属于 {VALID_SUBJECTS}")
+    rec_sub = str(rec.get("subject") or "").strip()
+    if rec_sub != subject:
+        raise ValueError(f"拒绝入库非标准或跨学科记录 {rec.get('question_id')}: subject={rec_sub!r} != {subject!r}")
     ensure_record_dual_mapping(subject, rec)
     qid = str(rec.get("question_id") or rec.get("id") or "")
     content = dict(rec.get("content") or {})
@@ -451,6 +460,9 @@ def to_turso_record(subject: str, rec: dict, url_map: Dict[str, str], url_list: 
 def validate_single_question(subject: str, rec: dict, paper_dir: str) -> List[str]:
     """单题质检门禁。"""
     reasons = []
+    rec_sub = str(rec.get("subject") or "").strip()
+    if subject not in VALID_SUBJECTS or rec_sub not in VALID_SUBJECTS or rec_sub != subject:
+        reasons.append(f"G10:invalid_or_mismatched_subject={rec_sub!r}!=expected:{subject!r}")
     content = rec.get("content") or {}
     # 复合大题（嵌套 material + sub_questions，如语文阅读题）：答案落在 sub_questions 内，
     # 顶层 answer 本就为空，跳过 G1 顶层答案必填校验（数理化及语文平铺题仍为普通单题，不受影响）。

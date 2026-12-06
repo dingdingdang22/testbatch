@@ -20,13 +20,12 @@ r"""逐题检疫（quarantine gate）：坏题剔除、好题保留、全链路�
          --grade 九年级 --batch 20261117 --min-rows 5
 
 退出码：0 隔离成功（或本就无缺陷） / 2 无法隔离（原文件已回滚）
-修复记录 2026-12-07 R32（批次 20261207 数学8 Finalize 实证）：
-  现象：qc_apply 报 quarantine_by_qids 失败「M8078 隔离后复检有 24 项阻断，全批已回滚」，
-        AI FAIL 题无法剔除、Finalize 卡 BLOCKED_QC。
-  根因：本模块 3 处 sub = clean_subject(subject) 把「数学8」折叠成「数学」，
-        而 JSONL 行 subject 是「数学8」 → qc_gate G10 把每一行都判 subject 不符。
-  修法：sub = subject（学段键透传），与 scheduled_qc_guard.run_gate 的 R31 同口径。
-  影响面：只影响隔离/修复阶段的闸门复检口径，不改任何题目判定阈值。
+修复记录 2026-12-07 R34（根治数学7/8学科名污染，纠正 R32 口径）：
+  现象：R32 为迁就 R30 错将「数学8」写入 JSONL 的行为，移除了 clean_subject 折叠，
+        导致数学7/8 携带学段后缀流入 qc_gate 与 Turso。
+  根因：JSONL 行 subject 必须且只能是标准基础学科名（数学/物理/化学/语文/英语/科学）。
+  修法：恢复 sub = clean_subject(subject)（委托 core.subject_norm.canonical_subject），
+        qc_gate 一律按标准基础学科校验；gaps 台账与 quarantine ledger 仍按学段键隔离。
 """
 import os
 import re
@@ -41,8 +40,9 @@ if _BASE not in sys.path:
     sys.path.insert(0, _BASE)
 import qc_gate
 from core.master_sync import sync_master_jsonl
+from core.subject_norm import canonical_subject
 
-__version__ = "1.2.1"   # 2026-12-07 R32：subject 一律透传学段键（数学8/数学7），禁再 clean_subject 折叠成学科名，否则 qc_gate G10 全行误杀
+__version__ = "1.2.2"   # 2026-12-07 R34：恢复 clean_subject 归一化（qc_gate 强制标准基础学科，gaps/ledger 仍按学段键隔离）
 
 OUT_ROOT = r"D:\zy\project\scheduled-outputs\question-bank\quarantine"
 # 卷级/文件级闸门不能靠「剔某一行」修复；G8 断号由 gap_allow 白名单处理
@@ -50,11 +50,7 @@ NON_ROW_GATES = {"G8", "G9"}
 
 
 def clean_subject(subject):
-    s = str(subject)
-    for base in ("语文", "化学", "物理", "数学"):
-        if s.startswith(base):
-            return base
-    return subject
+    return canonical_subject(subject)
 
 
 def out_dir(batch):
@@ -148,9 +144,7 @@ def _numbers(rec):
 
 def quarantine_by_gate(fp, subject, grade, batch, min_rows=5):
     """静态闸门逐行隔离。返回 {ok, mode, kept, removed, gates, reason}。"""
-    # ★ 2026-12-07 R32：G10 要求「JSONL 行 subject == 传入 subject」，
-    #   必须用学段键（数学8/数学7），不能折叠成学科名（数学）。
-    sub = subject
+    sub = clean_subject(subject)
     rows = _load(fp)
     rep = qc_gate.gate_file(fp, subject=sub, grade=grade)
     if rep.failed == 0:
@@ -240,9 +234,7 @@ def apply_ai_fixes(fps, fixed_map, subject, grade, batch):
     """把通过契约与闸门单题复检的 AI 修复记录安全落盘（先备份，文件级闸门恶化则单卷回滚）。"""
     if not fixed_map:
         return {"ok": True, "applied_qids": [], "rejected_files": []}
-    # ★ 2026-12-07 R32：G10 要求「JSONL 行 subject == 传入 subject」，
-    #   必须用学段键（数学8/数学7），不能折叠成学科名（数学）。
-    sub = subject
+    sub = clean_subject(subject)
     prev_gaps = load_gaps(subject, batch)
     applied_qids, rejected_files = [], []
     entries = []
@@ -297,9 +289,7 @@ def apply_ai_fixes(fps, fixed_map, subject, grade, batch):
 
 def quarantine_by_qids(fps, qids, subject, grade, batch, min_rows=0):
     """AI 质检 FAIL 题隔离（可跨多卷）；允许单卷全题淘汰退场，但整批至少保留 1 题。"""
-    # ★ 2026-12-07 R32：G10 要求「JSONL 行 subject == 传入 subject」，
-    #   必须用学段键（数学8/数学7），不能折叠成学科名（数学）。
-    sub = subject
+    sub = clean_subject(subject)
     qids = set(str(x) for x in qids)
     existing_fps = [p for p in fps if os.path.isfile(p)]
     plans, gaps_map = [], {}

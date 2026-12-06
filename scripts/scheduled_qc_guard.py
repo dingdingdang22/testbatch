@@ -35,6 +35,7 @@ os.chdir(ROOT)
 import qc_gate
 import ai_random_qc_engine as aqe
 import quarantine_gate as qg
+from core.subject_norm import canonical_subject
 
 OUT = os.path.join(ROOT, "_tmp_qc_guard")
 SESSION_QC_OUT = os.path.join(
@@ -81,10 +82,9 @@ def find_papers(subject, papers_arg, limit=5):
 
 def run_gate(subject, fps, grade="九年级", batch=""):
     detail, failed, rows = [], 0, 0
-    # ★ 2026-12-07 R31：G10 要求「JSONL 行 subject == 传入 subject」，
-    #   必须用学段键（数学8/数学7），不能折叠成学科名（数学）。
-    #   实测 M8078：subject="数学8" → failed=0；subject="数学" → failed=24（全 G10）。
-    clean_sub = subject
+    # ★ 2026-12-07 R34：JSONL 的 subject 永远是标准基础学科名（如「数学」），
+    #   G10 校验必须传入折叠后的标准学科名；而 gaps 台账与 _tmp_qc_guard 目录仍按学段键隔离。
+    clean_sub = canonical_subject(subject)
     gaps_map = qg.load_gaps(subject, batch) if batch else {}
     for fp in fps:
         gap_allow = set(gaps_map.get(os.path.basename(fp), []))

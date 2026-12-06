@@ -46,6 +46,7 @@ from core.topic_dual_mapper import (
     _extract_stage_label,
     get_subject_model,
 )
+from core.subject_norm import CANONICAL_SUBJECTS, is_canonical_subject
 
 # 学科默认基石概念（如数学 C_050）。终态门禁原来只查「双树字段非空」，
 # 2026-11-08 M164 事故里 60 题全挂 C_050 照样 100% PASS，此处补统计告警。
@@ -182,9 +183,13 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
 
     dirty_rel_cur, dirty_rel_legacy = [], []
     dirty_wmf_cur, dirty_wmf_legacy = [], []
+    dirty_non_canonical_sub = []
 
     for r in rows:
         qid = r["id"]
+        _raw_sub = str(r.get("subject") or "").strip()
+        if not is_canonical_subject(_raw_sub) or (db_subject != "全部" and _raw_sub != db_subject):
+            dirty_non_canonical_sub.append(f"{qid}:{_raw_sub!r}")
         c_str = str(r.get("content") or "")
         s_str = str(r.get("solution") or "")
         blob = c_str + " " + s_str
@@ -274,6 +279,7 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
     print(f"  [5/8] unmapped 兜底占位裸奔检核: {len(dirty_unmapped)} 题 (目标: 0)")
     print(f"  [6/8] 学科默认基石概念占比: {default_concept_hits}/{len(rows)} 题 (告警，历史批次单独治理)")
     print(f"  [6b] 内容-章节一致性抽测: {len(content_chapter_mismatch)}/{len(rows)} 题不一致 (告警)")
+    print(f"  [6c] 标准基础学科名一致性核验: {len(dirty_non_canonical_sub)} 题违规 (目标: 0)")
     print(f"  [7/8] CDN 配图浅灰水印抽测: 待网络探测后执行")
 
     failed = False
@@ -312,6 +318,9 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         print(f"⚠️ 规范告警：发现 {len(missing_dual)} 题双树字段残缺，如: {missing_dual[:5]}")
     if dirty_unmapped:
         print(f"❌ 严重违规：发现 {len(dirty_unmapped)} 题残留 unmapped 兜底占位，如: {dirty_unmapped[:5]}")
+        failed = True
+    if dirty_non_canonical_sub:
+        print(f"❌ 严重违规：发现 {len(dirty_non_canonical_sub)} 题 subject 非标准基础学科（疑带学段后缀），如: {dirty_non_canonical_sub[:5]}")
         failed = True
 
     # 3. 真实并发网络探测配图（抽查前 50 张）

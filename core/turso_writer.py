@@ -20,6 +20,11 @@ import time
 import urllib.request
 import urllib.error
 
+try:
+    from core.subject_norm import CANONICAL_SUBJECTS, is_canonical_subject
+except ImportError:
+    from subject_norm import CANONICAL_SUBJECTS, is_canonical_subject
+
 # 安全加载 .env（从当前工程根目录读取 .env）
 _CANDIDATE_ENVS = [
     os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"),
@@ -169,9 +174,15 @@ def _to_row(q):
     topic_ids = q.get("topic_ids") or []
     topic_names = q.get("topic_names") or []
     mapping_score = q.get("mapping_score")
+    subj = str(q.get("subject", "") or "").strip()
+    if not is_canonical_subject(subj):
+        raise ValueError(
+            f"禁止写入非标准基础学科到 Turso questions 表: id={q.get('id') or q.get('question_id')!r}, "
+            f"subject={subj!r}（仅允许 {CANONICAL_SUBJECTS}）"
+        )
     return [
         q.get("id") or q.get("question_id", ""),                        # ?1  id
-        q.get("subject", ""),                                            # ?2  subject
+        subj,                                                            # ?2  subject
         q.get("grade", ""),                                              # ?3  grade
         q.get("domain", ""),                                             # ?4  domain
         q.get("q_type", ""),                                             # ?5  q_type
