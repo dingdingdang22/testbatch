@@ -1,0 +1,68 @@
+{
+ "schema": "formula_qc_regression/v1",
+ "batch": "20261201",
+ "note": "批次 20261201 数学段确认的 5 道缺陷题（归档卷已剔除）。此处保存最小合成反例：每条都能被对应判据正确检出。灵敏度自检读取本文件，若某判据检不出自己的反例，说明该判据失效，不得用于宣称题目合格。",
+ "cases": [
+  {
+   "qid": "SYN_OPTION_MERGED",
+   "origin": "Q_MATH9_D29C0958E5 (M192#5)",
+   "defect": "OPTION_MERGED",
+   "judge": "F2 选项数",
+   "synthetic": {
+    "q_type": "single_choice",
+    "options_count": 2,
+    "answer": "D",
+    "expect_fired": "选项数"
+   }
+  },
+  {
+   "qid": "SYN_ANSWER_MISALIGNED_PICK",
+   "origin": "Q_MATH9_DD491FE4AA (M285 拓展提高#1)",
+   "defect": "ANSWER_MISALIGNED",
+   "judge": "文字层探针（故选X vs 答案）",
+   "synthetic": {
+    "q_type": "single_choice",
+    "options_count": 4,
+    "answer": "B",
+    "analysis_pick": "D",
+    "expect_fired": "ANSWER_VS_PICK"
+   }
+  },
+  {
+   "qid": "SYN_ANSWER_MISALIGNED_LETTER",
+   "origin": "Q_MATH9_11C582C7B3 (M285 拓展提高#5)",
+   "defect": "ANSWER_MISALIGNED",
+   "judge": "文字层探针（解答题答案为孤立字母）",
+   "synthetic": {
+    "q_type": "short_answer",
+    "answer": "B",
+    "expect_fired": "LETTER_ANSWER_FOR_FILL"
+   }
+  },
+  {
+   "qid": "SYN_ANSWER_MISALIGNED_PICK2",
+   "origin": "Q_MATH9_6E970954EA (M285 体验中考#2)",
+   "defect": "ANSWER_MISALIGNED",
+   "judge": "文字层探针（故选X vs 答案）",
+   "synthetic": {
+    "q_type": "single_choice",
+    "options_count": 4,
+    "answer": "C",
+    "analysis_pick": "A",
+    "expect_fired": "ANSWER_VS_PICK"
+   }
+  },
+  {
+   "qid": "SYN_TRUNCATED_STEM",
+   "origin": "Q_MATH9_0612FB1E73 (M192#24)",
+   "defect": "TRUNCATED_TEXT",
+   "judge": "文字层探针（题干未以标点结尾）",
+   "synthetic": {
+    "q_type": "short_answer",
+    "stem_tail": "单价应降低多少",
+    "stem_ends_with_punct": false,
+    "expect_fired": "STEM_NO_END_PUNCT"
+   }
+  }
+ ]
+}

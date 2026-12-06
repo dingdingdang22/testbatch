@@ -218,7 +218,12 @@ def env_for():
     e = os.environ.copy()
     e["AI_QC_PROVIDER"] = os.environ.get("AI_QC_PROVIDER") or "agent_session"
     e["PYTHONIOENCODING"] = "utf-8"
-    e["PYTHONPATH"] = BASE + (os.pathsep + e["PYTHONPATH"] if e.get("PYTHONPATH") else "")
+    # 将 core/ 一并注入 PYTHONPATH，确保移除根目录重复副本后各类旧脚本直接 import 时仍命中 core/ 单一真源
+    core_dir = os.path.join(BASE, "core")
+    py_paths = [BASE, core_dir]
+    if e.get("PYTHONPATH"):
+        py_paths.append(e["PYTHONPATH"])
+    e["PYTHONPATH"] = os.pathsep.join(py_paths)
     return e
 
 

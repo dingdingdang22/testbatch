@@ -58,3 +58,9 @@ scripts/deprecated_broken_questions_list.json
 scripts/archive/tmp_out/
 scripts/*.bak
 scripts/*.bak_*
+
+# ---- 根目录运行态汇总与临时异常产物（2026-12-06 根目录与 core/ 治理）----
+/todo_data.json
+/=
+/abnormal_*_details.json
+/backup_abnormal_questions_*.json
