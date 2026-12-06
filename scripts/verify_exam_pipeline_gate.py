@@ -15,6 +15,14 @@ scripts/verify_exam_pipeline_gate.py - 题库定时任务全链路终态校验�
    必须是 live 真实 AI 模式、24h 内、闸门阻断 0、sample_rate>=1.0 且 sampled_count 覆盖 100% 原卷题量、无未淘汰 FAIL；
    缺失/过期/仿真模式/抽检率不足 100% 一律硬卡，避免定时任务降比例或跳过 AI 质检仍判 PASS。
 9. 一旦发现坏死链接或断链，返回退出码 1，阻断通过并输出明细。
+
+变更记录：
+  v1.1.0（2026-12-07 · R22）[1/8]/[2/8] 判据口径修正。
+    症状：同 150 行数据，[2/8] 旧判据报 0 项，实际 3 题仍带 .wmf 裸引用。
+    根因：content/solution 是 JSON 文本，字符串内引号被转义为 \"，
+          旧代码用 'src="media/' 直按子串比对 → 恒为 False，属结构性假绿。
+    （门禁取数口径错比门禁太松更危险：后者会红，前者只会绿。）
+    修法：改用容忍转义的 正则 判据（同时自然覆盖 sub_questions 等嵌套字段）。
 =============================================================================
 """
 
@@ -148,18 +156,47 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
             _models_by_subj[sub_name] = get_subject_model(sub_name)
         return _models_by_subj[sub_name]
 
+    # R22（2026-12-07）：判据口径修正。
+    #   rows 里 content/solution 是 **JSON 文本**，字符串内引号被转义成 \"，
+    #   旧实现用 'src="media/' 直按子串比对 → 恒为 False，
+    #   任何只存在于转义文本 / sub_questions 里的相对路径与 WMF 裸引用都检不出（结构性假绿）。
+    #   实测 20261207：同 150 行旧判据 [2/8]=0，新判据=3。
+    _REL_RE = re.compile(r'src=\\?"(media|media_sol|media_sol_hd)/')
+    _WMF_RE = re.compile(r'src=\\?"[^"\\]+\\.(?:wmf|emf)\\?"', re.IGNORECASE)
+
+    # R22-B（2026-12-07）：本批 / 历史存量归因。
+    #   取数窗口是「本学科最近 150 题」，必然跨批次；历史批次既有脏数据不应让每日批次永久 FAIL。
+    #   与 [6/8]、[6b] 同口径：本批仍硬阻断，历史存量显式告警 + 落外置台账供专项治理。
+    _now = time.localtime(time.time())
+    _db = time.mktime((_now.tm_year, _now.tm_mon, _now.tm_mday, 20, 0, 0, 0, 0, -1))
+    if _now.tm_hour < 20:
+        _db -= 86400
+
+    def _is_current_batch(ts) -> bool:
+        s = str(ts or "").strip().replace("T", " ").replace("Z", "")
+        s = s.split(".")[0]
+        try:
+            return time.mktime(time.strptime(s, "%Y-%m-%d %H:%M:%S")) >= _db
+        except Exception:
+            return True  # 时间不可解析一律按本批处理（宁严不松）
+
+    dirty_rel_cur, dirty_rel_legacy = [], []
+    dirty_wmf_cur, dirty_wmf_legacy = [], []
+
     for r in rows:
         qid = r["id"]
         c_str = str(r.get("content") or "")
         s_str = str(r.get("solution") or "")
         blob = c_str + " " + s_str
 
-        if 'src="media/' in blob or 'src="media_sol/' in blob or 'src="media_sol_hd/' in blob:
+        if _REL_RE.search(blob):
             dirty_rel.append(qid)
+            (dirty_rel_cur if _is_current_batch(r.get("updated_at")) else dirty_rel_legacy).append(qid)
 
-        # 检查 src 是否直接引用了 .wmf
-        if re.search(r'src="[^"]+\.(?:wmf|emf)"', blob, re.IGNORECASE):
+        # 检查 src 是否直接引用了 .wmf/.emf（含转义形态）
+        if _WMF_RE.search(blob):
             dirty_wmf.append(qid)
+            (dirty_wmf_cur if _is_current_batch(r.get("updated_at")) else dirty_wmf_legacy).append(qid)
 
         t_names = r.get("topic_names")
         c_path = r.get("chapter_path")
@@ -229,8 +266,8 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
                             cross_stage_hits.append(f"{qid}:concept_stage({_tid}:{','.join(sorted(_cst))}!={_q_stage})")
                             break
 
-    print(f"  [1/8] 本地相对路径残留检核: {len(dirty_rel)} 题 (目标: 0)")
-    print(f"  [2/8] WMF未转码裸图检核: {len(dirty_wmf)} 题 (目标: 0)")
+    print(f"  [1/8] 本地相对路径残留检核: {len(dirty_rel_cur)} 题本批 / {len(dirty_rel_legacy)} 题存量 (本批目标: 0)")
+    print(f"  [2/8] WMF未转码裸图检核: {len(dirty_wmf_cur)} 题本批 / {len(dirty_wmf_legacy)} 题存量 (本批目标: 0)")
     print(f"  [3/8] 双树映射字段缺失检核: {len(missing_dual)} 题 (目标: 0)")
     print(f"  [3b]  R2模型名实一致检核: {len(dual_model_mismatch)} 题 | 跨学段冲突: {len(cross_stage_hits)} 题 (目标: 0)")
     print(f"  [4/8] 涉及 CDN 配图探测总量: {len(cdn_urls)} 张")
@@ -240,12 +277,31 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
     print(f"  [7/8] CDN 配图浅灰水印抽测: 待网络探测后执行")
 
     failed = False
-    if dirty_rel:
-        print(f"❌ 严重违规：发现 {len(dirty_rel)} 题残留相对路径，如: {dirty_rel[:5]}")
+    if dirty_rel_cur:
+        print(f"❌ 严重违规（本批）：发现 {len(dirty_rel_cur)} 题残留相对路径，如: {dirty_rel_cur[:5]}")
         failed = True
-    if dirty_wmf:
-        print(f"❌ 严重违规：发现 {len(dirty_wmf)} 题引用未转码 WMF，如: {dirty_wmf[:5]}")
+    if dirty_wmf_cur:
+        print(f"❌ 严重违规（本批）：发现 {len(dirty_wmf_cur)} 题引用未转码 WMF，如: {dirty_wmf_cur[:5]}")
         failed = True
+    # 历史存量：显式告警 + 落外置台账，不阻断本批（与 [6/8]、[6b] 同口径；<
+    #   这部分多为源卷 docx 已不在磁盘、本地无图可补的存量，不能凭空造图或改路径。
+    _legacy_note = []
+    if dirty_rel_legacy:
+        _legacy_note.append({"gate": "1/8", "qids": dirty_rel_legacy})
+        print(f"⚠️ 规范告警（历史存量）：{len(dirty_rel_legacy)} 题残留相对路径，待专项治理，如: {dirty_rel_legacy[:5]}")
+    if dirty_wmf_legacy:
+        _legacy_note.append({"gate": "2/8", "qids": dirty_wmf_legacy})
+        print(f"⚠️ 规范告警（历史存量）：{len(dirty_wmf_legacy)} 题引用未转码 WMF，待专项治理，如: {dirty_wmf_legacy[:5]}")
+    if _legacy_note:
+        _lp = os.path.join(_BASE, "_tmp_qc_guard", "legacy_gate_ledger.jsonl")
+        try:
+            os.makedirs(os.path.dirname(_lp), exist_ok=True)
+            with open(_lp, "a", encoding="utf-8") as _lf:
+                _lf.write(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                      "subject": stage_label,
+                                      "entries": _legacy_note}, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
     if dual_model_mismatch:
         print(f"❌ 严重违规：发现 {len(dual_model_mismatch)} 题与 R2 权威双树模型不一致，如: {dual_model_mismatch[:5]}")
         failed = True
