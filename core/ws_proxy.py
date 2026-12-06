@@ -74,6 +74,14 @@ def run_proxied_script(work_dir: str, base_ws: str, script_name: str) -> None:
         os.environ["QB_QID_PREFIX"] = str(spec["qid_prefix"])
     if spec.get("meta_desc"):
         os.environ["QB_META_DESC"] = str(spec["meta_desc"])
+    # ★ 2026-12-07 R30：把学科名透传给下游共享脚本。
+    #   背景：scripts/make_jsonl.py 里 `TopicDualMapper("物理")` 与
+    #   `enrich_paper_rows(subject="物理")` 硬编码，导致数学8/7 复用后
+    #   章节被映射到物理知识点树（G3.3 27 项实证）。
+    if spec.get("subject"):
+        # R30e：QB_SUBJECT 供 JSONL 行/G10 校验，必须是**学段键**（如「数学8」）；
+        #   学科名（用于知识点树）由 make_jsonl 从学段键去掉年级后缀推导。
+        os.environ["QB_SUBJECT"] = str(spec.get("stage_key") or spec.get("subject") or "")
 
     for p in (work_dir, _BASE_DIR, os.path.join(_BASE_DIR, "core"), os.path.join(_BASE_DIR, "scripts")):
         while p in sys.path:

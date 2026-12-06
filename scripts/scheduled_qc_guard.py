@@ -81,7 +81,10 @@ def find_papers(subject, papers_arg, limit=5):
 
 def run_gate(subject, fps, grade="九年级", batch=""):
     detail, failed, rows = [], 0, 0
-    clean_sub = qg.clean_subject(subject)
+    # ★ 2026-12-07 R31：G10 要求「JSONL 行 subject == 传入 subject」，
+    #   必须用学段键（数学8/数学7），不能折叠成学科名（数学）。
+    #   实测 M8078：subject="数学8" → failed=0；subject="数学" → failed=24（全 G10）。
+    clean_sub = subject
     gaps_map = qg.load_gaps(subject, batch) if batch else {}
     for fp in fps:
         gap_allow = set(gaps_map.get(os.path.basename(fp), []))

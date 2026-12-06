@@ -55,7 +55,15 @@ from core.score_cleaner import strip_score_annotations, clean_answer_text, clean
 # 2026-11-18：填空位画线共享层（与化学段对齐）。物理此前未接入，
 # 导致全卷填空处保留全角空格、前端渲染成空白（PEX054 19 题实证）。
 from core.blank_render import mark_blanks
-DUAL_MAPPER = TopicDualMapper("物理")
+# ★ 2026-12-07 R30：学科名改为环境变量注入（默认仍为「物理」，物理各段零回归）。
+#   背景：本文件被数学/物理/化学各学段经 core/ws_proxy.py 复用，旧实现把
+#   「物理」写死，数学8/7 段因此把数学题映射到物理知识点树（G3.3 27 项实证：
+#   数学卷出现「机械运动」「功和机械能」「质量与密度」）。
+# R30d：`_QB_DOMAIN` = 学科名（知识点树用），`_QB_SUBJECT` = 学段键（JSONL/G10 用）。
+_QB_SUBJECT = os.environ.get("QB_SUBJECT") or "物理"
+# 学段键形如「数学8」「物理高一」；纯学科键（数学/物理/化学）本身即学科名。
+_QB_DOMAIN = re.sub(r"(8|7|高一|高二|高三)$", "", _QB_SUBJECT) or _QB_SUBJECT
+DUAL_MAPPER = TopicDualMapper(_QB_DOMAIN)
 
 _QB_GRADE = os.environ.get("QB_GRADE") or "九年级"
 _QB_OUT_PREFIX = os.environ.get("QB_OUT_PREFIX") or "物理9年级"
@@ -763,7 +771,7 @@ def build_paper(pid):
 
             rec = {
                 "question_id": make_qid(pid, n, stem),
-                "subject": "物理",
+                "subject": _QB_SUBJECT,   # R30c：学科名环境变量注入（默认「物理」）
                 "grade": _QB_GRADE,
                 "domain": d_val,
                 "chapter_path": dual_res["chapter_path"],
@@ -798,7 +806,7 @@ def build_paper(pid):
     return enrich_paper_rows(
         rows, pid, PAPERS,
         todo_data_path=_todo_path,
-        mapper=DUAL_MAPPER, subject="物理", source_chapter=_sc)
+        mapper=DUAL_MAPPER, subject=_QB_DOMAIN, source_chapter=_sc)
 
 def validate(rows, pid):
     problems = []
@@ -894,7 +902,7 @@ def main():
 
     # ══ 落库质检闸门（2026-11-08 补齐，与数学/化学同口径）：未通过则中止入库 ══
     print("\n" + "=" * 68)
-    print("  落库质检闸门（Final QC Gate）· 物理")
+    print("  落库质检闸门（Final QC Gate）· %s" % _QB_SUBJECT)  # R30d
     print("=" * 68)
     gate_failed = 0
     gate_reps = {}
@@ -902,7 +910,7 @@ def main():
         fp = os.path.join(outdir, "%s_%s.jsonl" % (_QB_OUT_PREFIX, pid))
         if not os.path.isfile(fp):
             continue
-        rep = qc_gate.gate_file(fp, subject="物理", grade=_QB_GRADE)
+        rep = qc_gate.gate_file(fp, subject=_QB_SUBJECT, grade=_QB_GRADE)  # R30c
         gate_reps[pid] = (fp, rep)
         # 2026-11-24 v2.2.0：rows=0 必须判失败，不得判 PASS。
         # 旧口径 `✅ PASS rows=0` 是假绿：解析器没切出题也显示「质检全通过」，

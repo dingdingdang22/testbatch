@@ -1,6 +1,18 @@
 # -*- coding: utf-8 -*-
 """根据 orig_stream.json + solution.txt + mapping 生成逐题 HTML（题面/配图/答案解析/知识点）。
 
+2026-12-07 v2.3.2（讲义/专项卷零题目根治，数学8/数学7 段 60 卷实证）：
+  现象：数学8 42/60 卷、数学7 多卷 make_jsonl 报 FAIL(EMPTY) rows=0；
+        同卷 orig.txt 有 89~194 行、题号齐全（M8002/M8004/M8011/M8013/M8014…）；
+        同一卷用 work_math9_scan 版解析器可切出 41 题 → 差异在节标题与题头识别。
+  根因：本文件（物理9 基准）is_section() 不认人教版讲义/专项卷的三类过渡节标题
+        「题型01 …」「知识点01 …」「专题01 …」→ started 恒 False → 整卷被 continue 吞掉；
+        部分纯标签卷还用「【典例1】/【变式1】/【例1】」作题目起点、全无 `N．` 题号。
+  修法：R25.1/2/d 三条节标题窄口径 + R25.3c 逐段题头归一（仅当该节内无 `NN．` 题号
+        时才改写）+ 标签行永不并入 body。普通期末卷（一、选择题 / 1．题号）零影响。
+  影响面：parse_paper 的节识别与题头归一；选项拆分、答案解析对齐、图片归属、
+        闸门阈值零改动。
+
 2026-11-24 v2.1.0（物理段解析器四类根因根治，批次 20261124 实证）：
   R1 复合题小问选项误收为整题选项 → _split_opts() 两级判据分流
   R2 解析分节后题号重启覆盖同名槽位 → (n,k) 独立槽位 + _solkey 精确对齐
@@ -58,7 +70,7 @@
   影响面：零行为变化。物理9段 333 卷 + 物理8段 16 卷全量 parse_solution
         answer 与 full 逐槽位差异均为 0。
 """
-__version__ = "2.3.1"
+__version__ = "2.3.2"
 
 import os, re, json, html, sys
 # ★ 2026-12-06 v2.3.1：脱离「脚本必须住在工作区」的位置耦合。
@@ -108,6 +120,28 @@ SECTHEAD_EXAMPLE = re.compile(
     r"^[一二三四五六七八九十]+\s*[、．.]\s*(?:单元)?(?:重要)?例题")
 SECTHEAD_HOMEWORK = re.compile(
     r"^专题\s*[\d.]+\s*《[^》]{2,40}》\s*(?:课节减负作业|课时作业|同步练习)")
+
+# ★ 2026-12-07 R25：人教版讲义/专项卷节标题（数学8/数学7 段 42 卷 FAIL(EMPTY) 根因）。
+#   现象：M8002/M8011/M8014… 的 orig.txt 有 89~194 行、题号齐全，但 make_jsonl 切出 0 题；
+#         同一卷用 work_math9_scan 版解析器可切出 41 题 → 差异就在节标题与题头识别。
+#   根因：本文件的 SECTHEAD* 系列（物理9 基准）不认「题型01 …」过渡标题与
+#         「【即学即练1】/【典例1】/【变式1】」题头 → started 恒 False → 整卷被 continue 吞掉。
+#   修法：补两条节标题窄口径 + 一段题头归一（见 parse_paper 内的 R25.3）。
+SECTHEAD_TOPIC = re.compile(r"^题型\s*\d{1,3}\b")
+# R29（2026-12-07）：`知识点1：<公式>` 这种带序号+冒号的形态（M8116 实测）。
+#   旧口径 `^知识点\s*\S[^。？?]{0,40}$` 要求空白后接非空白且不超 40 字，
+#   遇到 `知识点1：二次根式的除法法则：$\frac{\sqrt{a}}{\sqrt{b}}=…$` 直接失配。
+SECTHEAD_ZSDTOP = re.compile(
+    r"^知识点\s*\d{0,3}\s*[：:]?"
+    r"|^知识点\s*\S[^。？?]{0,40}$")
+# R29.2：章节课时卷标题（`19.2二次根式的乘法与除法（第2课时）`）。
+SECTHEAD_LESSON = re.compile(r"^\d{1,2}\.\d{1,2}\s*\S{0,40}$")
+# R25d（2026-12-07）：「专题01 分式化简求值的五种类型」这类过渡节标题
+#   实测 M8013：orig.txt 首行即此形态，旧判据不认 → started 恒 False → 整卷 0 题。
+SECTHEAD_ZHUANTI = re.compile(r"^专题\s*\d{1,3}\b")
+# 讲义题头：可带前缀（如「【即学即练1】」「【典例2】」「【变式2-1】」「【例3】」）
+QHEAD_TAG = re.compile(r"^【\s*(?:即学即练|典例|变式|例)\s*\d+(?:\s*[-－]\s*\d+)?\s*】"
+                       r"|^【\s*(?:典例|变式|例)\s*\d+(?:\s*[-－]\s*\d+)?\s*】?")
 OPT_SPLIT = re.compile(r"(?=(?:^|[\s　])([ABCD])\s*[．.])")
 
 # 2026-11-15：源卷硬伤隔离名单（题目本身逻辑自相矛盾、无法在不篡改题面的前提下修正，
@@ -265,10 +299,15 @@ def _split_opts(q, sec_title=""):
 
 
 def is_section(line):
-    s = line.strip()
+    # R25e（2026-12-07）：Word 常把题图锚在标题行首，para_text 内联成
+    #   `[IMG:image1.png]专题01 …` → ^专题/^题型 必然失配（M8013 实测 0 题）。
+    #   判定前统一剥离图片标记；不改任何题型关键词判据。
+    s = re.sub(r"\[IMG:[^\]]+\]", "", line or "").strip()
     return bool(SECTHEAD.match(s) or SECTHEAD_ZX.match(s)
                 or SECTHEAD_DRILL.match(s) or SECTHEAD_TYPE.match(s)
-                or SECTHEAD_EXAMPLE.match(s) or SECTHEAD_HOMEWORK.match(s))
+                or SECTHEAD_EXAMPLE.match(s) or SECTHEAD_HOMEWORK.match(s)
+                or SECTHEAD_TOPIC.match(s) or SECTHEAD_ZSDTOP.match(s)
+                or SECTHEAD_ZHUANTI.match(s) or SECTHEAD_LESSON.match(s))
 
 
 
@@ -562,6 +601,42 @@ def parse_paper(pid):
     if _is_handout_tokens(toks):
         return _parse_handout_paper(pid, toks)
 
+    # ── R25.3b（2026-12-07）：讲义/专项卷题头归一 ────────────────────────
+    #   ① 源卷用「【即学即练1】」「【典例1】」「【变式2】」「【例1】」作题目起点，
+    #      **且整卷没有** `1．`式题号时才需要改写（如 M8013 专题卷）。
+    #      M8011 等卷本来就有题号，标签只是过渡行 —— 无条件改写会造成
+    #      同节内 n=[1,1,2,2] 重复题号，答案解析整体错位（实测）。
+    #   ② 逐段判定（R25.3c，2026-12-07 二次修正）：
+    #      「从当前节标题到下一节标题之前」若存在任一 `NN．` 题号 → 本节不改写；
+    #      若整段都没有数字题号 → 本节内标签行按连续编号改写。
+    #      实测依据：M8002/M8011 的「题型01…」小节里，部分小节用 `N．`、
+    #      部分小节只用「【典例1】【变式1】」；整卷级开关会把后者整节切空（0 题）。
+    #   ③ 改写后仍走原有 QHEAD 链路，选项拆分/答案对齐语义不变。
+    _tag_cnt = 0
+    _seg_start = 0
+    _n_tok = len(toks)
+    _i_tk = 0
+    while _i_tk <= _n_tok:
+        _is_edge = _i_tk == _n_tok
+        if not _is_edge:
+            _t2 = toks[_i_tk]
+            _is_edge = (_t2.get("t") == "p" and _t2.get("v")
+                        and is_section(_t2["v"].strip()))
+        if _is_edge:
+            _seg = toks[_seg_start:_i_tk]
+            _has_num = any(_x.get("t") == "p" and _x.get("v")
+                           and QHEAD.match(_x["v"].strip()) for _x in _seg)
+            if not _has_num:
+                for _x in _seg:
+                    if _x.get("t") != "p" or not _x.get("v"):
+                        continue
+                    _mt = QHEAD_TAG.match(_x["v"].strip())
+                    if _mt:
+                        _tag_cnt += 1
+                        _x["v"] = _x["v"].replace(_mt.group(0), "%d．" % _tag_cnt, 1)
+            _seg_start = _i_tk + 1
+        _i_tk += 1
+
     # 自动补齐源卷漏排题号（2026-11-02 专项治理：P118 漏 11，P119 漏 16，P122 漏 4、12）
     if pid == "P118":
         for tk in toks:
@@ -613,9 +688,29 @@ def parse_paper(pid):
             if is_section(line):
                 _flush_cap()
                 started = True
-                cur_sec = {"title": line.strip(), "qs": []}
+                cur_sec = {"title": re.sub(r"\[IMG:[^\]]+\]", "", line).strip(),
+                           "qs": []}
                 sections.append(cur_sec)
                 cur_q = None
+                continue
+            # R25f（2026-12-07）：知识点梳理块内的编号条不是真题。
+            #   实测 M8002：`知识点  三角形的三边关系` 之后紧跟
+            #   `1．三角形的三边关系：` + 定义正文，然后才到 `【即学即练1】`。
+            #   旧逻辑把该条当题 -> 题干只有小标题、无选项无答案 ->
+            #   G1/G1.1/G7 连锁阻断，且本节后续题号整体错位一位。
+            #   判据三重收窄：① 本节是「知识点…」类；② 行形如 `N．短标题：`
+            #   （冒号收尾、<=20 字、无选项/作答括号/「如图」）；③ 本节尚无题。
+            if (cur_sec is not None and not cur_sec["qs"]
+                    and SECTHEAD_ZSDTOP.match(cur_sec["title"])):
+                _mnote = re.match(r"^\d{1,2}\s*[．.、]\s*([^（(]{2,20})[：:]\s*$",
+                                  line)
+                if _mnote and not re.search(r"[A-D]\s*[．.]|如图", line):
+                    cur_sec["title"] += " / " + _mnote.group(1).strip()
+                    continue
+            # R25.3b：讲义过渡标签行（【即学即练N】/【典例N】/【变式N】/【例N】）
+            #   绝不并入上一题 body —— 否则题干尾部会粘上「【变式2】」这类残留
+            #   （G8 相邻异常标点同源）。此判定与是否改写无关，始终生效。
+            if QHEAD_TAG.match(line):
                 continue
             if not started:
                 continue
@@ -775,6 +870,53 @@ def parse_solution(pid):
             cur_num = num
             res[cur] = {"answer": "", "full": []}
             seq.append(cur)
+            # ★ 2026-12-07 R26：题号行括号内嵌答案（题答合一卷）。
+            #   现象：数学7 M7013 的 solution.txt 逐行照抄源卷，答案只写在题号行：
+            #     `1.下列各式中是方程的是（C）`
+            #   全卷没有【答案】/答案：/答： 任何标签 → 26 题里 24 题 answer 为空
+            #   → make_jsonl 落占位「见解析」→ G1/G1.1/G7 连锁阻断（31 项）。
+            #   判据与 core/answer_extract.py R24b 完全一致，三重收窄：
+            #     ① 必须是题号行（本节已在 QHEAD 分支内）；
+            #     ② 该行**以** `（X）`/`(X)` 收尾（其后只允许标点/空白/图片标记）；
+            #     ③ 括号内仅一个 A-F 字母（排除「（1）」小问编号、「（AB）」多选）。
+            _m_embed = re.search(
+                r"[（(]\s*([A-F])\s*[）)]"
+                r"(?:\s|[。．.，,；;、]|\[IMG:[^\]]+\]|<img[^>]*>)*$", s)
+            if _m_embed:
+                res[cur]["answer"] = _m_embed.group(1)
+            # ★ 2026-12-07 R27：题号行内 <u>…</u> 填空答案（题答合一填空/解答卷）。
+            #   现象：M7013 的填空题答案直接写在题号行，用 Word 下划线标记：
+            #     `13.…则 m＝1/3，变形的依据是<u>等式的性质</u>2.`
+            #     `18.…解为<u>110</u>.`
+            #   这些行没有【答案】/答案：/答： 标签 → answer 为空 → G1/G1.1 阻断。
+            #   判据三重收窄：① 仅题号行；② 行内 1~3 个 <u>…</u>（多于 3 个多为整段
+            #   划重点，不作答案）；③ 内容非空、<=30 字、非纯标点/下划线。
+            # ★ 2026-12-07 R28b：题号行末「纯数值」答案（极窄口径）。
+            #   背景：R28① 初版宽松尾部提取会把 `<u>x＝－27</u>`、`y₁比y₂大5` 整串
+            #   当答案，污染 R26/R27 的正确结果（实测）。
+            #   判据（极窄，三重收窄）：
+            #     ① 只有 R26（括号）/R27（<u>）都未命中时才走；
+            #     ② 行末必须是「谓词 … <短数值>。」，且值部分 <=12 字；
+            #     ③ 值部分只能是「数字+单位/百分号」或「字母＝数字」，禁止中文连接词、
+            #        禁止 <u>/[IMG 残留。
+            if not res[cur]["answer"]:
+                _m_tail = re.search(
+                    r"(?:则|当|得|为|时|等于)[^，,。；;：:<]{0,20}?"
+                    r"((?:[A-Za-z]\s*[＝=]\s*)?[－\-]?\d+(?:\.\d+)?\s*(?:cm|m|km|kg|g|元|个|箱|袋|人|度|°|%|％)?)"
+                    r"[。．.]\s*$", s)
+                if _m_tail:
+                    _tv = _m_tail.group(1).strip(" 　")
+                    if (len(_tv) <= 12 and "<u>" not in _tv and "IMG" not in _tv
+                            and not re.search(r"[比是则]|，|,", _tv)):
+                        res[cur]["answer"] = _tv
+            if not res[cur]["answer"]:
+                _us = [u.strip() for u in re.findall(r"<u>([^<]{1,60})</u>", s)]
+                _us = [u for u in _us if u and len(u) <= 30
+                       and not re.fullmatch(r"[\s_＿．。，,、；;：:（）()\-—－]*", u)]
+                if 1 <= len(_us) <= 3:
+                    _ans_u = ("；".join("（%d）%s" % (i, t) for i, t in enumerate(_us, 1))
+                              if len(_us) > 1 else _us[0])
+                    res[cur]["answer"] = _ans_u
             # 题号前缀图属于新题（题干配图），不得留在上一题解析里
             if lead_imgs:
                 res[cur]["full"].extend(f"[IMG:{x}]" for x in lead_imgs)
@@ -842,6 +984,22 @@ def parse_solution(pid):
                 else:
                     res[cur]["answer"] = (res[cur]["answer"].rstrip("。．.；;，,")
                                           + "\n" + s.strip())
+    # ★ 2026-12-07 R28②：解答题结论句兜底（无【答案】/答：标签，只有「解得…」）。
+    #   实测 M7013#23：full = ['解：解方程…得x＝1.', …, '解得m＝－3/5.']，answer 为空。
+    #   判据：本题 full 非空且 answer 仍为空；取**最后一个**「解得/所以/故/∴ … ＝」
+    #   结论句的等号右侧值（<=30 字）。绝不覆盖已提取到的答案。
+    for _k, _v in res.items():
+        if _v.get("answer") or not _v.get("full"):
+            continue
+        _last = ""
+        for _ln in _v["full"]:
+            for _mm in re.finditer(
+                    r"(?:解得|所以|故|因此|∴|可得|得到)\s*([A-Za-z])\s*[＝=]\s*([^，,。；;\n]{1,30})",
+                    _ln):
+                _last = f"{_mm.group(1)}＝{_mm.group(2).strip()}"
+        if _last:
+            _v["answer"] = _last.rstrip("。．.")
+
     # _seq 记录题号出现序列（不参与 JSON 序列化：以不可见键挂在 dict 上）
     _SOL_SEQ[pid] = seq
     return res
@@ -1051,6 +1209,18 @@ def resolve_orig_inline_imgs(text, pid, is_option=False):
             return (f'<img src="media/{res_name}" '
                     f'class="qb-option-img" data-option-image="true" '
                     f'style="max-height:140px;object-fit:contain;" alt="选项图">')
+
+        # ★ 2026-12-07 R23：题干/正文内嵌的「物理大图」必须走块级，绝不当公式贴片压成 2.8em。
+        #   现象：数学8/数学7 讲义卷题干里独占一行的几何图（M8058 image7.png 102x126、
+        #         M8095 image1.png 179x202）被判行内公式 → max-height:2.8em(≈45px)，触发
+        #         G4.4「原图 WxH 被 2.8em 压成行内小图」，两段 60 卷因此全数淘汰。
+        #   根因：本函数只对 is_option 分支做了大图分流，题干/正文路径无条件落行内分支。
+        #   修法：非选项路径补与 G4.4 完全相同的阻断判据（w≥100 且 h≥100）做块级分流；
+        #         qc_gate.G4.4 / resolve_sol_imgs 完全一致，不放宽任何判据。
+        if real_sz and real_sz[0] >= 100 and real_sz[1] >= 100:
+            return (f'<img src="media/{res_name}" class="qb-block-figure" alt="题图" '
+                    f'style="display:block;margin:8px auto;max-width:100%;height:auto;'
+                    f'max-height:480px;object-fit:contain;">')
 
         # 微型单字符/符号贴片智能分流：
         # 若为单字微型符号 (w <= 64 且 h <= 64)：max-height 限制在 1.25em，垂直对齐 -0.15em，与文字高度自然协调
