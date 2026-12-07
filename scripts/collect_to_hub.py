@@ -11,6 +11,15 @@ collect_to_hub.py - 本地试题统一归集工具
 2. 物理/数学矢量图自动转码：扫描配图与 JSONL，若含 .wmf 则自动光栅化为 .png 并改写引用。
 3. 契约预检：确保每道题的 question_id 确定性、题干、答案与基础字段结构合法。
 4. 归集审计日志：落盘归集清单，供后续统一上传入口 push_turso_hub.py 消费。
+
+变更记录：
+  v1.1.0（2026-12-08 · R37）复合题子题配图未归集 → push 端 G6 缺图整卷拦截。
+    症状：批次 20261208 语文7 CH055，collect 报「配图: 0 张」，push 随即以
+          `G6:missing_physical_image=media/image6.jpeg` 拦截，Finalize 连续两次 rc=6 → 段 FAILED。
+    根因：collect_images_from_record() 只扫顶层 content+solution，未遍历 content.sub_questions；
+          复合阅读题把插图挂在子题 stem 上，于是该图既不入包，push 端也就找不到实体。
+    修法：新增 iter_sub_texts()，collect_images_from_record() 补子题字段（与 push 端 v1.2.0 同口径）。
+    影响面：仅新增子题配图的收集；顶层字段与既有卷行为不变。
 =============================================================================
 """
 
@@ -114,6 +123,41 @@ def update_rec_images(obj, rename_map):
     return obj
 
 
+def iter_sub_texts(rec: dict):
+    """遍历复合题 sub_questions 内所有可能承载 <img> 的文本字段。
+
+    ★ 2026-12-08 v1.1.0（R37，批次 20261208 语文7 CH055 实证）：
+      症状：collect 报「配图: 0 张」，push 立刻以
+            `G6:missing_physical_image=media/image6.jpeg` 拦截整卷，
+            语文7 段 Finalize 连续两次 rc=6 → 整段 FAILED。
+      根因：本文件的 collect_images_from_record() 只扫顶层
+            content(stem/options/tables/shared_*)+solution(answer/explanation)，
+            **完全不遍历 content.sub_questions**；而复合阅读题把插图挂在子题 stem
+            上（CH055#5 的「情节梳理图」就在子题 1 的 stem）。于是：
+            ① 该图不能被收集进 incoming/ 打包（重命名改写侧 update_rec_images 递归整个
+               rec，子题本会被覆盖；漏的只有「收集」这一侧）；
+            ② push 侧（v1.2.0 已补 sub_questions 遍历）逐题核验物理存在性，
+               在 hub 包里找不到 media/image6.jpeg → G6 硬阻断。
+      修法：新增本生成器，只扩「收集」侧（复用 update_rec_images 已有的递归改写），
+            字段口径与 push_turso_hub.iter_sub_texts 对齐。
+      影响面：仅新增子题配图的收集；顶层字段行为逐字节不变。
+    """
+    c = rec.get("content") or {}
+    subs = c.get("sub_questions")
+    if not isinstance(subs, list):
+        return
+    for sq in subs:
+        if not isinstance(sq, dict):
+            continue
+        for k in ("stem", "answer", "solution", "analysis", "explanation"):
+            v = sq.get(k)
+            if isinstance(v, str) and v:
+                yield v
+        for o in sq.get("options") or []:
+            if isinstance(o, str) and o:
+                yield o
+
+
 def collect_images_from_record(rec: dict) -> List[Tuple[str, str]]:
     """从试题内容与解析中提取所有引用的 (subdir, img_name) 二元组。"""
     items = []
@@ -130,6 +174,11 @@ def collect_images_from_record(rec: dict) -> List[Tuple[str, str]]:
     s = rec.get("solution") or {}
     for k in ["answer", "explanation"]:
         for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(s.get(k) or "")):
+            items.append((m.group(1), m.group(2)))
+    # ★ 2026-12-08 v1.1.0（R37）：复合题子题配图必须一并收集，否则 hub 包里缺图，
+    #   push 侧（已遍历 sub_questions）会以 G6:missing_physical_image 拦截整卷。
+    for txt in iter_sub_texts(rec):
+        for m in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', txt):
             items.append((m.group(1), m.group(2)))
     seen = set()
     res = []

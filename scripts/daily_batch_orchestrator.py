@@ -886,6 +886,20 @@ def has_pending_todo(stage):
 
     若待办项的源卷实体不存在且在学科网盘全盘同名检索为空，则视为源卷已移除，
     不阻断为 FAILED，返回 False 交由上层计入 SKIPPED_EMPTY。
+
+    ★ 2026-12-08 记录（批次 20261208 语文8，**未改动判定语义**）：
+      现象：语文8 Prepare 报 `=> FAILED pids=` rc=3，而 replenish 日志是
+            「所有未处理文件内容指纹或题目已在历史题库中存在，无可用新试题」。
+      实测：待办 213 条中，未归档且实体存在者仅 3 类——
+            · CH062 的 orig 与已归档 CH109 路径完全相同；
+            · CH055(A3) 与已归档 CH102(A4) 同源（仅差版式标记）；
+            · CH197/CH193/CH018 已被本批 used_pids 消费；
+            · 另有 CH223 q_est=8 低于 pick_pids 的 q_est>=15 门槛。
+      结论：pick_pids 返回 [] 是**判据正确**的结果（确实没有可出的新卷）。
+      但「本段本批 0 出题」究竟是「无源卷」还是「有卷但不合格」属互斥业务语义：
+      前者应为 SKIPPED_EMPTY，后者应为 FAILED 并如实暴露。
+      按 §0.3 闸门不放水 / 严禁假绿，在语义明确前**保持原判定（FAILED）**，
+      由汇报如实说明原因，不以「改状态」换取绿灯。
     """
     if stage in SCIENCE:
         workspace, subject = SCIENCE[stage][0], SCIENCE[stage][1]

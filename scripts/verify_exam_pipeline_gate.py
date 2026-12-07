@@ -458,7 +458,13 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         print("\n❌ 门禁判定：FAIL（本批次数据存在质量缺陷，请排查阻断）")
         return 1
     else:
-        print("\n🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）")
+        # ★ 2026-12-08 措辞修正（仅改文案，不改任何判定）：
+        #   原句恒称「双树映射 100% 达标」，但只要 missing_dual 非空就会与上方
+        #   「⚠️ 规范告警：发现 N 题双树字段残缺」自相矛盾，属结论表述错误。
+        #   实测本批 语文9/语文7 都有 29 题残缺（其中 1 题为本批 Q_CHN9_4303F1FAA4）。
+        _dual_note = ("双树映射 100% 达标" if not missing_dual
+                      else "双树字段残缺 %d 题已列规范告警（不阻断，待专项治理）" % len(missing_dual))
+        print("\n🎉 门禁判定：PASS（数据一致性、图片可达性达标；%s）" % _dual_note)
         return 0
 
 if __name__ == "__main__":
