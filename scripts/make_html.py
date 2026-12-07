@@ -69,8 +69,25 @@
         `<root>/scripts/`，文件不存在才回退旧的 `work_*_scan` 布局。
   影响面：零行为变化。物理9段 333 卷 + 物理8段 16 卷全量 parse_solution
         answer 与 full 逐槽位差异均为 0。
+
+2026-12-07 v2.3.3（R35 根治「题号行兜底答案抢占权威答案」→ 多小问答案被截断）：
+  现象：物理8 P8271#33「使用天平测量质量」共 4 小问，源卷【答案】行为
+    「（1）右、（2）5、（3）34、（4）BC」（权威完整答案），但入库答案栏
+    只有孤立值「5g」，其余 3 小问答案全部丢失。
+  根因：R26（题号行括号内嵌字母）/R27（题号行 <u>…</u>）/R28b（题号行末
+    纯数值）三种「题号行兜底提取」在 QHEAD 分支内**立即**写入 answer；
+    而后续【答案】行的写入条件是 `mm and not res[cur]["answer"]`，
+    兜底值抢先占位后权威答案被整块跳过。
+    本案具体触发点：题号行正文含「则应取下10g砝码，加上 5g 砝码」，
+    被 R28b 的「谓词…短数值。」判据捕获 → answer='5g' → 权威 4 小问答案被吞。
+  修法（零阈值放宽、零判定变更）：三种题号行兜底结果一律**暂存**到
+    `_inline_answer`，不立即写 answer；待整块解析结束、确认该槽位仍无
+    任何权威答案时才回填。权威答案（【答案】/【参考答案】/答案：/答：）
+    出现时永远优先。
+  影响面：仅调整「题号行兜底」与「显式答案标签」的优先级；R26/R27/R28b
+    原本命中的题答合一卷（无任何显式答案标签）行为完全不变。
 """
-__version__ = "2.3.2"
+__version__ = "2.3.3"
 
 import os, re, json, html, sys
 # ★ 2026-12-06 v2.3.1：脱离「脚本必须住在工作区」的位置耦合。
@@ -879,11 +896,27 @@ def parse_solution(pid):
             #     ① 必须是题号行（本节已在 QHEAD 分支内）；
             #     ② 该行**以** `（X）`/`(X)` 收尾（其后只允许标点/空白/图片标记）；
             #     ③ 括号内仅一个 A-F 字母（排除「（1）」小问编号、「（AB）」多选）。
+            # ★ 2026-12-07 v1.9.3 R35：题号行兜底答案改为**延迟回填**。
+            #   现象：物理8 P8271#33「使用天平测量质量」共 4 小问，源卷【答案】行为
+            #     「（1）右、（2）5、（3）34、（4）BC」（权威完整答案）。
+            #     但题号行正文含「则应取下10g砝码，加上 5g 砝码」，被 R28b 的
+            #     「题号行末纯数值答案」判据捕获 → answer 被抢先写成 '5g'；
+            #     随后【答案】行因 `mm and not res[cur]["answer"]` 条件不成立而被跳过，
+            #     其余 3 小问答案全部丢失（4 小问题只剩 1 个值）。
+            #   根因：R26/R27/R28b 属「题号行兜底提取」，权威度**低于**【答案】/【参考答案】/
+            #     答案：/答： 等显式答案标签，却先于它们写入，导致抢占。
+            #   修法（零阈值放宽、零判定变更）：三种题号行兜底结果一律**暂存**到
+            #     `_inline_answer`，不立即写 answer；等整块解析完成、确认该槽位
+            #     仍无任何权威答案时，才回填。权威答案出现时永远优先。
+            #   影响面：仅改变「题号行兜底」与「显式答案标签」的优先级，
+            #     不改变任一判据本身；R26/R27/R28b 原本命中的题答合一卷
+            #     （无任何显式答案标签）行为完全不变。
+            _inline_answer = ""
             _m_embed = re.search(
                 r"[（(]\s*([A-F])\s*[）)]"
                 r"(?:\s|[。．.，,；;、]|\[IMG:[^\]]+\]|<img[^>]*>)*$", s)
             if _m_embed:
-                res[cur]["answer"] = _m_embed.group(1)
+                _inline_answer = _m_embed.group(1)
             # ★ 2026-12-07 R27：题号行内 <u>…</u> 填空答案（题答合一填空/解答卷）。
             #   现象：M7013 的填空题答案直接写在题号行，用 Word 下划线标记：
             #     `13.…则 m＝1/3，变形的依据是<u>等式的性质</u>2.`
@@ -899,7 +932,7 @@ def parse_solution(pid):
             #     ② 行末必须是「谓词 … <短数值>。」，且值部分 <=12 字；
             #     ③ 值部分只能是「数字+单位/百分号」或「字母＝数字」，禁止中文连接词、
             #        禁止 <u>/[IMG 残留。
-            if not res[cur]["answer"]:
+            if not _inline_answer:
                 _m_tail = re.search(
                     r"(?:则|当|得|为|时|等于)[^，,。；;：:<]{0,20}?"
                     r"((?:[A-Za-z]\s*[＝=]\s*)?[－\-]?\d+(?:\.\d+)?\s*(?:cm|m|km|kg|g|元|个|箱|袋|人|度|°|%|％)?)"
@@ -908,15 +941,17 @@ def parse_solution(pid):
                     _tv = _m_tail.group(1).strip(" 　")
                     if (len(_tv) <= 12 and "<u>" not in _tv and "IMG" not in _tv
                             and not re.search(r"[比是则]|，|,", _tv)):
-                        res[cur]["answer"] = _tv
-            if not res[cur]["answer"]:
+                        _inline_answer = _tv
+            if not _inline_answer:
                 _us = [u.strip() for u in re.findall(r"<u>([^<]{1,60})</u>", s)]
                 _us = [u for u in _us if u and len(u) <= 30
                        and not re.fullmatch(r"[\s_＿．。，,、；;：:（）()\-—－]*", u)]
                 if 1 <= len(_us) <= 3:
                     _ans_u = ("；".join("（%d）%s" % (i, t) for i, t in enumerate(_us, 1))
                               if len(_us) > 1 else _us[0])
-                    res[cur]["answer"] = _ans_u
+                    _inline_answer = _ans_u
+            if _inline_answer:
+                res[cur]["_inline_answer"] = _inline_answer
             # 题号前缀图属于新题（题干配图），不得留在上一题解析里
             if lead_imgs:
                 res[cur]["full"].extend(f"[IMG:{x}]" for x in lead_imgs)
@@ -984,6 +1019,14 @@ def parse_solution(pid):
                 else:
                     res[cur]["answer"] = (res[cur]["answer"].rstrip("。．.；;，,")
                                           + "\n" + s.strip())
+    # ★ 2026-12-07 v1.9.3 R35：题号行兜底答案延迟回填（权威答案优先）。
+    #   只有当该槽位在整块解析结束后仍无任何答案时，才把题号行兜底值写回；
+    #   显式答案标签（【答案】/【参考答案】/答案：/答：）出现时永远优先。
+    for _k, _v in res.items():
+        _ia = _v.pop("_inline_answer", "")
+        if _ia and not _v.get("answer"):
+            _v["answer"] = _ia
+
     # ★ 2026-12-07 R28②：解答题结论句兜底（无【答案】/答：标签，只有「解得…」）。
     #   实测 M7013#23：full = ['解：解方程…得x＝1.', …, '解得m＝－3/5.']，answer 为空。
     #   判据：本题 full 非空且 answer 仍为空；取**最后一个**「解得/所以/故/∴ … ＝」
