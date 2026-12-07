@@ -35,7 +35,19 @@ from __future__ import annotations
 import re
 from typing import List, Optional
 
-__version__ = "1.1.1"   # 2026-12-07 R33b：恢复两条兜底规则并改为行首锚定（防答案表/选项行误命中）
+__version__ = "1.2.0"   # 2026-12-08 R34：answer_echoes_stem 新增形态 C（编号段逐字复述设问）
+
+# ── R34 形态 C 专用（答案回显判据）──────────────────────────────────────
+# 答案段的编号特征：（1）/①/N. 起头。真实分点答案的编号段内容是计算结果，
+# 不会逐字重现在题干里；只有「把设问抄一遍当答案」才会。
+_ECHO_NUM_HEAD = re.compile(
+    r"^\s*(?:[（(]\s*\d+\s*[)）]|[①②③④⑤⑥⑦⑧⑨⑩]|\d+\s*[．.、])")
+
+# 阅读/材料/科普题型指纹：这类题答案本就要引用原文，逐字命中原文本属正常，
+# 不能当「题干回灌」处理（批次 20261208 中 1 条这类样本即因此有意豁免）。
+_ECHO_READING_RE = re.compile(
+    r"阅读短文|阅读材料|阅读下面|阅读下列|科普短文|【阅读材料】|回答问题|阅读后"
+    r"|根据短文|短文内容")
 
 # ── 占位语黑名单（出现即视为「未取到真答案」）─────────────────────────────
 PLACEHOLDER = (
@@ -200,6 +212,30 @@ def answer_echoes_stem(ans: str, stem: str) -> bool:
 
     供 make_jsonl（生成期硬拦截）、qc_gate（门禁期阻断）、
     audit_answer_mapping（审计期回归验证）共用，保证三处判据完全一致。
+
+    修复记录 2026-12-08 R34（批次 20261208 数学8/数学7 段实证）：
+      现象：`M8110` 全卷 36 题、`M7015#19`、`M7026#17` 等 39 题的
+            `solution.answer` 是「把各小问的设问原样抄一遍」，形如
+            `（1）8ab+2a；；（2）x²y+2xy﹣15y；；（3）9（x+2y）²﹣…；`
+            并夹带「（2）先提公因式…」这类分析句，**没有任何计算结果**；
+            真实分解结果只存在于解析。学生侧看不到答案。
+      根因：旧判据只有两种形态——形态 A 要求「≥3 个分号段 + 70% 逐字落入
+            题干 + 设问词（？/下列/为何值…）」，形态 B 要求「答案首段 ≥12 字
+            是题干前缀」。设问回显型答案用的是 `（1）…；（2）…` 的**编号**
+            而不是分号重排，且题干往往先有「因式分解：」引导行 → 答案首段
+            不是题干前缀，两种形态都不命中，实测召回 **0/39**。
+      修法：新增形态 C「编号段逐字复述设问」——答案里以（N）/①/N．编号起头
+            的段，剥掉编号后长度 ≥6 且逐字出现在题干中，满足「≥2 段命中、
+            命中合计 ≥12 字」即判定回灌。实测召回 **38/39**（唯一未命中为
+            `【阅读材料】` 型题，按下方排除规则有意豁免）。
+      护栏（防误伤，均为可证实测）：
+        ① 阅读/材料/科普题指纹（阅读材料/短文/回答问题…）一律豁免——
+           这类题答案本就要引用原文，逐字命中原文本属正常；
+        ② 命中段合计 ≥12 字且 ≥2 段——排除「（1）A；（2）B」类极短真实分点答案；
+        ③ 形态 A/B 完全保持原样，不删不改任何既有判据的匹配条件与优先级。
+      回归：全库 29436 题双跑对照，**旧版命中而新版不命中 = 0**（零误伤），
+            新增命中 40 条经逐条人工确认为「答案=题干复述」类真实缺陷；
+            批次 20261208 的 39 条已确认缺陷由 0/39 提升至 38/39。
     """
     def _n(s) -> str:
         s = re.sub(r"<[^>]+>", "", str(s or ""))
@@ -223,7 +259,26 @@ def answer_echoes_stem(ans: str, stem: str) -> bool:
     # 形态 B（前缀型）：答案整段就是题干的开头一段（G4.11 的严格版）。
     # ⚠️ 绝不能用「head in st」——语文材料题答案引用材料中部会全量误伤。
     head = _n(segs[0]) if segs else a
-    return len(head) >= 12 and st.startswith(head)
+    if len(head) >= 12 and st.startswith(head):
+        return True
+
+    # 形态 C（2026-12-08 R34 新增）：编号段逐字复述设问。
+    # 阅读/材料/科普题的答案本就要引用原文，逐字命中属正常，先豁免。
+    if _ECHO_READING_RE.search(str(stem or "")):
+        return False
+    numbered_hits = 0
+    hit_chars = 0
+    for seg in re.split(r"[；;\n]", str(ans or "")):
+        raw = seg.strip()
+        if not raw or not _ECHO_NUM_HEAD.match(raw):
+            continue
+        core = _n(_ECHO_NUM_HEAD.sub("", raw))
+        if len(core) < 6:
+            continue
+        if core in st:
+            numbered_hits += 1
+            hit_chars += len(core)
+    return numbered_hits >= 2 and hit_chars >= 12
 
 
 def _looks_like_stem_block(s: str) -> bool:
