@@ -34,7 +34,8 @@ import argparse
 import subprocess
 from datetime import datetime, timedelta
 
-__version__ = "2.0.2"   # 2026-12-06：run_step 注入 QB_WORK_DIR=cwd，根治解析器迁出 scripts/ 后物理段全卷 make_jsonl 读错 papers/ 的路径脱钩
+__version__ = "2.0.3"   # 2026-12-08：pick_pids 新增同源试卷「版式变体」去重（A3/A4 等），根治已归档卷的重复版式反复被选中（R36）
+#                         2.0.2  2026-12-06：run_step 注入 QB_WORK_DIR=cwd，根治解析器迁出 scripts/ 后物理段全卷 make_jsonl 读错 papers/ 的路径脱钩
 #                         2.0.1  2026-12-04：has_pending_todo 增加「源卷实体不存在且全盘同名检索为空 -> 计入 SKIPPED_EMPTY」判别（防网盘删档后每日假红 FAILED）
 #                         2.0.0  2026-12-03：全学科全学段(物理9/8/高一~三、化学9/高一~三、数学9/8/7/高一~三、语文9/8/7/高一~三)表驱动统一编排 + 空学段自动安全跳过(SKIPPED_EMPTY)
 #                         1.9.3  2026-12-02：新增 化学高一 / 化学高二 两个高中化学段（复用 化学 subject 入库与聚合报告）
@@ -378,6 +379,69 @@ def used_origs(st):
     return keys
 
 
+# ★ 2026-12-08 v2.0.3 R36：同源试卷「版式变体」去重（A3/A4 等）。
+#   现象（批次 20261208 物理段补跑实证）：PEX001/PEX003/PEX005 被重新选为候选卷，
+#     但三卷共 94 题中有 91 题与已归档上线卷 PEX002/PEX004/PEX006 的题干
+#     **逐题归一化后完全相同**。根因见下。
+#   根因：pick_pids 的去重键是 orig 的**完整路径**（第 555-558 行）：
+#       `九年级物理第一次月考卷02（考试版A3）【考试范围…】.docx`
+#       `九年级物理第一次月考卷02（考试版A4）【考试范围…】.docx`
+#     二者仅差版式标记（A3/A4），路径不同 → 键不同 → 去重完全失效。
+#     已入库的 A4 版进了 repository，但 A3 版仍在 todo 台账里 status=待入库，
+#     于是被反复选中（批次 20261207 已因「DUPLICATE_LAYOUT_MERGE」整卷退场一次，
+#     批次 20261208 补跑又选到同一批卷）。
+#   修法（只加严、不放宽）：新增 `layout_variant_key()`，
+#     在「同一目录下、文件名仅差版式标记」时生成同一个键；
+#     pick_pids 用「完整路径键 ∪ 版式键」双重去重。
+#     判据严格限定：
+#       ① 只在**同一父目录**下比较（不同目录的同名卷是不同试卷，绝不误伤）；
+#       ② 只剥离明确的版式/版本标记（考试版A3/A4、原卷版/解析版/答案版…），
+#          不剥离任何其它内容；
+#       ③ 剥离后必须仍留下非空主干，否则不产生键（不产生空键误伤）。
+#   影响面：仅去除「同一份试卷的重复版式」候选；不同试卷的候选集合不变。
+_LAYOUT_MARK_RE = re.compile(
+    r"[（(]?(?:"
+    r"考试版\s*[AB]\d*|考试版"
+    r")[）)]?")
+_LAYOUT_TAG_RE = re.compile(
+    r"[【\[]\s*(?:考试范围|测试范围|满分|时间|考试时间)[^】\]]*[】\]]")
+
+
+def layout_variant_key(orig):
+    """同源试卷版式变体去重键：同目录 + 剥离版式标记后的文件名主干。
+
+    返回 None 表示「无法判定为同源变体」，调用方应跳过该键。
+
+    ★ 2026-12-08 v2.0.3 修正（回归 B/C 组实测）：
+      初版把「原卷版/解析版/答案版/含答案」等**题答配对标记**也当版式变体剥离，
+      导致「同目录下不同试卷但文件名主干相近」被误合并（物理段候选池 174 → 1）。
+      现只剥离**真正的版式变体标记**：`（考试版A3）/（考试版A4）/（考试版B）` 等。
+      「原卷版 / 解析版」是同一份试卷的题与答两个文件（不是同卷的两种排版），
+      它们的文件名主干本就不同（【原卷版】/【解析版】），无需也不应合并。
+    """
+    if not orig:
+        return None
+    p = str(orig).replace("/", os.sep).replace("\\", os.sep)
+    d, base = os.path.split(p)
+    if not base:
+        return None
+    stem = os.path.splitext(base)[0]
+    # 去掉【考试范围…】【测试范围…】等括注（同一试卷不同括注也不算同卷）
+    stem = _LAYOUT_TAG_RE.sub("", stem)
+    # 只剥离版式变体标记（可能多处）
+    prev = None
+    while prev != stem:
+        prev = stem
+        stem = _LAYOUT_MARK_RE.sub("", stem)
+    stem = re.sub(r"[（()）\[\]_\-—\s]+$", "", stem).strip()
+    if not stem:
+        return None
+    # 主干必须至少 6 个字符，避免把「A3」「B4」这类极短名误判为同源
+    if len(stem) < 6:
+        return None
+    return os.path.normcase(os.path.join(d, stem))
+
+
 _HANDOUT_CACHE = {}  # (workspace, pid) -> bool
 
 
@@ -521,6 +585,14 @@ def pick_pids(stage, st, n=5, limit=40):
     root = norm_root(data.get("root", ""))
     skip = archived(subject) | used_pids(st)
     seen_orig = used_origs(st)
+    # ★ 2026-12-08 v2.0.3 R36：已归档卷的「同源版式键」集合。
+    #   归档的是 A4 版时，A3 版（A3/A4 仅差版式标记）必须被挡在候选池外。
+    seen_layout = set()
+    for it in data.get("todo", []):
+        if it.get("id") in archived(subject) and it.get("orig"):
+            _lk = layout_variant_key(it["orig"])
+            if _lk:
+                seen_layout.add(_lk)
     out = []
     for it in data.get("todo", []):
         pid = it.get("id")
@@ -555,7 +627,15 @@ def pick_pids(stage, st, n=5, limit=40):
         key = os.path.normcase(os.path.normpath(orig.replace("/", os.sep)))
         if key in seen_orig:            # 语文9 曾有 32 个 PID 指向同一份源卷
             continue
+        # ★ 2026-12-08 v2.0.3 R36：同源试卷版式变体去重（A3/A4 等）。
+        #   已归档卷的 A4 版与候选卷的 A3 版只差版式标记，必须互相挡掉，
+        #   否则会重复入库（批次 20261207/20261208 连续两次实证）。
+        lkey = layout_variant_key(orig)
+        if lkey and lkey in seen_layout:
+            continue
         seen_orig.add(key)
+        if lkey:
+            seen_layout.add(lkey)
         pair_penalty = 0 if (sol and sol != orig) else 1
         out.append((pair_penalty, it.get("n_wmf", 0), -it.get("q_est", 0), pid))
     out.sort()
