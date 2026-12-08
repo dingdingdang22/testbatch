@@ -37,12 +37,19 @@ v1.2.0（2026-12-08）收紧 G4.16 分栏横幅判据 2b（根因见 SOP R39）�
         故「连续 >= 2 行」即可零误杀区分二者，且比旧判据更严格。
     回归：42 张历史归档图逐张比对 —— 真横幅仍全部判死，误杀目标 image13.png
         由「判死」变为「不判死」，零误伤。
+
+v1.3.0（2026-12-08）性能优化（零判定变更）：
+    判据 2b 的「每行深色像素占比」原用纯 Python 逐像素循环 getpixel 扫描整幅图，
+    在横幅尺寸区间（400~750 x 90~180）下单图耗时可达数十毫秒，全库回归需数分钟。
+    现改为 numpy 向量化一次算出每行占比 —— 像素阈值(<100)、行区间(60%~95%)、
+    直播率要求(>0.65) 三项判据完全不变，判定结果逐张等价，仅快 1~2 个数量级。
+    numpy 不可用时自动回退原纯 Python 实现。
 """
 import os
 import sys
 import glob
 
-__version__ = "1.2.0"  # ★ 2026-12-08：收紧 G4.16 分栏横幅判据 2b（R39 误杀真实题图）
+__version__ = "1.3.0"  # ★ 2026-12-08：R39 判据定稿 + numpy 向量化提速（v1.2.0 收紧 2b；v1.3.0 性能优化，判定结果零变更）
 import json
 import re
 import shutil
@@ -199,10 +206,18 @@ def check_section_banner_image(p: str) -> tuple[bool, str]:
             #     ② 这些行各自覆盖宽度 > 65%；
             #     ③ 整图图元稀薄（墨迹像素占比低），排除真实题图。
             im_gray = im.convert("L")
+            # numpy 向量化：一次算出每行深色像素占比（阈值 <100，与旧实现一致）
+            try:
+                import numpy as _np
+                _g = _np.asarray(im_gray, dtype=_np.uint8)
+                _row_dark_frac = (_g < 100).mean(axis=1)
+            except Exception:
+                _row_dark_frac = [
+                    sum(1 for x in range(w) if im_gray.getpixel((x, y)) < 100) / w
+                    for y in range(h)]
             _dark_rows = []
             for y in range(int(h * 0.60), int(h * 0.95)):
-                dark_px = sum(1 for x in range(w) if im_gray.getpixel((x, y)) < 100)
-                if dark_px / w > 0.65:
+                if _row_dark_frac[y] > 0.65:
                     _dark_rows.append(y)
             # 连续性：存在 >= 2 行相邻（或间隔 <= 2）的深色行
             _runs = 0
