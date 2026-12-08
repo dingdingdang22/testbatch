@@ -155,7 +155,7 @@ QHEAD = re.compile(r"^(\d{1,2})\s*(?:[．、]|\.(?!\d))\s*([\s\S]*)$")
 #   题号断号 → G8 报「源卷漏排题号」而整卷淘汰（PEX235#Q4 实证）。
 #   判据极窄：必须位于**行首**、题号 ≤ 99、且小数点后紧跟字母（单位/量纲）
 #   或非空白字符。正文中的「11.2 g」不在行首，行为不变。
-QHEAD_DECIMAL = re.compile(r"^(\d{1,2})\.(\d*[A-Za-zα-ωΑ-Ωµμ°℃].*)$", re.S)
+QHEAD_DECIMAL = re.compile(r"^(?P<num>\d{1,2})\.(?P<body>\d*[A-Za-zα-ωΑ-Ωµμ°℃].*)$", re.S)
 # ★ 2026-12-08 v2.4.0 R38-M3：行首第三方站点 URL 前缀污染题号行。
 #   实证：`http://www.21cnjy.com/5．用天然气烧水…`（PEX194#Q5）。
 #   剥离前缀后再判题号；被剥离的前缀是站点水印，不写入题干。
@@ -703,7 +703,7 @@ def _preprocess_tokens_for_swallow(toks):
                 if 1 <= n <= 99:
                     # 只把「题号.」的半角点改成全角「．」，小数部分原样保留，
                     # 保证题干内容（4.1MHz=… → 4．1MHz=…）零丢失。
-                    tk["v"] = "%d．%s" % (n, md.group(2))
+                    tk["v"] = "%d．%s" % (n, md.group("body"))
     return out
 
 
@@ -910,6 +910,33 @@ def parse_paper(pid):
             _q["_solkey"] = _q["n"] if k == 0 else (_q["n"], k)
     return sections
 
+def _normalize_solution_qhead(lines):
+    """R38-2：解析侧题号形态归一（与题干侧 M2/M3 判据完全一致）。
+
+    返回新列表；对每行：
+      M3：剥离行首第三方 URL / www 前缀（站点水印，不属于题目内容）；
+      M2：行首形如 `N.` 且小数点后紧跟字母/单位时，把半角点改写为全角 `．`，
+          使 QHEAD 能识别为题号行（否则该行会并入上一题解析）。
+    行内其它位置一律不动。
+    """
+    out = []
+    for line in lines:
+        s = line
+        if re.match(r"^\s*(?:https?://|www\.)", s):
+            u = URL_PREFIX.match(s)
+            if u:
+                s = s[u.end():]
+        st = s.strip()
+        if st and not QHEAD.match(st):
+            md = QHEAD_DECIMAL.match(st)
+            if md:
+                n = int(md.group("num"))
+                if 1 <= n <= 99:
+                    s = "%d．%s" % (n, md.group("body"))
+        out.append(s)
+    return out
+
+
 def parse_solution(pid):
     """按题号切解析，返回 {n: {'answer':..., 'full':[...]}}。
     引入单调递增护栏（Monotonic Guard）：非新分节下，后出现的非递增题号（如表格数据行 '1.4 | 1.4' 或小问）
@@ -929,6 +956,17 @@ def parse_solution(pid):
     if not os.path.exists(spath):
         spath = os.path.join(PAPERS, pid, "solution.txt")
     lines = preprocess_single_file_solution(open(spath, encoding="utf-8").read()).splitlines()
+    # ★ 2026-12-08 v2.4.1 R38-2：解析侧同步 R38 的 M2/M3 题号形态归一。
+    #   背景：R38 v2.4.0 只修了**题干侧**（orig_stream 令牌预处理），
+    #   解析侧走的是 solution_inline.txt 按行路径，未同步 —— 于是
+    #   「4.1MHz=___kHz. …」这类「题号后紧跟小数」的题号行在解析侧失配，
+    #   整段并入上一题解析（PEX235 Q3 analysis 尾部混入 Q4 题干与解析，
+    #   而 Q4 解析槽位为空；AI 质检判 STEM_LEAK）。
+    #   修法：解析侧对每行套用与题干侧**完全相同**的 M2/M3 判据，
+    #   使两侧题号形态一致，解析才能正确归位到各自题目。
+    #   判据零放宽：仅在行首、题号 ≤99、小数点后紧跟字母/单位时改写；
+    #   正文中的「11.2 g」等物理量形态（不在行首）完全不受影响。
+    lines = _normalize_solution_qhead(lines)
     res = {}
     seq = []            # 题号出现序列（含跨分节重复），用于与 parse_paper 精确对齐
     cur = None          # 当前槽位键：首次出现 int(n)，重复出现 (n, k)
