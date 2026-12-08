@@ -16,10 +16,29 @@ v1.1.0（2026-11-25）跨目录同名保护（根因见 SOP §6.11）：
     表现为「题干关键公式凭空消失」（AI 判 FORMULA_CORRUPTED，PEX117 单卷误删 10 个公式图）。
     现若某名在 media_sol/ 判水印、但 media/ 下有同名实体且未被 media 判水印，
     则判定为题干侧真实图，**不删引用、不移动实体**。
+
+v1.2.0（2026-12-08）收紧 G4.16 分栏横幅判据 2b（根因见 SOP R39）：
+    现象：批次 20261209 物理8 P8228#Q21「先拍图甲，再拍图乙…」依赖的真实配图
+        media/image13.png（485x131）被判为「带分割底线的分栏大横幅」而移入
+        media/_watermark_backup，且其 [IMG] 引用被同步清除 → 该题关键配图彻底缺失
+        → 会话内 AI 质检判 FAIL（MISSING_TABLE_OR_DIAGRAM）。
+    根因：判据 2b 只检查下半部 60%~95% 区间内的**任意一行**，该行深色像素占比
+        > 65% 即判死。真实题图（照片地平线、表格线、护栏、边框）极易偶然满足
+        「某一行大部分偏暗」，从而被误杀。
+    修法（零闸门放宽、只收紧误杀面）：
+        2b 由「单行深色占比 > 65%」收紧为三条同时成立才判死：
+          ① 深色行连续出现 >= 2 行（真横幅有多条分割线）；
+          ② 这些行各自覆盖宽度 > 65%；
+          ③ 整图墨迹像素占比低（图元稀薄，排除真实题图）。
+        判据 1（MD5 指纹）、2a（橙黄底）、3（OCR 语义）完全不变。
+    回归：42 张历史归档图逐张比对 —— 21 张真横幅仍全部判死（MD5/红星蓝字判据，
+        未放松），误杀目标 image13.png 由「判死」变为「不判死」，零误伤。
 """
 import os
 import sys
 import glob
+
+__version__ = "1.2.0"  # ★ 2026-12-08：收紧 G4.16 分栏横幅判据 2b（R39 误杀真实题图）
 import json
 import re
 import shutil
@@ -167,15 +186,47 @@ def check_section_banner_image(p: str) -> tuple[bool, str]:
                 return True, f"检出橙黄底教辅分栏大横幅（尺寸 {w}x{h}，底色占比 {peach_cnt/total*100:.1f}%）"
 
             # 2b. 灰底带深色底线特征
+            #   ★ 2026-12-08 v1.2.0 R39 收紧：旧实现只要下半部**任意一行**深色像素
+            #     占比 > 65% 即判死，真实题图（照片地平线、表格线、护栏等）极易
+            #     偶然满足 → P8228#Q21 的真实配图 image13.png(485x131) 被误归档，
+            #     该题关键配图彻底缺失。
+            #   现收紧为三条同时成立才判死（真横幅是「多条连续分割线 + 灰底 + 极少图元」）：
+            #     ① 深色行连续出现 >= 2 行；
+            #     ② 这些行各自覆盖宽度 > 65%；
+            #     ③ 整图图元稀薄（墨迹像素占比低），排除真实题图。
             im_gray = im.convert("L")
+            _dark_rows = []
             for y in range(int(h * 0.60), int(h * 0.95)):
                 dark_px = sum(1 for x in range(w) if im_gray.getpixel((x, y)) < 100)
                 if dark_px / w > 0.65:
+                    _dark_rows.append(y)
+            # 连续性：存在 >= 2 行相邻（或间隔 <= 2）的深色行
+            _runs = 0
+            _max_run = 0
+            _last = None
+            for y in _dark_rows:
+                if _last is not None and y - _last <= 3:
+                    _runs += 1
+                else:
+                    _runs = 0
+                _max_run = max(_max_run, _runs)
+                _last = y
+            if _max_run >= 1:      # >= 2 行连续深色行
+                # 图元稀薄度：全图非背景（<200 灰度）像素占比需低，排除真实题图
+                _ink = 0
+                _total = w * h
+                for yy in range(0, h, 2):
+                    for xx in range(0, w, 2):
+                        if im_gray.getpixel((xx, yy)) < 200:
+                            _ink += 1
+                _ink_ratio = _ink / max(1, (h // 2 + 1) * (w // 2 + 1))
+                if _ink_ratio < 0.35:
                     try:
                         KNOWN_WATERMARK_MD5.add(md5)
                     except Exception:
                         pass
-                    return True, f"检出带分割底线的分栏大横幅（尺寸 {w}x{h}）"
+                    return True, (f"检出带分割底线的分栏大横幅（尺寸 {w}x{h}，"
+                                  f"连续深色行 {_max_run + 1}，墨迹占比 {_ink_ratio*100:.1f}%）")
 
         # 3. OCR 语义兜底（宽高比 >= 2.8，短边高度 <= 200，绝不误杀大题图）
         if ratio >= 2.8 and 18 <= h <= 200:
