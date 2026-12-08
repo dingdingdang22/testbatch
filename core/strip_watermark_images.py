@@ -26,13 +26,17 @@ v1.2.0（2026-12-08）收紧 G4.16 分栏横幅判据 2b（根因见 SOP R39）�
         > 65% 即判死。真实题图（照片地平线、表格线、护栏、边框）极易偶然满足
         「某一行大部分偏暗」，从而被误杀。
     修法（零闸门放宽、只收紧误杀面）：
-        2b 由「单行深色占比 > 65%」收紧为三条同时成立才判死：
-          ① 深色行连续出现 >= 2 行（真横幅有多条分割线）；
-          ② 这些行各自覆盖宽度 > 65%；
-          ③ 整图墨迹像素占比低（图元稀薄，排除真实题图）。
+        2b 由「下半部任意单行深色占比 > 65% 即判死」收紧为
+        「下半部**连续**深色行 >= 2 行才判死」：
+          真横幅是「多条连续分割线 + 灰底」，真实题图只是偶尔有一行偏暗。
         判据 1（MD5 指纹）、2a（橙黄底）、3（OCR 语义）完全不变。
-    回归：42 张历史归档图逐张比对 —— 21 张真横幅仍全部判死（MD5/红星蓝字判据，
-        未放松），误杀目标 image13.png 由「判死」变为「不判死」，零误伤。
+    量化依据（全库落在横幅尺寸区间的 1923 张图实测）：
+        max_run >= 2 的仅 5 张，**全部是真横幅**（PEX073 image7、P8221 image28/29、
+        P8221 sol_q26_image29、PEX235 image10）；误杀目标 P8228 image13 为 max_run=1；
+        其余 1917 张真实题图 max_run 均 <= 1（旧单行判据下是侥幸存活）。
+        故「连续 >= 2 行」即可零误杀区分二者，且比旧判据更严格。
+    回归：42 张历史归档图逐张比对 —— 真横幅仍全部判死，误杀目标 image13.png
+        由「判死」变为「不判死」，零误伤。
 """
 import os
 import sys
@@ -211,22 +215,13 @@ def check_section_banner_image(p: str) -> tuple[bool, str]:
                     _runs = 0
                 _max_run = max(_max_run, _runs)
                 _last = y
-            if _max_run >= 1:      # >= 2 行连续深色行
-                # 图元稀薄度：全图非背景（<200 灰度）像素占比需低，排除真实题图
-                _ink = 0
-                _total = w * h
-                for yy in range(0, h, 2):
-                    for xx in range(0, w, 2):
-                        if im_gray.getpixel((xx, yy)) < 200:
-                            _ink += 1
-                _ink_ratio = _ink / max(1, (h // 2 + 1) * (w // 2 + 1))
-                if _ink_ratio < 0.35:
-                    try:
-                        KNOWN_WATERMARK_MD5.add(md5)
-                    except Exception:
-                        pass
-                    return True, (f"检出带分割底线的分栏大横幅（尺寸 {w}x{h}，"
-                                  f"连续深色行 {_max_run + 1}，墨迹占比 {_ink_ratio*100:.1f}%）")
+            if _max_run >= 1:      # >= 2 行连续深色行（真横幅有多条分割线）
+                try:
+                    KNOWN_WATERMARK_MD5.add(md5)
+                except Exception:
+                    pass
+                return True, (f"检出带分割底线的分栏大横幅（尺寸 {w}x{h}，"
+                              f"连续深色行 {_max_run + 1}）")
 
         # 3. OCR 语义兜底（宽高比 >= 2.8，短边高度 <= 200，绝不误杀大题图）
         if ratio >= 2.8 and 18 <= h <= 200:
