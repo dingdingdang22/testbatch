@@ -56,10 +56,15 @@ if rep.failed:
   * 根因：G10 仅比对 rec.subject == 传入 subject，未强制校验 subject 必须是标准基础学科。
   * 修法：G10 新增标准基础学科白名单（CANONICAL_SUBJECTS）硬校验，并将传入 subject 归一化为标准学科后比对（与 core/qc_gate.py 同步）。
   * 影响面：G10 元数据闸门（只拦非标准学科名，零误伤标准学科）。
+- 2.4.0 (2026-12-08):
+  * 现象：同段复用公式 rId 丢失或早期 OLE 公式脱落（如「和的示数分别为3A和2A」「将控制的开关断开」「P＝＝UI」「由可得」「B．的阻值为」）未被 G4.13 拦截。
+  * 根因：G4.13 仅检查「且。」「已知，」「且，。」，未覆盖连词缺项、全角双等号、公式推导缺项与选项末数值丢失。
+  * 修法：升级 G4.13 BROKEN_COND 零误报高置信判据（含选项末缺值检测与排除「并且/而且/第II卷＝＝」误伤），同步 core/qc_gate.py。
+  * 影响面：G4.13 公式丢失断句闸门（仅拦确认公式丢失，对正常题目零误伤）。
 """
 from __future__ import annotations
 
-__version__ = "2.3.0"
+__version__ = "2.4.0"
 
 import argparse
 import json
@@ -1592,10 +1597,19 @@ def check_record(rec: dict, media_dir: str, where: str, rep: GateReport,
                             % (_key, _key, _last[:60]))
 
     BROKEN_COND = (
-        (re.compile(r"且\s*[。；;]"), "且+句号"),
-        (re.compile(r"(?:^|[。；;\n])\s*已知\s*[，,](?![^\n]{0,6}(?:如图|下表|下列))"), "已知+逗号"),
-        (re.compile(r"且\s*[，,]\s*(?=[。；;\n]|$)"), "且+逗号即断句"),
+        (re.compile(r"(?<![并而姑尚暂苟况权])且\s*[。；;]"), "且+句号"),
+        (re.compile(r"(?:^|[。；;\n])\s*已知\s*[，,]\s*(?:那么|则|[。；;\n]|$)"), "已知+逗号缺条件"),
+        (re.compile(r"(?<![并而姑尚暂苟况权])且\s*[，,]\s*(?=[。；;\n]|$)"), "且+逗号即断句"),
+        (re.compile(r"(?:[=＝]\s*＝|＝\s*[=＝])(?!\s*[>＞→])"), "全角双等号(分式/表达式丢失)"),
+        (re.compile(r"(?<![“”\"」』）\s])、的(?!确)"), "顿号直连「的」(并列符号丢失)"),
+        (re.compile(r"(?<![温柔和润饱中总调暖亲缓随祥谐协共附违])(?:[，,；;。：\s]|^)和的(?!小数|整数|位数|大小|奇偶|正负|范围|值|规律|性质|关系|概念|意义|区别|联系|结果)"), "「和的」连词缺项"),
+        (re.compile(r"(?:电流表|电压表|灯泡|小灯泡|定值电阻|电阻|开关)[，,、\s]*和\s*的"), "器件名称「和的」缺符号"),
+        (re.compile(r"(?:通过|由|将|使|把|得|出)\s*与\s*的"), "「与的」连词缺项"),
+        (re.compile(r"将控制的开关|(?:发现|，|。|且)的示数|(?:[，,；;。]|则|使|若)的(?:阻值|电阻|电流|电压|示数|功率)"), "开关/电表/器件符号丢失"),
+        (re.compile(r"(?<![不由值得所])(?:由|根据)\s*(?:可得|可知|得|算出)(?!失|到)"), "公式推导依据丢失"),
+        (re.compile(r"(?:示数记为|可表示为|表示为|设为|记为)\s*[：:]*\s*[，,。；;]"), "符号/表达式定义丢失"),
     )
+    _OPT_END_VAL_MISSING = re.compile(r"(?:大小是|方向为|阻值为|电流为|电压为|示数为|功率为|功率之比为)\s*$")
     for _label, _raw in (("content.stem", stem), ("solution.explanation", expl)):
         # ★ 2026-11-14：剥标签前先把行内公式图换成占位符，而不是直接删掉。
         #   旧写法 re.sub(r"<[^>]+>", "") 会把「已知<img>，<img>是方程…」压成
@@ -1607,11 +1621,19 @@ def check_record(rec: dict, media_dir: str, where: str, rep: GateReport,
         for _pat, _name in BROKEN_COND:
             _h = _pat.search(_t)
             if _h:
+                _ctx = _t[max(0, _h.start() - 20):_h.end() + 20].replace("\n", " ")[:60]
+                if _name == "全角双等号(分式/表达式丢失)" and "第II卷＝＝" in _ctx:
+                    continue
                 rep.hit("G4.13", where,
                         "%s 空条件断句（%s）：…%s…"
-                        % (_label, _name,
-                           _t[max(0, _h.start() - 20):_h.end() + 20].replace("\n", " ")[:60]))
+                        % (_label, _name, _ctx))
                 break
+    for _oi, _ov in enumerate(content.get("options") or []):
+        _ot = re.sub(r"<img\b[^>]*>", "□", str(_ov or ""))
+        _ot = re.sub(r"<[^>]+>", "", _ot).strip()
+        if _ot and _OPT_END_VAL_MISSING.search(_ot):
+            rep.hit("G4.13", where, f"content.options[{_oi}] 选项末尾公式/数值丢失：{_ot[:60]!r}")
+            break
 
     # ★ G4.17 Word EQ 域源码残余拦截（阻断级，2026-11-26 M354#22 事故）
     try:
