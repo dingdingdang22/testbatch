@@ -242,6 +242,14 @@ def strip_embedded_blank_answers(text: str) -> str:
       填空位之间的连接成分，本身不是答案；
     · 被填进横线的答案特征是**以实义字符开头**（汉字/字母/数字/公式），
       哪怕它全是汉字（`平移`、`向下`）也是剧透。
+
+  ⚠️ 2026-12-09 R40 追加放行（PEX235#Q4 实证，物理9 批次 20261209）：
+    第四种形态是「**真填空位 + 单位/等式正文**」：`1MHz=_____ kHz.   1 kHz=______Hz.`
+    中第一个空位后面接的是题干正文（单位 kHz 与下一个等式），不是被填进横线的答案。
+    旧口径因 body 不含汉字且含非标点字符而误判为剧透 → 4 空被压成 2 空，
+    且「kHz」单位丢失造成「1MHz=___Hz」的事实错误。
+    现按「空格 + 拉丁字母单位（可带 ^数字 或 /单位）+ 分隔符」的极窄形态放行，
+    含中文或 <u> 的形态一律不放行，内嵌答案识别能力零削弱。
     """
     if not text or "__" not in text:
         return text
@@ -291,6 +299,23 @@ def strip_embedded_blank_answers(text: str) -> str:
             and "<u>" in body.lower()
             and re.match(r"^\s*(?:<u\b|[^<\u4e00-\u9fff]{0,12}<u\b)", body, re.I)
         )
+        # ★ 2026-12-09 R40（PEX235#Q4 实证）：真填空位 + 「单位/等式正文」形态放行。
+        #   源卷 `1MHz=_____ kHz.   1 kHz=______Hz. …` 的第一个空位后面跟的是
+        #   **题干正文**（单位 kHz 与另一个等式），不是被填进横线的答案；
+        #   但 body 不含汉字且含非标点字符 → 被误判为内嵌剧透 → 4 空被压成 2 空，
+        #   且「kHz」单位丢失造成「1MHz=___Hz」的事实错误。
+        #   判据极窄：body 必须形如「空格 + 拉丁字母单位(可带数字/^) + 分隔符」，
+        #   且不含中文、不含 <u>、不含中文标点。
+        _unit_tail = re.match(
+            r"^\s*[A-Za-z]{1,4}(?:\^?[0-9]{0,3})?\s*(?:[/·][A-Za-z]{1,4})?\s*(?:[.．=＝,，;；]|$)",
+            plain_body,
+        )
+        _is_blank_with_unit_tail = bool(
+            _unit_tail
+            and not _HAS_CJK.search(plain_body)
+            and "<u>" not in body.lower()
+            and not _LEAD_PUNCT.match(plain_body)
+        )
         is_answer_fill = bool(
             has_u_leak
             or (
@@ -300,6 +325,7 @@ def strip_embedded_blank_answers(text: str) -> str:
                 and not _LEAD_PUNCT.match(plain_body)
                 and not _HAS_CJK.search(plain_body)
                 and not re.fullmatch(r"(?:[（(]\d{1,2}[)）]|[\u2460-\u24ff])", plain_body)
+                and not _is_blank_with_unit_tail
             )
         )
         if is_answer_fill:

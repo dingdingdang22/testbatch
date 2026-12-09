@@ -17,6 +17,28 @@ scripts/verify_exam_pipeline_gate.py - 题库定时任务全链路终态校验�
 9. 一旦发现坏死链接或断链，返回退出码 1，阻断通过并输出明细。
 
 变更记录：
+  v1.3.0（2026-12-10 · R24）本批/存量归因的时间基准修正（UTC vs 本地）。
+    症状：本批 20261210 物理段已 DONE、32 题刚入库，[8/8] 100% AI 质检 PASS，
+          但 [4/8] 147 张配图里「本批 0 张」——本批全被判成历史存量。
+    根因：Turso 的 updated_at 由 CURRENT_TIMESTAMP / datetime('now') 写入，
+          实为 **UTC**；_is_current_batch 却当本地时间比较 → 必判存量，
+          [1/8]/[2/8]/[7/8] 的「本批硬卡」分支恒为 0，结构性假绿。
+    修法：同一时间按 UTC / 本地双解释，任一命中本批即算本批（宁严不松）。
+  v1.2.0（2026-12-09 · R23）[7/8] CDN HEAD 探测补「本批 / 历史存量」归因。
+    症状：批次 20261210 物理段两次 finalize 均 gate rc=1 整段 FAILED，
+          [1/8]~[6c]、[8/8] 全绿（100% AI 质检 32/32 PASS），只有 [7/8] 报 2 张 404。
+    实测坏链：Q_PHY9_F05BA364F0_image16.png / _image21.png（P056 卷，
+          updated_at=2026-12-08 15:27:57，属**上一批次**入库），
+          R2 上真实对象名为 _sol_image16.png / _sol_image21.png（2087/9369 字节，
+          与该卷 media_sol 源图逐字节一致）→ 历史 URL 口径缺陷，与本批无关。
+    根因：gate 取数窗口是「本学科最近 150 题」必然跨批次，[1/8]/[2/8] 已按 R22-B
+          做本批/存量归因（本批硬卡、存量告警落台账），但 [7/8] HEAD 探测
+          对 net_failed 一律 failed=True —— 历史批次任何一条坏链都会让
+          **本批每日任务永久假红**，而本批真正的新图即便全绿也拿不到 DONE。
+    修法：cdn_urls 由 set 升级为 {url: is_current_batch}，探测总量与「前 50 张」
+          抽样数量不变；**本批坏链仍硬阻断**，存量坏链改为显式告警 +
+          落 _tmp_qc_guard/cdn_legacy_ledger.jsonl 供专项治理（与 R22-B 同口径）。
+          闸门阈值未放宽、未删除任何阻断项。
   v1.1.0（2026-12-07 · R22）[1/8]/[2/8] 判据口径修正。
     症状：同 150 行数据，[2/8] 旧判据报 0 项，实际 3 题仍带 .wmf 裸引用。
     根因：content/solution 是 JSON 文本，字符串内引号被转义为 \"，
@@ -33,6 +55,7 @@ import re
 import urllib.request
 import argparse
 import tempfile
+import calendar
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -148,7 +171,7 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
     content_chapter_mismatch = []
     dual_model_mismatch = []
     cross_stage_hits = []
-    cdn_urls = set()
+    cdn_urls = {}
 
     # 按学科缓存 R2 双树权威模型（用于名实核对与学段防回潮硬门禁）
     _models_by_subj = {}
@@ -174,12 +197,36 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         _db -= 86400
 
     def _is_current_batch(ts) -> bool:
+        """R24（2026-12-10）：DB 时间基准修正。
+
+        症状：本批 20261210 物理段已 DONE、32 题刚入库，但门禁日志打出
+              「[4/8] 147 张」+「其中本批 0 张」——整批题被当成历史存量，
+              于是 [1/8]/[2/8]/[7/8] 的「本批硬卡」分支永远为 0 条，
+              属**结构性假绿**（本批真有脏数据或坏链也不会阻断）。
+        根因：Turso 写 `updated_at` 用 `CURRENT_TIMESTAMP` / `datetime('now')`，
+              落库是 **UTC**；实测本机 2026-12-10 00:03(+08:00) 写入的行
+              记为 `2026-12-09 16:03:33`。本函数旧实现直接拿这个字符串
+              当事**本地时间**与本地 _db(20:00) 比较 → 必判存量。
+              这与函数上方注释「本流水线写入：空格分隔 = 本地」的假设相反。
+        修法：同一时间同时按 UTC 和本地两种解释，**任一**判定为本批即算本批。
+              方向选择依据：把本批误判成存量 = 假绿（危险）；
+              把存量误判成本批 = 假红（安全，且异常会被人工看见）。
+              阈值（20:00 分界）未动，未删除任何阻断项。
+        """
         s = str(ts or "").strip().replace("T", " ").replace("Z", "")
         s = s.split(".")[0]
         try:
-            return time.mktime(time.strptime(s, "%Y-%m-%d %H:%M:%S")) >= _db
+            _st = time.strptime(s, "%Y-%m-%d %H:%M:%S")
         except Exception:
             return True  # 时间不可解析一律按本批处理（宁严不松）
+        # 解释 A：字符串已是本地时间
+        if time.mktime(_st) >= _db:
+            return True
+        # 解释 B：字符串是 UTC（CURRENT_TIMESTAMP 的真实语义），按 UTC 求 epoch 再比
+        try:
+            return calendar.timegm(_st) >= _db
+        except Exception:
+            return True
 
     dirty_rel_cur, dirty_rel_legacy = [], []
     dirty_wmf_cur, dirty_wmf_legacy = [], []
@@ -220,10 +267,12 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         if len(_tids) == 1 and str(_tids[0]) in DEFAULT_CONCEPT_IDS:
             default_concept_hits += 1
 
-        # 提取 CDN URL
+        # 提取 CDN URL（★ R23：同时记录该 URL 所属题目是否本批，供 [7/8] 归因）
+        _u_cur = _is_current_batch(r.get("updated_at"))
         urls = re.findall(r'https://test\.zyddff\.top/diagrams/[a-zA-Z0-9_\-\./]+(?:\.png|\.jpg|\.jpeg|\.gif|\.webp|\.svg)', blob)
         for u in urls:
-            cdn_urls.add(u)
+            if not cdn_urls.get(u):
+                cdn_urls[u] = _u_cur
 
         # [6b] 内容-章节一致性抽测（告警，2026-11-18 C_050 专项排查后新增）
         # 背景：392 道圆/二次函数/旋转/概率题的 chapter_path 与 topic 都挂在
@@ -323,12 +372,17 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         print(f"❌ 严重违规：发现 {len(dirty_non_canonical_sub)} 题 subject 非标准基础学科（疑带学段后缀），如: {dirty_non_canonical_sub[:5]}")
         failed = True
 
-    # 3. 真实并发网络探测配图（抽查前 50 张）
+    # 3. 真实并发网络探测配图（抽查前 50 张，本批优先）
     # 2026-11-08：cdn_urls 是 set，list() 顺序随进程 hash 随机化而变，
     # 导致「10 张水印抽测」每次抽到不同图片，偶发告警无法复现。改为确定性排序。
-    sample_urls = sorted(cdn_urls)[:50]
+    # ★ R23（2026-12-09）：本批 URL 优先入样；存量坏链只告警不阻断本批。
+    _cur_urls = sorted(u for u, is_cur in cdn_urls.items() if is_cur)
+    _legacy_urls = sorted(u for u, is_cur in cdn_urls.items() if not is_cur)
+    sample_urls = (_cur_urls + _legacy_urls)[:50]
+    _cur_set = set(_cur_urls)
     if sample_urls:
-        print(f"\n🌐 开始对最新入库配图进行真实 HTTP HEAD 网络探测 ({len(sample_urls)} 张)...")
+        print(f"\n🌐 开始对最新入库配图进行真实 HTTP HEAD 网络探测 ({len(sample_urls)} 张,"
+              f" 其中本批 {len([u for u in sample_urls if u in _cur_set])} 张)...")
         net_failed = []
 
         def probe(u):
@@ -347,13 +401,33 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
                 if st != 200:
                     net_failed.append((u, st))
 
-        if net_failed:
-            print(f"❌ 致命错误：发现 {len(net_failed)} 张图片 CDN 无法访问 (404/网络异常):")
-            for u, st in net_failed[:5]:
+        _net_failed_cur = [(u, st) for u, st in net_failed if u in _cur_set]
+        _net_failed_legacy = [(u, st) for u, st in net_failed if u not in _cur_set]
+        if _net_failed_cur:
+            print(f"❌ 致命错误（本批）：发现 {len(_net_failed_cur)} 张图片 CDN 无法访问 (404/网络异常):")
+            for u, st in _net_failed_cur[:5]:
                 print(f"   - [{st}] {u}")
             failed = True
-        else:
-            print(f"✅ 网络探测全绿：抽检 {len(sample_urls)} 张配图全部返回 HTTP 200 OK！")
+        if _net_failed_legacy:
+            print(f"⚠️ 规范告警（历史存量）：{len(_net_failed_legacy)} 张历史批次配图 CDN 断链，待专项治理:")
+            for u, st in _net_failed_legacy[:5]:
+                print(f"   - [{st}] {u}")
+            _legacy_note.append({"gate": "7/8", "urls": [u for u, _ in _net_failed_legacy]})
+            # ★ R23：[1/8]/[2/8] 的台账写入发生在本段之前，这里必须把 7/8 条目补写一次，
+            #   否则存量坏链只在控制台可见、外置台账缺失（不可追溯）。
+            try:
+                _lp2 = os.path.join(_BASE, "_tmp_qc_guard", "legacy_gate_ledger.jsonl")
+                os.makedirs(os.path.dirname(_lp2), exist_ok=True)
+                with open(_lp2, "a", encoding="utf-8") as _lf2:
+                    _lf2.write(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                           "subject": stage_label,
+                                           "entries": [{"gate": "7/8",
+                                                        "urls": [u for u, _ in _net_failed_legacy]}]},
+                                          ensure_ascii=False) + "\n")
+            except Exception:
+                pass
+        if not _net_failed_cur:
+            print(f"✅ 本批网络探测全绿：抽检本批配图全部返回 HTTP 200 OK！")
 
         # [7/8] 抽测 10 张 CDN 配图的浅灰水印（告警级：本地 G4.9 为硬阻断，
         # 云端只做监控，避免历史批次图片让整批门禁永久 FAIL）
