@@ -30,10 +30,15 @@ python convert_wmf_to_png.py --dir D:/zy/project/testbatch/work_eng9_scan --rewr
   * 根因：.emf 分支无脑乘 scale 放大且无尺寸上限；历史已落盘 PNG 仅检查 >=2800px 未拦截 1500~2799px 极细线淡图。
   * 修法：.emf 分支增加最大边长 2000px 上限（超限先按需加粗细线再 LANCZOS 缩放到 1600px）；convert_dir 补充 1500px+ 且暗像素占比 <0.3% 的极细线淡图自愈判定。
   * 影响面：convert_wmf_to_png.py 全量 WMF/EMF 转换流程。
+- 2.2.0 (2026-12-10):
+  * 现象：跨卷复用 PID 时旧卷残留 PNG（如 786x177 卷头横幅、345x143/622x56 解析截图或无关抛物线图）比新解包的 .wmf 更新时间更早，却因高度 <350px 逃过旧 is_junk 判据被跳过覆盖。
+  * 根因：convert_dir() 未校验源 WMF/EMF 与目标 PNG 的 mtime 顺序，且小 WMF 膨胀成扁宽横幅/长条解析图未被识别。
+  * 修法：新增源 WMF/EMF 比现有 PNG 更晚更新（mtime 差 > 2s）硬重转；扩大 src_sz<4000 小 WMF 膨胀自愈覆盖至宽横幅/高>=120/面积>=25000px。
+  * 影响面：convert_dir() 全量 WMF/EMF 转换及历史覆盖污染自愈。
 """
 from __future__ import annotations
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 import argparse
 import hashlib
@@ -337,47 +342,61 @@ def convert_dir(root: str, scale: int = 6, dry_run: bool = False,
                 m2p[wf] = png_name
                 if os.path.exists(dst) and os.path.getsize(dst) > 0:
                     is_junk = False
+                    junk_reason = "检出历史畸形大废图/异常产物，自动重生成"
                     try:
-                        with Image.open(dst) as ex:
-                            # ★ 2026-11-02 历史畸形废图自愈防线：
-                            # 1. 调色板模式（P模式）小公式：历史迁移时被占位废图（如 500x500 椭圆/圆圈）污染
-                            # 2. 源 WMF/EMF 是小公式 (< 5KB)，但现有 PNG 却异常膨胀为大方框 (>= 400x350)
-                            src_sz = os.path.getsize(src)
-                            if ex.mode == "P" and src_sz < 5000:
-                                is_junk = True
-                            elif src_sz < 4000 and (ex.width >= 400 and ex.height >= 350):
-                                is_junk = True
-                            elif ex.width <= 15 or ex.height <= 15:
-                                # ★ 2026-11-06 历史极小碎片/被同名微小图污染自愈：
-                                # 真实公式图在 6x 缩放下的宽或高绝不可能 <= 15px，异常极小图必为覆盖废图
-                                is_junk = True
-                            elif ex.width >= 2800 or ex.height >= 2800:
-                                # ★ 2026-11-26 非 MathType 矢量插图误走自绘引擎会胀成近万像素且线条极淡/丢弧丢字
-                                is_junk = True
-                            else:
-                                _min_l, _ = ex.convert("L").getextrema()
-                                if _min_l >= 250:
-                                    # ★ 2026-11-26 全白无前景像素废图自愈
+                        # ★ 2026-12-10 根治跨卷残留污染（M182/M172/M120 实证）：
+                        #   若源 WMF/EMF 修改时间明显晚于现有 PNG（>2s），说明该 PNG 是历史旧卷残留
+                        #   顶替了新解包的 WMF，必须强制重转覆盖，绝不可跳过。
+                        if os.path.getmtime(src) > os.path.getmtime(dst) + 2.0:
+                            is_junk = True
+                            junk_reason = "源 WMF/EMF 更新于现有 PNG（跨卷陈旧残留），强制覆盖重生成"
+                    except OSError:
+                        pass
+                    if not is_junk:
+                        try:
+                            with Image.open(dst) as ex:
+                                # ★ 2026-11-02 历史畸形废图自愈防线：
+                                # 1. 调色板模式（P模式）小公式：历史迁移时被占位废图（如 500x500 椭圆/圆圈）污染
+                                # 2. 源 WMF/EMF 是小公式 (< 4KB)，但现有 PNG 却异常膨胀为横幅/解析长图/大图
+                                src_sz = os.path.getsize(src)
+                                if ex.mode == "P" and src_sz < 5000:
                                     is_junk = True
-                                elif max(ex.width, ex.height) >= 1500:
-                                    import numpy as np
-                                    _arr = np.array(ex.convert("L"))
-                                    if float((_arr < 200).mean()) < 0.003:
-                                        # ★ 2026-12-06 1500px+ 极细线淡图（缩略后不可见）自愈
+                                elif src_sz < 4000 and (
+                                    (ex.width >= 380 and ex.height >= 120)
+                                    or (ex.width * ex.height >= 25000 and max(ex.width, ex.height) >= 220)
+                                ):
+                                    is_junk = True
+                                elif ex.width <= 15 or ex.height <= 15:
+                                    # ★ 2026-11-06 历史极小碎片/被同名微小图污染自愈：
+                                    # 真实公式图在 6x 缩放下的宽或高绝不可能 <= 15px，异常极小图必为覆盖废图
+                                    is_junk = True
+                                elif ex.width >= 2800 or ex.height >= 2800:
+                                    # ★ 2026-11-26 非 MathType 矢量插图误走自绘引擎会胀成近万像素且线条极淡/丢弧丢字
+                                    is_junk = True
+                                else:
+                                    _min_l, _ = ex.convert("L").getextrema()
+                                    if _min_l >= 250:
+                                        # ★ 2026-11-26 全白无前景像素废图自愈
                                         is_junk = True
-                                elif force:
-                                    sh = _sharpness(ex)
-                                    if sh < MIN_SHARPNESS:
-                                        is_junk = True
-                    except Exception:
-                        is_junk = True
+                                    elif max(ex.width, ex.height) >= 1500:
+                                        import numpy as np
+                                        _arr = np.array(ex.convert("L"))
+                                        if float((_arr < 200).mean()) < 0.003:
+                                            # ★ 2026-12-06 1500px+ 极细线淡图（缩略后不可见）自愈
+                                            is_junk = True
+                                    elif force:
+                                        sh = _sharpness(ex)
+                                        if sh < MIN_SHARPNESS:
+                                            is_junk = True
+                        except Exception:
+                            is_junk = True
 
                     if not is_junk and not force:
                         result["skipped"].append(f"{pid}/{dname}/{png_name}")
                         continue
                     if is_junk:
                         result["replaced_blurry"].append(
-                            f"{pid}/{dname}/{png_name}（检出历史畸形大废图/异常产物，自动重生成）")
+                            f"{pid}/{dname}/{png_name}（{junk_reason}）")
                 if dry_run:
                     result["converted"].append(f"{pid}/{dname}/{wf} → {png_name}（dry-run）")
                     continue

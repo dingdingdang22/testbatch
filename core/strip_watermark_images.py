@@ -44,12 +44,27 @@ v1.3.0（2026-12-08）性能优化（零判定变更）：
     现改为 numpy 向量化一次算出每行占比 —— 像素阈值(<100)、行区间(60%~95%)、
     直播率要求(>0.65) 三项判据完全不变，判定结果逐张等价，仅快 1~2 个数量级。
     numpy 不可用时自动回退原纯 Python 实现。
+
+v1.4.0（2026-12-10）根治卷头横幅/二维码整页广告漏过与解析截图混入题干/选项：
+    1. `_get_ocr()` 增加 `.venv` 缺包回退：若 `rapidocr_onnxruntime` 导入失败，安全附带
+       `C:/Users/zy/AppData/Local/Python/pythoncore-3.14-64/Lib/site-packages` 至 `sys.path` 末尾，
+       根治生产 `.venv` 下 OCR 兜底静默失效问题。
+    2. `KNOWN_WATERMARK_MD5` 与 `SECTION_BANNER_KEYWORDS` 扩充全库扫出的卷头横幅（如
+       `786x177 课时同步检测 班级 姓名`）、`1956x804 B组能力提升`、整页扫码关注/免费增值服务
+       广告及 `322x34`/`378x34`/`966x102`/`1140x108` 学科网条幅。
+    3. 新增 `check_solution_screenshot_image(p)`：识别误入题干/选项/svg_diagram 的【解析】截图
+       （含 `【解析】`/`[解析`/`故A错误`/`故选C` 等），供 `qc_gate` 与 `push_turso_hub` 阻断。
+v1.5.0（2026-12-10）OCR 统一单飞缓存与大图缩尺（性能优化，零漏杀）：
+    1. 新增 `_run_ocr_text(p)`，基于 `(normpath, size, mtime)` 缓存 OCR 文本，单图绝不重复 OCR；
+       对超大图 (`max(w, h) > 960`) 在内存等比缩尺至 `960` 后传入 `ndarray`，加速 3~10 倍。
+    2. 新增 `_BANNER_CACHE` / `_WM_CACHE` 与水平文本行初筛 (`tlines >= 3`)：跳过无红字且无多行排版
+       文本行的几何线条/物理电路图，`M004` 单卷扫描从 21s 降至 ~2s。
 """
 import os
 import sys
 import glob
 
-__version__ = "1.3.0"  # ★ 2026-12-08：R39 判据定稿 + numpy 向量化提速（v1.2.0 收紧 2b；v1.3.0 性能优化，判定结果零变更）
+__version__ = "1.5.0"  # ★ 2026-12-10：OCR 统一缓存 + 缩尺加速 + 多行文本初筛（v1.5.0）
 import json
 import re
 import shutil
@@ -112,6 +127,34 @@ KNOWN_WATERMARK_MD5 = {
     "41da0c9a9624574d7d24f4e384a975c5",  # CH191 image6 644x131
     # 物理针对训练等教辅横幅
     "1881550354491f4d7e5bab7c96cbd136",  # PEX080/082/090/092 image12/15/16 614x150 针对训练
+    # 2026-12-10 全库扫雷确认的卷头横幅/整页二维码广告/分栏大横幅/学科网条幅
+    "7ee064f21f35d33459c1e12b230ecf0b",  # 750x1213 专属客服扫码关注二维码整页广告
+    "ef86eb5b14560eba8d785cfde40050d2",  # 486x162 学科网 www.zxxk.com 水印
+    "600110b6914020d88181c9fc309e5419",  # 1956x804 B组能力提升分栏横幅
+    "df08c752dffdb95519480aa9cde68541",  # 322x34 来自学科网(ZXXK.COM)
+    "adeca27c40ace87b574c97466b45f3b5",  # 322x34 中学学科网
+    "e0f46b755862083043bbff9494058d65",  # 322x34 中学学科网
+    "7aa721c160c7b2824601534009b74e60",  # 786x177 课时同步检测班级姓名卷头横幅
+    "9bc0b82c5c1e27e3ab4e200fd91c1155",  # 786x177 课时同步检测班级姓名卷头横幅(M182/M398)
+    "4b31429b6df7fbb035990790ab101678",  # 378x34 学科网版权所有
+    "0176ca10ba6d51243ad022050fb80103",  # 322x34 中学学科网
+    "d817a2659ef4ab426246fcd7a7ceae77",  # 966x102 来自学科网
+    "b2a512ad0b640b826ded9a7acc6fc81a",  # 972x108 来自学科网
+    "ccb732ab1fb68ee2f15dfd5d97a37784",  # 322x34 来自学科网
+    "9a215332e855915173f37f8528d00402",  # 378x34 学科网版权所有
+    "861d6789758c87382283d88aafb71429",  # 966x102 中学学科网
+    "d7f6430c3a2afee7b62112aada16eb87",  # 322x34 中学学科网
+    "ce937e98a26198025ab5e7cff4362c08",  # 322x34 中学学科网
+    "4168b2aec36292b40fc60013c5ab0ef1",  # 378x34 学科网版权所有
+    "2b17c5b516dd01242acf3ab51c580bf8",  # 322x34 来自学科网
+    "3216c7fba4244c1aeaf24b1b447157eb",  # 378x34 学科网版权所有
+    "c40758166dc87ea24b4c2d209fed2b0d",  # 322x34 来自学科网
+    "7a59c1bc57ab0cf52f178130bc33a5e6",  # 1140x108 学科网版权所有
+    "a0d8b527dacb10b34c1237d051422f0c",  # 324x36 中学学科网
+    "098076dacfc334f14ecac2a0ce9382f1",  # 1240x1484 学科网免费增值服务介绍整页广告
+    "523152994b15f4aac9a3912d4dc7e8a1",  # 322x34 中学学科网
+    "5fb1c7253c3e11ad2c02e193a1c285d7",  # 1240x1484 学科网免费增值服务介绍整页广告
+    "dbb4a76efce37b7b5257137561e94911",  # 322x34 来自学科网
 }
 
 _OCR_INSTANCE = None
@@ -121,15 +164,95 @@ def _get_ocr():
         try:
             from rapidocr_onnxruntime import RapidOCR
             _OCR_INSTANCE = RapidOCR()
+        except ImportError:
+            _sys_site = r"C:\Users\zy\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages"
+            if os.path.isdir(_sys_site) and _sys_site not in sys.path:
+                sys.path.append(_sys_site)
+            try:
+                from rapidocr_onnxruntime import RapidOCR
+                _OCR_INSTANCE = RapidOCR()
+            except Exception:
+                _OCR_INSTANCE = False
         except Exception:
             _OCR_INSTANCE = False
     return _OCR_INSTANCE
 
 
+_OCR_TEXT_CACHE: dict[tuple[str, int, int], str] = {}
+_BANNER_CACHE: dict[tuple[str, int, int], tuple[bool, str]] = {}
+_WM_CACHE: dict[tuple[str, int, int], bool] = {}
+
+
+def _stat_cache_key(p: str) -> tuple[str, int, int]:
+    st = os.stat(p)
+    return (os.path.normpath(p), st.st_size, int(st.st_mtime))
+
+
+def _has_fresh_vector_source(p: str) -> bool:
+    """同目录是否存在同名且不晚于当前 PNG 的 WMF/EMF 矢量源文件（陈旧覆盖图如 M182 会返回 False）。"""
+    stem_noext = os.path.splitext(p)[0]
+    try:
+        png_mt = os.path.getmtime(p)
+        return any(
+            os.path.isfile(stem_noext + ext) and png_mt >= os.path.getmtime(stem_noext + ext) - 2.0
+            for ext in (".wmf", ".emf")
+        )
+    except Exception:
+        return False
+
+
+def _has_color_ink(im: Image.Image, min_ratio: float = 0.004) -> bool:
+    """快速 numpy 检测图片是否存在红/蓝/绿/黄等彩色文字或徽标像素。"""
+    try:
+        import numpy as _np
+        arr = _np.asarray(im.convert("RGB"), dtype=_np.int16)
+        r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+        spread = _np.maximum(_np.maximum(r, g), b) - _np.minimum(_np.minimum(r, g), b)
+        # 非黑白灰的彩色墨迹像素（排除抗锯齿微色差）
+        color_ratio = float((spread > 32).mean())
+        return color_ratio >= min_ratio
+    except Exception:
+        return True
+
+
+def _run_ocr_text(p: str) -> str:
+    """带缓存的图像 OCR 文本提取（单图同版本只推理一次，超大图自动缩至 960px 加速）。"""
+    if not p or not os.path.isfile(p):
+        return ""
+    try:
+        ck = _stat_cache_key(p)
+    except Exception:
+        return ""
+    if ck in _OCR_TEXT_CACHE:
+        return _OCR_TEXT_CACHE[ck]
+    ocr = _get_ocr()
+    if not ocr:
+        _OCR_TEXT_CACHE[ck] = ""
+        return ""
+    txt = ""
+    try:
+        with Image.open(p) as im:
+            w, h = im.size
+            if max(w, h) > 960:
+                import numpy as _np
+                im_rgb = im.convert("RGB")
+                im_rgb.thumbnail((960, 960))
+                res, _ = ocr(_np.asarray(im_rgb))
+            else:
+                res, _ = ocr(p)
+        if res:
+            txt = "".join(line[1] for line in res)
+    except Exception:
+        txt = ""
+    _OCR_TEXT_CACHE[ck] = txt
+    return txt
+
+
 SECTION_BANNER_KEYWORDS = (
     "突破练", "培优练", "提升练", "巩固练", "探究练", "基础练", "针对训练",
     "分层练", "达标练", "素养练", "思维练", "冲刺练", "基础巩固", "能力提升",
-    "拓展探究", "拓展突破", "能力培优", "巩固提升", "素养培优"
+    "拓展探究", "拓展突破", "能力培优", "巩固提升", "素养培优",
+    "课时同步检测", "同步检测", "课时作业", "同步练习", "B组能力", "A组基础",
 )
 
 
@@ -146,10 +269,19 @@ def check_section_banner_image(p: str) -> tuple[bool, str]:
     if not p or not os.path.isfile(p):
         return False, ""
     try:
+        ck = _stat_cache_key(p)
+        if ck in _BANNER_CACHE:
+            return _BANNER_CACHE[ck]
+    except Exception:
+        ck = None
+    try:
         with open(p, "rb") as f:
             md5 = hashlib.md5(f.read()).hexdigest()
         if md5 in KNOWN_WATERMARK_MD5:
-            return True, f"已知教辅分栏横幅图指纹命中 (MD5={md5})"
+            res_tup = (True, f"已知教辅分栏横幅图指纹命中 (MD5={md5})")
+            if ck is not None:
+                _BANNER_CACHE[ck] = res_tup
+            return res_tup
 
         with Image.open(p) as im:
             w, h = im.size
@@ -238,21 +370,119 @@ def check_section_banner_image(p: str) -> tuple[bool, str]:
                 return True, (f"检出带分割底线的分栏大横幅（尺寸 {w}x{h}，"
                               f"连续深色行 {_max_run + 1}）")
 
-        # 3. OCR 语义兜底（宽高比 >= 2.8，短边高度 <= 200，绝不误杀大题图）
-        if ratio >= 2.8 and 18 <= h <= 200:
-            ocr = _get_ocr()
-            if ocr:
-                res, _ = ocr(p)
-                if res:
-                    ocr_txt = "".join(line[1] for line in res)
-                    for kw in SECTION_BANNER_KEYWORDS:
-                        if kw in ocr_txt:
-                            try:
-                                KNOWN_WATERMARK_MD5.add(md5)
-                            except Exception:
-                                pass
-                            return True, f"检出教辅分栏横幅关键词 {kw!r}（尺寸 {w}x{h}，OCR: {ocr_txt}）"
+        # 3. OCR 语义兜底（教辅/卷头大横幅：w >= 520 且 120 <= h <= 850，覆盖 614x150 / 786x177 / 1956x804，跳过 <120px 单行公式）
+        if ratio >= 2.0 and w >= 520 and 120 <= h <= 850 and not (_has_fresh_vector_source(p) and w < 600 and h < 140):
+            ocr_txt = _run_ocr_text(p)
+            if ocr_txt:
+                for kw in SECTION_BANNER_KEYWORDS:
+                    if kw in ocr_txt:
+                        try:
+                            KNOWN_WATERMARK_MD5.add(md5)
+                        except Exception:
+                            pass
+                        res_tup = (True, f"检出教辅/卷头横幅关键词 {kw!r}（尺寸 {w}x{h}，OCR: {ocr_txt}）")
+                        if ck is not None:
+                            _BANNER_CACHE[ck] = res_tup
+                        return res_tup
+                if "班级" in ocr_txt and "姓名" in ocr_txt:
+                    try:
+                        KNOWN_WATERMARK_MD5.add(md5)
+                    except Exception:
+                        pass
+                    res_tup = (True, f"检出卷头装订/姓名栏横幅（尺寸 {w}x{h}，OCR: {ocr_txt}）")
+                    if ck is not None:
+                        _BANNER_CACHE[ck] = res_tup
+                    return res_tup
 
+        if ck is not None:
+            _BANNER_CACHE[ck] = (False, "")
+        return False, ""
+    except Exception:
+        return False, ""
+
+
+KNOWN_SOL_SCREENSHOT_MD5 = {
+    "76e38309dd736a9ff88fa06fb8a69d52",  # 仅占位留底，下方动态/OCR识别
+}
+_SOL_OCR_CACHE: dict[tuple[str, int, int], tuple[bool, str]] = {}
+_SOL_SCREENSHOT_PAT = re.compile(
+    r"[【\[［]\s*(?:解析|分析|详解|点拨|解答)\s*[】\]］1]"
+    r"|故\s*[A-D]\s*(?:错误|正确)"
+    r"|确定事件.*不确定事件.*必然事件"
+)
+_SOL_CHOICE_CONCL_PAT = re.compile(r"故选\s*[:：]?\s*[A-D]\b")
+
+
+def check_solution_screenshot_image(p: str) -> tuple[bool, str]:
+    """检测是否是将【解析】/【答案】整段截图误当成了题干或选项配图。
+
+    仅供检查题目 content（stem / options / svg_diagram）调用，不可用于 solution 区域。
+    采用尺寸/红字特征初筛 + RapidOCR 高置信文本验证，避免误伤正常数学公式与几何图。
+    """
+    if not p or not os.path.isfile(p):
+        return False, ""
+    try:
+        st = os.stat(p)
+        ck = (p, st.st_size, int(st.st_mtime))
+        if ck in _SOL_OCR_CACHE:
+            return _SOL_OCR_CACHE[ck]
+        with Image.open(p) as im:
+            w, h = im.size
+            if w < 140 or h < 42 or w * h > 4_000_000:
+                _SOL_OCR_CACHE[ck] = (False, "")
+                return False, ""
+            # 若存在同目录同名且新鲜的 WMF/EMF，且尺寸属普通公式，跳过 OCR
+            if _has_fresh_vector_source(p) and w < 320 and h < 110:
+                _SOL_OCR_CACHE[ck] = (False, "")
+                return False, ""
+            # 快速红字像素初筛（绝大多数解析截图为红字或大段落文本）
+            im_rgb = im.convert("RGB")
+            red_hit = False
+            arr = None
+            if h >= 42:
+                try:
+                    import numpy as _np
+                    arr = _np.asarray(im_rgb, dtype=_np.int16)
+                    r_ch, g_ch, b_ch = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+                    red_ratio = float(((r_ch > 165) & ((r_ch - _np.maximum(g_ch, b_ch)) > 35)).mean())
+                    red_hit = red_ratio >= 0.008
+                except Exception:
+                    red_hit = True
+            if not red_hit:
+                tlines = 0
+                if w >= 260 and h >= 95 and arr is not None:
+                    try:
+                        import numpy as _np
+                        gray = arr.mean(axis=2)
+                        non_empty = (gray < 200).sum(axis=1) >= 5
+                        in_seg = False
+                        seg_h = 0
+                        for v in non_empty:
+                            if v and not in_seg:
+                                in_seg = True
+                                seg_h = 1
+                            elif v and in_seg:
+                                seg_h += 1
+                            elif not v and in_seg:
+                                if 6 <= seg_h <= 45:
+                                    tlines += 1
+                                in_seg = False
+                        if in_seg and 6 <= seg_h <= 45:
+                            tlines += 1
+                    except Exception:
+                        tlines = 3
+                if not (w >= 260 and h >= 95 and tlines >= 3):
+                    _SOL_OCR_CACHE[ck] = (False, "")
+                    return False, ""
+
+        ocr_txt = _run_ocr_text(p)
+        if ocr_txt:
+            m = _SOL_SCREENSHOT_PAT.search(ocr_txt)
+            if m or (_SOL_CHOICE_CONCL_PAT.search(ocr_txt) and any(k in ocr_txt for k in ("错误", "正确", "∴", "∵", "解析", "分析"))):
+                detail = f"检出解析截图误入题面（{w}x{h}，OCR: {ocr_txt[:60]}）"
+                _SOL_OCR_CACHE[ck] = (True, detail)
+                return True, detail
+        _SOL_OCR_CACHE[ck] = (False, "")
         return False, ""
     except Exception:
         return False, ""
@@ -264,24 +494,36 @@ def is_watermark_image(p: str) -> bool:
         return False
 
     try:
-        if os.path.getsize(p) > 2_000_000:
-            return False
+        ck = _stat_cache_key(p)
+        if ck in _WM_CACHE:
+            return _WM_CACHE[ck]
     except Exception:
-        return False
+        ck = None
+
+    def _ret(val: bool) -> bool:
+        if ck is not None:
+            _WM_CACHE[ck] = val
+        return val
+
+    try:
+        if os.path.getsize(p) > 2_000_000:
+            return _ret(False)
+    except Exception:
+        return _ret(False)
 
     # 1. 精确哈希匹配 (O(1))
     try:
         with open(p, "rb") as f:
             h = hashlib.md5(f.read()).hexdigest()
         if h in KNOWN_WATERMARK_MD5:
-            return True
+            return _ret(True)
     except Exception:
         pass
 
     # 2. 教辅分栏横幅图检测（红星蓝字小横幅、橙粉底大横幅、分栏练关键词等）
     banner_bad, _ = check_section_banner_image(p)
     if banner_bad:
-        return True
+        return _ret(True)
 
     try:
         with Image.open(p) as im:
@@ -335,22 +577,30 @@ def is_watermark_image(p: str) -> bool:
                         pass
                     return True
 
-            # 6. 针对疑似广告条幅的 OCR 兜底（宽高比 >= 2.0，短边 30~90，避免扫描小公式图）
-            if 2.0 <= ratio <= 15.0 and 30 <= h <= 90 and w >= 120:
-                ocr = _get_ocr()
-                if ocr:
-                    res, _ = ocr(p)
-                    if res:
-                        ocr_txt = "".join(line[1] for line in res).lower()
-                        ad_keywords = ["zxxk", "学科网", "学科", "21cnjy", "21世纪", "jyeoo", "菁优", "wanwei", "万唯", "金太阳", "第一试卷", "淘卷"]
-                        if any(k in ocr_txt for k in ad_keywords):
+            # 6. 针对疑似广告条幅的 OCR 兜底（竖版整页二维码广告，或带彩色墨迹的横条广告，排除纯黑白公式）
+            _need_banner_ocr = (w >= 500 and h >= 800) or (
+                2.0 <= ratio <= 15.0 and 24 <= h <= 140 and w >= 140
+                and _has_color_ink(im, 0.004)
+            )
+            if _need_banner_ocr:
+                ocr_txt = _run_ocr_text(p).lower()
+                if ocr_txt:
+                    ad_keywords = ["zxxk", "学科网", "21cnjy", "21世纪教育", "jyeoo", "菁优网", "wanwei", "万唯", "金太阳", "第一试卷", "淘卷"]
+                    if w >= 500 and h >= 800:
+                        if ("专属客服" in ocr_txt and "二维码" in ocr_txt) or ("免费增值服务介绍" in ocr_txt and "组卷" in ocr_txt):
                             try:
                                 KNOWN_WATERMARK_MD5.add(hashlib.md5(open(p, "rb").read()).hexdigest())
                             except Exception:
                                 pass
-                            return True
+                            return _ret(True)
+                    elif any(k in ocr_txt for k in ad_keywords):
+                        try:
+                            KNOWN_WATERMARK_MD5.add(hashlib.md5(open(p, "rb").read()).hexdigest())
+                        except Exception:
+                            pass
+                        return _ret(True)
 
-            return False
+            return _ret(False)
     except Exception:
         return False
 

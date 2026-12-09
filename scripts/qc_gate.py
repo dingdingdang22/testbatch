@@ -61,10 +61,15 @@ if rep.failed:
   * 根因：G4.13 仅检查「且。」「已知，」「且，。」，未覆盖连词缺项、全角双等号、公式推导缺项与选项末数值丢失。
   * 修法：升级 G4.13 BROKEN_COND 零误报高置信判据（含选项末缺值检测与排除「并且/而且/第II卷＝＝」误伤），同步 core/qc_gate.py。
   * 影响面：G4.13 公式丢失断句闸门（仅拦确认公式丢失，对正常题目零误伤）。
+- 2.5.0 (2026-12-10):
+  * 现象：Q_MATH9_11B0CB0269（M182 Q1）等题出现题干核心方程丢失（「方程的根是（）」）、卷头横幅与红字【解析】截图混入题干/选项，以及章节标题伪题（「3 实际问题与一元二次方程」）入库。
+  * 根因：1) G4.13 未覆盖方程/设元/点对称/电表示数/待求值缺失断句；2) 缺少题干/选项配图含【解析】截图、WMF mtime 新于现有 PNG（跨卷残留未覆盖）以及纯章节标题伪题拦截（G4.18）。
+  * 修法：G4.13 补充方程/设元/点对称/已知/电表示数/待求值缺式高置信规则；新增 G4.18 纳入 BLOCKING，同步 core/qc_gate.py。
+  * 影响面：G4.13 与 G4.18 阻断闸门，对正常题目零误伤。
 """
 from __future__ import annotations
 
-__version__ = "2.4.0"
+__version__ = "2.5.0"
 
 import argparse
 import json
@@ -227,7 +232,7 @@ class GateReport:
     # 命中 0，纳入阻断零回归。G14 是图片分辨率历史存量告警（15 卷 92 处），不纳入阻断。
     # 2026-11-09：G16（行内图护栏 + 纯标点碎片）纳入阻断，其子编号 G16.1/G16.2 一并列入，
     #   否则子编号命中只会进 warnings，阻断形同虚设。
-    BLOCKING = ("G1", "G1.1", "G2", "G3", "G3.3", "G4", "G4.1", "G4.2", "G4.4", "G4.5", "G4.6", "G4.7", "G4.9", "G4.10", "G4.11", "G4.12", "G4.13", "G4.14", "G4.15", "G4.16", "G4.17", "G5", "G6", "G7", "G7.6", "G8", "G8.10", "G8.11", "G8.12", "G8.13", "G8.14", "G9", "G10", "G12", "G13", "G15", "G16", "G16.1", "G16.2")
+    BLOCKING = ("G1", "G1.1", "G2", "G3", "G3.3", "G4", "G4.1", "G4.2", "G4.4", "G4.5", "G4.6", "G4.7", "G4.9", "G4.10", "G4.11", "G4.12", "G4.13", "G4.14", "G4.15", "G4.16", "G4.17", "G4.18", "G5", "G6", "G7", "G7.6", "G8", "G8.10", "G8.11", "G8.12", "G8.13", "G8.14", "G9", "G10", "G12", "G13", "G15", "G16", "G16.1", "G16.2")
 
     def hit(self, gate: str, where: str, detail: str) -> None:
         self.gates[gate] += 1
@@ -1608,6 +1613,12 @@ def check_record(rec: dict, media_dir: str, where: str, rep: GateReport,
         (re.compile(r"将控制的开关|(?:发现|，|。|且)的示数|(?:[，,；;。]|则|使|若)的(?:阻值|电阻|电流|电压|示数|功率)"), "开关/电表/器件符号丢失"),
         (re.compile(r"(?<![不由值得所])(?:由|根据)\s*(?:可得|可知|得|算出)(?!失|到)"), "公式推导依据丢失"),
         (re.compile(r"(?:示数记为|可表示为|表示为|设为|记为)\s*[：:]*\s*[，,。；;]"), "符号/表达式定义丢失"),
+        (re.compile(r"(?:^|[，,。；：\s\d．.])(?:关于\s*[a-zA-Z]?\s*的)?(?:一元二次|一元一次|二元一次|分式|整式|高次)?方程\s*(?:的根是|的解是|有两个|没有实数|有实数|可化为|变形为)"), "方程核心表达式丢失"),
+        (re.compile(r"(?:如果设|若设)\s*[，,。；]"), "设元表达式丢失"),
+        (re.compile(r"点\s*与点\s*关于\s*对称"), "点坐标与对称轴符号丢失"),
+        (re.compile(r"(?:^|[。；;\n])\s*(?:已知|满足)\s*[，,。；]\s*(?:则|求|那么)"), "已知/满足条件表达式丢失"),
+        (re.compile(r"(?:电流表|电压表|电表)\s*的示数\s*(?:为|是|分别为)\s*[，,。；]"), "电表符号或示数丢失"),
+        (re.compile(r"(?:^|[，,。；\s])则\s*的值(?:为|是)"), "待求变量表达式丢失"),
     )
     _OPT_END_VAL_MISSING = re.compile(r"(?:大小是|方向为|阻值为|电流为|电压为|示数为|功率为|功率之比为)\s*$")
     for _label, _raw in (("content.stem", stem), ("solution.explanation", expl)):
@@ -1623,6 +1634,8 @@ def check_record(rec: dict, media_dir: str, where: str, rep: GateReport,
             if _h:
                 _ctx = _t[max(0, _h.start() - 20):_h.end() + 20].replace("\n", " ")[:60]
                 if _name == "全角双等号(分式/表达式丢失)" and "第II卷＝＝" in _ctx:
+                    continue
+                if _name == "方程核心表达式丢失" and (_label != "content.stem" or any(ch in _t[:_h.start()] for ch in ("=", "＝", "□", "$"))):
                     continue
                 rep.hit("G4.13", where,
                         "%s 空条件断句（%s）：…%s…"
@@ -1752,29 +1765,35 @@ def check_record(rec: dict, media_dir: str, where: str, rep: GateReport,
     srcs = IMG_TAG.findall(stem)
     for o in opts:
         srcs += IMG_TAG.findall(str(o))
+    _content_src_set = set(srcs)
     srcs += IMG_TAG.findall(expl)
     srcs += IMG_TAG.findall(str(sol.get("answer", "")))
     srcs += IMG_TAG.findall(str(sol.get("rubric", "")))
     sm = content.get("shared_material")
     if sm:
-        srcs += IMG_TAG.findall(sm if isinstance(sm, str) else " ".join(map(str, sm)))
+        _sm_srcs = IMG_TAG.findall(sm if isinstance(sm, str) else " ".join(map(str, sm)))
+        srcs += _sm_srcs
+        _content_src_set.update(_sm_srcs)
     svg = content.get("svg_diagram")
     if svg:
+        _svg_srcs = []
         if isinstance(svg, list):
-            srcs += [s for s in svg if isinstance(s, str)]
+            _svg_srcs = [s for s in svg if isinstance(s, str)]
         elif isinstance(svg, str):
             val_str = svg.strip()
             if val_str.startswith("[") and val_str.endswith("]"):
                 try:
                     parsed_svg = json.loads(val_str)
                     if isinstance(parsed_svg, list):
-                        srcs += [s for s in parsed_svg if isinstance(s, str)]
+                        _svg_srcs = [s for s in parsed_svg if isinstance(s, str)]
                 except Exception:
                     pass
             elif not val_str.startswith("http"):
-                srcs.append(val_str)
+                _svg_srcs = [val_str]
                 if phase == "push":
                     rep.hit("G4", where, f"svg_diagram 非 CDN URL：{val_str[:40]!r}")
+        srcs += _svg_srcs
+        _content_src_set.update(_svg_srcs)
     for src in srcs:
         # 只校验本地相对引用（media/xxx）；http 开头视为已上云
         if src.startswith("http"):
@@ -1821,6 +1840,38 @@ def check_record(rec: dict, media_dir: str, where: str, rep: GateReport,
         if banner_bad:
             rep.hit("G4.16", where,
                     f"{os.path.basename(src)}：{banner_detail}，教辅分栏横幅图（严禁入库，须先清洗）")
+
+        # ★ G4.18 陈旧 PNG 覆盖 WMF 与【解析】截图混入题面/选项拦截（阻断级，2026-12-10 M182 事故）
+        if path.lower().endswith(".png"):
+            _stem_noext = os.path.splitext(path)[0]
+            for _vext in (".wmf", ".emf"):
+                _vpath = _stem_noext + _vext
+                if os.path.isfile(_vpath):
+                    try:
+                        if os.path.getmtime(_vpath) > os.path.getmtime(path) + 2.0:
+                            rep.hit("G4.18", where,
+                                    f"{os.path.basename(src)}：源矢量 {_vext} 更新于当前 PNG（疑似跨卷陈旧 PNG 未重转覆盖）")
+                            break
+                    except OSError:
+                        pass
+        if src in _content_src_set:
+            try:
+                from strip_watermark_images import check_solution_screenshot_image
+            except ImportError:
+                from core.strip_watermark_images import check_solution_screenshot_image
+            sol_bad, sol_detail = check_solution_screenshot_image(path)
+            if sol_bad:
+                rep.hit("G4.18", where, f"{os.path.basename(src)}：{sol_detail}（严禁将解析截图放入题干或选项）")
+
+    # ★ G4.18 纯章节标题伪题拦截（如「3 实际问题与一元二次方程」「1.1 随机」）
+    _stem_no_html = re.sub(r"<[^>]+>", "", stem).strip()
+    if (
+        not (content.get("options") or [])
+        and len(_stem_no_html) <= 26
+        and not re.search(r"[？?。！!（）()_=＝]", _stem_no_html)
+        and re.match(r"^(?:\d{1,2}(?:\.\d{1,2})*\s+[\u4e00-\u9fa5A-Za-z\-（）()]{2,20}|第[一二三四五六七八九十\d]+[章节单元]\s*\S{0,20})$", _stem_no_html)
+    ):
+        rep.hit("G4.18", where, f"题干退化为纯章节标题伪题（{_stem_no_html!r}），禁止作为题目入库")
 
     # G4.4 显示高度下限：公式图能渲染但被压到 12~14px 时，字号 ≈ 8px，人眼已不可读。
     #   这是「模糊」的第二种形态（区别于 G4 的裂图），规则闸门此前完全不管。

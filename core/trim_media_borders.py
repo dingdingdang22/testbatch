@@ -21,9 +21,18 @@ Word 原生使用 VML/DrawingML 的 crop 属性（如 cropbottom="2427f" croprig
   v1（2026-10-09）：护栏②为"左列或顶行全黑 → 整张不动"，
   导致 image17（4边全黑）整张被跳过，第8题图片4边黑线残留。（v2 修复）
   v0：旧版有 `if w>200 and h>200: return` 大图豁免护栏，已移除。
+- 2.1.0 (2026-12-10):
+  * 现象：同卷号重跑或 PID 复用时，旧卷残留于 `papers/<pid>/media(_sol)` 的历史 PNG 不会被清理，
+    与新解包的同名 `.wmf` 并存，导致旧横幅/旧解析截图冒充新卷公式图入库（M182/M172/M120 实证）。
+  * 根因：各学科 `build_papers.py` 解包前只做 `makedirs(..., exist_ok=True)`，未归档清理既有媒体目录。
+  * 修法：新增 `retire_paper_media_dirs(outdir, pid)`，在解包前将旧 `media`/`media_sol`/`media_sol_hd`
+    原子改名挪入同工作区 `_stale_media/`（零删除，防触发千文件删除阈值），确保每次解包零历史污染。
+  * 影响面：全部 `build_papers.py` 解包阶段。
 """
+__version__ = "2.1.0"
 import os
 import sys
+import time
 from PIL import Image
 
 # 深色判定：RGB 三通道和小于该值
@@ -133,6 +142,37 @@ def clean_media_dir(media_dir: str) -> int:
                 if clean_image_file(fp):
                     count += 1
     return count
+
+
+def retire_paper_media_dirs(outdir: str, pid: str = "") -> int:
+    """解包前将卷目录下既有 media/media_sol/media_sol_hd 原子挪至 _stale_media，防止历史残留 PNG 污染新卷。"""
+    if not outdir or not os.path.isdir(outdir):
+        return 0
+    papers_dir = os.path.dirname(os.path.abspath(outdir))
+    work_dir = os.path.dirname(papers_dir)
+    stale_root = os.path.join(work_dir, "_stale_media")
+    tag = (pid or os.path.basename(os.path.abspath(outdir)) or "paper").strip()
+    ts = time.strftime("%Y%m%d_%H%M%S")
+    moved = 0
+    for sub in ("media", "media_sol", "media_sol_hd"):
+        src = os.path.join(outdir, sub)
+        if not os.path.isdir(src):
+            continue
+        try:
+            if not os.listdir(src):
+                continue
+        except OSError:
+            continue
+        os.makedirs(stale_root, exist_ok=True)
+        dst = os.path.join(stale_root, f"{tag}_{sub}_{ts}")
+        if os.path.exists(dst):
+            dst += f"_{int(time.time() * 1000 % 10000)}"
+        try:
+            os.replace(src, dst)
+            moved += 1
+        except OSError as e:
+            print(f"[retire_paper_media_dirs][WARN] 归档旧媒体目录失败 {src}: {e}")
+    return moved
 
 
 def main():

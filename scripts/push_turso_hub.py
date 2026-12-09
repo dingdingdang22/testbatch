@@ -27,14 +27,14 @@ push_turso_hub.py - 本地题库唯一指定官方上传入口
     修法：新增 iter_sub_texts()；两函数均补 sub_questions（stem/options/answer/analysis/explanation）；
           「改写后仍残留相对路径」硬断言因 content 含 sub_questions 而自然覆盖到子题。
     影响面：线上存量 38 题（全为语文）已被探针锁定，待原位修复。
-  v1.1.0（2026-12-03 · R17）归档与审计日志增加「本卷确有记录入库」前置判定。
-    症状：批次 20261203 物理段首轮 push 在审计日志处 KeyError: 'PEX075' 崩掉（exit=6），
-          而 Turso 其实已写入 37 题；同时被 R2 SSL 抖动阻断的 PEX075/PEX076/PEX095
-          仍被 move 进 repository/，形成「已归档但从未入库」的幽灵卷。
-    根因：`valid_papers`（通过归集门禁）被当成「已入库」，未过滤 `paper_upload_failed`
-          而 continue 掉的卷 —— 它们不在 paper_records_map 里。
-    修法：归档与日志一律以 `pid in paper_records_map` 为前提；未入库卷保留在 incoming/
-          待重推，并在审计日志写明「未入库（阻断）」。
+  v1.3.0（2026-12-10 · M182 事故全链路根治）入库强隔离、句中公式禁剥离与解析截图硬阻断。
+    症状：1) `p_media_tasks` 用卷级 `task_key` 作键，同卷多题共用 `image6.png` 时后者覆盖前者 QID 命名
+            （线上 543 题出现跨题 QID 图片 URL），且 `rewrite_qid_scoped_urls` 正则误写 `\\d`/`\\s` 失效；
+          2) `to_turso_record` 无条件剥离题干句中 `qb-block-figure` 到 `svg_diagram` 致「方程的根是（）」断句；
+          3) `validate_single_question` 未校验【解析】截图混入题干/选项及陈旧 PNG 未随 WMF 刷新。
+    修法：1) 媒体上传任务与映射表改为 `(qid, task_key)` 题级隔离并修复 `rewrite_qid_scoped_urls` 正则；
+          2) 句中混排块图禁止剥离进 `svg_diagram`，原位降级为 `inline-img qb-inline-formula` 保留；
+          3) `validate_single_question` 同步接入 G4.18（解析截图/陈旧 PNG/纯章节标题伪题）。
 =============================================================================
 """
 
@@ -317,7 +317,7 @@ def rewrite_qid_scoped_urls(text: str, qid: str) -> str:
     if not text or not qid:
         return text
     return re.sub(
-        r'(https?://[^"\\s]+/diagrams/[^/"\\s]+/)Q_[A-Z]+\\d+_[A-F0-9]{10}_(image[^/"\\s]+)',
+        r'(https?://[^"\s]+/diagrams/[^/"\s]+/)Q_[A-Z]+\d*_[A-F0-9]{10}_(image[^/"\s]+)',
         lambda m: m.group(1) + qid + '_' + m.group(2),
         text,
     )
@@ -355,16 +355,34 @@ def to_turso_record(subject: str, rec: dict, url_map: Dict[str, str], url_list: 
                     diagram_urls.append(u_rewritten)
 
     # 2. 从题干中将独立大图（非行内公式大图）剥离出来，题干只保留文字与行内公式
+    def _is_inline_sentence_img(raw_str: str, start: int, end: int) -> bool:
+        """若 <img> 嵌在同一自然行句中（前后紧邻同行文本而非换行独立段），判定为句内公式，禁剥离。"""
+        line_start = raw_str.rfind("\n", 0, start) + 1
+        line_end = raw_str.find("\n", end)
+        if line_end == -1:
+            line_end = len(raw_str)
+        before = re.sub(r"<[^>]+>", "", raw_str[line_start:start]).strip()
+        after = re.sub(r"<[^>]+>", "", raw_str[end:line_end]).strip()
+        # 剔除仅纯题号前缀或图注括号
+        return bool(before or after)
+
     def _extract_and_strip_block_img(m):
         full_tag = m.group(0)
         src = m.group(1)
         # ★ 2026-11-08 M168#Q2 & 2026-11-10 大图专项：块级题图显式优先，绝不能被当成行内公式。
-        # 否则题干里只剩一张 25~35px 小图，svg_diagram 为空，前端无独立大图可显示。
+        # ★ 2026-12-10 M182 事故：若图片嵌入在同行文本句中（如「方程<img...>的根是」），
+        #   绝对禁止剥离为 svg_diagram 导致题干断句，必须原位保留并归一为行内公式！
         if any(c in full_tag for c in ('qb-block-figure', 'qfig', 'sol_fig')) or 'display:block' in full_tag:
             is_inline = False
         else:
             is_inline = bool(re.search(r'\b(inline-img|qb-inline-formula|inline-formula|qfml|sol_formula)\b', full_tag)) or \
                         'max-height:1.8em' in full_tag or ('display:inline-block' in full_tag and 'display:block' not in full_tag)
+        if not is_inline and _is_inline_sentence_img(raw_stem, m.start(), m.end()):
+            if src in diagram_urls:
+                diagram_urls.remove(src)
+            return (f'<img src="{src}" '
+                    f'style="display:inline-block;max-height:2.8em;vertical-align:-0.2em;margin:0 0.15em;width:auto;" '
+                    f'class="inline-img qb-inline-formula">')
         if is_inline:
             return full_tag
         else:
@@ -512,6 +530,17 @@ def validate_single_question(subject: str, rec: dict, paper_dir: str) -> List[st
         reasons.append(f"G13:invalid_arrow_in_chapter_path={cp[:30]!r}")
 
     # 检查配图物理存在性（区分 media 与 media_sol）
+    try:
+        from core.strip_watermark_images import check_solution_screenshot_image as _chk_sol_img
+    except ImportError:
+        _chk_sol_img = None
+    _content_pairs = set()
+    for _ck in ["stem", "shared_passage", "shared_material"]:
+        for _cm in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(content.get(_ck) or "")):
+            _content_pairs.add((_cm.group(1), _cm.group(2)))
+    for _co in content.get("options", []) or []:
+        for _cm in re.finditer(r'src="(media|media_sol|media_sol_hd)/([^"]+)"', str(_co)):
+            _content_pairs.add((_cm.group(1), _cm.group(2)))
     imgs = collect_images_from_record(rec)
     for subdir, img_name in imgs:
         if img_name.lower().endswith((".wmf", ".emf")):
@@ -528,6 +557,17 @@ def validate_single_question(subject: str, rec: dict, paper_dir: str) -> List[st
             reasons.append(f"G6:missing_physical_image={subdir}/{img_name}")
         else:
             img_path = [p for p in cands if os.path.exists(p)][0]
+            if img_path.lower().endswith(".png"):
+                _snoext = os.path.splitext(img_path)[0]
+                for _ve in (".wmf", ".emf"):
+                    _vp = _snoext + _ve
+                    if os.path.isfile(_vp) and os.path.getmtime(_vp) > os.path.getmtime(img_path) + 2.0:
+                        reasons.append(f"G4.18:stale_png_older_than_{_ve}={subdir}/{img_name}")
+                        break
+            if _chk_sol_img and (subdir, img_name) in _content_pairs:
+                _sbad, _sdet = _chk_sol_img(img_path)
+                if _sbad:
+                    reasons.append(f"G4.18:solution_screenshot_in_content={subdir}/{img_name}:{_sdet[:40]}")
             # G4.16 教辅分栏横幅图拦截（阻断级，2026-11-20 事故）
             banner_bad, banner_detail = qc_gate.check_section_banner_image(img_path)
             if banner_bad:
@@ -782,7 +822,7 @@ def push_incoming_papers(
                         ctype = CTYPES.get(ext, "application/octet-stream")
                         key = f"diagrams/{slug}/{r['question_id']}_{role}_{fname}" if role == "sol" else f"diagrams/{slug}/{r['question_id']}_{fname}"
                         task_key = f"{subdir}/{fname}"
-                        p_media_tasks[task_key] = (key, src, ctype)
+                        p_media_tasks[(r["question_id"], task_key)] = (key, src, ctype)
                         all_media_tasks[key] = (key, src, ctype)
             valid_papers.append((sub, pid, p_dir, jf, recs, p_media_tasks))
 
@@ -843,8 +883,9 @@ def push_incoming_papers(
             r_urls = []
             for subdir, fname in collect_images_from_record(r):
                 task_key = f"{subdir}/{fname}"
-                if task_key in p_tasks:
-                    k = p_tasks[task_key][0]
+                scoped_k = (r.get("question_id"), task_key)
+                if scoped_k in p_tasks:
+                    k = p_tasks[scoped_k][0]
                     u = url_result_map.get(k)
                     if not u:
                         print(f"❌ [致命阻断] 试卷 {pid} 题目 {r.get('question_id')} 配图上传失败: {task_key} (Key: {k})")

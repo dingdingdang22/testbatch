@@ -25,11 +25,14 @@ ai_random_qc_engine.py - 基于本地 AI 的试题全量质检与异常自进化
 - v2.2.0 (2026-12-06):
   * 现象：源卷错印重复项（「任选两个…a²-1，a²-1，a²-2a+1」）与开放性解答题误标 fill_blank 漏过质检进入客观诊断池。
   * 修法：静态守卫新增 DUPLICATE_CANDIDATE_IN_STEM 与 Q_TYPE_MISCLASSIFIED（无填空槽开放解答误标 fill_blank）；Prompt 补充源卷待选重复与题型错配硬拦规则。
+- v2.3.0 (2026-12-10):
+  * 现象：M182 Q1 等出现核心方程表达式丢失（「方程的根是（）」）、卷头横幅/【解析】截图混入题干或选项、陈旧 PNG 覆盖 WMF 及纯章节标题伪题（「3 实际问题与一元二次方程」）入库。
+  * 修法：静态守卫新增陈旧 PNG mtime 倒挂校验、题干/选项配图横幅与解析截图（OCR）校验、方程缺式断句与纯章节标题伪题拦截；Prompt 同步增补红线规则。
 =============================================================================
 """
 from __future__ import annotations
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 
 import argparse
 import copy
@@ -746,7 +749,7 @@ class TeacherPerspectiveAuditor:
 - **数学/物理**：
   - 检查 LaTeX 公式是否完整（如分式、根号、积分、矢量箭头、上下标是否丢失或变成乱码，如 `R===15Ω`、`由I=可得`）。
   - 检查题干是否存在源卷错印/不可读缺陷：如「从下列 N 个代数式/条件中任选…」列表出现重复项（如 `a²-1，a²-1，a²-2a+1`），或题干末尾残留未切分的大题标题（如 `\n四、`、`\n五、`），或开放性解答/作图/证明题被错标为 `fill_blank` 填空题（`question_type` 错配）。存在源卷错印重复或题干读不通时必须置 `is_pass: false`（`root_cause: SOURCE_FACT_ERROR` / `Q_TYPE_MISCLASSIFIED`）。
-  - 检查图片占位符 `{{{{IMG_xxx}}}}` 是否与题干描述一致（如题干提到“如图1所示”，必须有对应的图片占位符；若某图片占位符实为页眉横线、装订线或防盗水印，请从数组中剔除）。
+  - 检查图片占位符 `{{{{IMG_xxx}}}}` 是否与题干描述一致（如题干提到“如图1所示”，必须有对应的图片占位符；若某图片占位符实为页眉横线、卷头横幅（如「课时同步检测」「班级：姓名：」）、装订线、防盗水印或误混入题干/选项的【解析】/故选截图，或题干只剩纯章节标题如「3 实际问题与一元二次方程」、核心方程/表达式丢失如「方程的根是（）」，必须置 `is_pass: false` 并标记 `IMAGE_MISMATCH` / `FORMULA_CORRUPTED` / `TRUNCATED_TEXT`）。
   - 注意兼容性约定：标注为「行内公式贴片(qb-inline-formula)」的 `{{{{IMG_xxx}}}}` 属于本项目合法行内公式图，不可仅因“看不到图内算式符号”就直接判定残缺；仅有文本断句残迹（如「已知，」「且，」）或关键几何/电路整图缺失时才判缺陷。
 - **化学**：
   - 重点核查化学式下标（如因脚本失误导致的公式粘连、或需规范的下标如 `H2O` 修正为 `$\\text{{H}}_2\\text{{O}}$`，原有规范 Unicode 下标 `H₂O` 与 `$\\frac{{a}}{{b}}$` 等合法 LaTeX 均可保留）、离子电荷上标、可逆符号、反应条件（加热、催化剂等）及沉淀/气体符号（$\\downarrow$、$\\uparrow$）是否因换行而错位、粘连或丢失。
@@ -1161,7 +1164,42 @@ class TeacherPerspectiveAuditor:
                     ))
                     break
 
-        # 检查本地引用的图片是否存在纯白空白图或畸形超巨图
+        # 检查纯章节标题伪题与核心方程缺式断句（M182 / M378 事故）
+        _stem_plain_only = re.sub(r"<[^>]+>", "", stem).strip()
+        if (
+            not opts
+            and len(_stem_plain_only) <= 26
+            and not re.search(r"[？?。！!（）()_=＝]", _stem_plain_only)
+            and re.match(r"^(?:\d{1,2}(?:\.\d{1,2})*\s+[\u4e00-\u9fa5A-Za-z\-（）()]{2,20}|第[一二三四五六七八九十\d]+[章节单元]\s*\S{0,20})$", _stem_plain_only)
+        ):
+            defects.append(TeacherDefect(
+                dimension="BOUNDARY",
+                severity=SEVERITY_BLOCKER,
+                target_field="content.stem",
+                evidence=f"题干退化为纯章节标题伪题（{_stem_plain_only!r}）",
+                root_cause="TRUNCATED_TEXT",
+                suggested_fix="跳过章节标题并淘汰该伪题记录"
+            ))
+
+        _stem_with_ph = re.sub(r"<img\b[^>]*>", "□", stem)
+        _stem_with_ph = re.sub(r"<[^>]+>", "", _stem_with_ph).strip()
+        _broken_eq_pat = re.compile(
+            r"(?:^|[，,。；：\s\d．.])(?:关于\s*[a-zA-Z]?\s*的)?(?:一元二次|一元一次|二元一次|分式|整式|高次)?方程\s*(?:的根是|的解是|有两个|没有实数|有实数|可化为|变形为)"
+            r"|(?:如果设|若设)\s*[，,。；]"
+            r"|点\s*与点\s*关于\s*对称"
+            r"|(?:^|[。；;\n])\s*(?:已知|满足)\s*[，,。；]\s*(?:则|求|那么)"
+        )
+        if _broken_eq_pat.search(_stem_with_ph):
+            defects.append(TeacherDefect(
+                dimension="READABILITY",
+                severity=SEVERITY_BLOCKER,
+                target_field="content.stem",
+                evidence=f"题干核心公式/方程表达式缺失（{_stem_with_ph[:60]!r}）",
+                root_cause="FORMULA_CORRUPTED",
+                suggested_fix="从原卷恢复行内公式图片或禁止剥离句中公式至 svg_diagram"
+            ))
+
+        # 检查本地引用的图片是否存在纯白空白图、畸形超巨图、陈旧 PNG 或【解析】截图/横幅污染
         pdir = _resolve_paper_dir(q)
         if pdir:
             try:
@@ -1171,7 +1209,16 @@ class TeacherPerspectiveAuditor:
                     from core.qc_gate import check_deformed_formula_image as _chk_def
                 except ImportError:
                     _chk_def = None
-            if _chk_def:
+            try:
+                from core.strip_watermark_images import (
+                    check_section_banner_image as _chk_bnr,
+                    check_solution_screenshot_image as _chk_sol_sc,
+                )
+            except ImportError:
+                _chk_bnr = _chk_sol_sc = None
+            if _chk_def or _chk_bnr or _chk_sol_sc:
+                _content_html = "\n".join([stem] + [str(o) for o in opts])
+                _content_srcs = set(_IMG_SRC_RE.findall(_content_html))
                 _all_html = "\n".join([stem, expl, ans] + [str(o) for o in opts])
                 for _src in _IMG_SRC_RE.findall(_all_html):
                     if _src.startswith("http"):
@@ -1179,17 +1226,56 @@ class TeacherPerspectiveAuditor:
                     _sn = _src.replace("\\", "/").lstrip("/")
                     _cand = os.path.join(pdir, _sn)
                     if os.path.isfile(_cand):
-                        _bad, _detail = _chk_def(_cand)
-                        if _bad:
-                            defects.append(TeacherDefect(
-                                dimension="READABILITY",
-                                severity=SEVERITY_BLOCKER,
-                                target_field="content.stem",
-                                evidence=f"本地图片异常 ({os.path.basename(_cand)}): {_detail}",
-                                root_cause="BLANK_OR_DEFORMED_IMAGE",
-                                suggested_fix="用 convert_wmf_to_png 重新高质量栅格化非 MathType 矢量图"
-                            ))
-                            break
+                        if _cand.lower().endswith(".png"):
+                            _snoext = os.path.splitext(_cand)[0]
+                            for _ve in (".wmf", ".emf"):
+                                _vp = _snoext + _ve
+                                if os.path.isfile(_vp) and os.path.getmtime(_vp) > os.path.getmtime(_cand) + 2.0:
+                                    defects.append(TeacherDefect(
+                                        dimension="READABILITY",
+                                        severity=SEVERITY_BLOCKER,
+                                        target_field="content.stem",
+                                        evidence=f"图片 {os.path.basename(_cand)} 存在更新的 {_ve} 源文件，当前 PNG 为跨卷陈旧残留",
+                                        root_cause="IMAGE_MISMATCH",
+                                        suggested_fix="清理旧媒体目录并用 convert_wmf_to_png 重新渲染"
+                                    ))
+                                    break
+                        if _chk_sol_sc and _src in _content_srcs:
+                            _sbad, _sdet = _chk_sol_sc(_cand)
+                            if _sbad:
+                                defects.append(TeacherDefect(
+                                    dimension="BOUNDARY",
+                                    severity=SEVERITY_BLOCKER,
+                                    target_field="content.options" if any(_src in str(o) for o in opts) else "content.stem",
+                                    evidence=f"题面/选项混入【解析】截图 ({os.path.basename(_cand)}): {_sdet[:60]}",
+                                    root_cause="IMAGE_MISMATCH",
+                                    suggested_fix="检查源卷解包媒体目录残留并重新切题渲染"
+                                ))
+                                break
+                        if _chk_bnr:
+                            _bbad, _bdet = _chk_bnr(_cand)
+                            if _bbad:
+                                defects.append(TeacherDefect(
+                                    dimension="READABILITY",
+                                    severity=SEVERITY_BLOCKER,
+                                    target_field="content.stem",
+                                    evidence=f"题面混入卷头/分栏横幅图 ({os.path.basename(_cand)}): {_bdet[:60]}",
+                                    root_cause="IMAGE_MISMATCH",
+                                    suggested_fix="通过 strip_watermark_images 清除卷头横幅"
+                                ))
+                                break
+                        if _chk_def:
+                            _bad, _detail = _chk_def(_cand)
+                            if _bad:
+                                defects.append(TeacherDefect(
+                                    dimension="READABILITY",
+                                    severity=SEVERITY_BLOCKER,
+                                    target_field="content.stem",
+                                    evidence=f"本地图片异常 ({os.path.basename(_cand)}): {_detail}",
+                                    root_cause="BLANK_OR_DEFORMED_IMAGE",
+                                    suggested_fix="用 convert_wmf_to_png 重新高质量栅格化非 MathType 矢量图"
+                                ))
+                                break
 
         return defects
 

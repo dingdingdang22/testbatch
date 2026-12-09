@@ -115,8 +115,13 @@ r"""
       被剥离的前缀不写入题干（它是站点水印，不是题目内容）。
   影响面：仅恢复此前被吞的题目，不改任何已切出题的题干/选项/答案；
     闸门 G8 判定逻辑与阈值完全不动。
+
+2026-12-10 v2.4.1（防行内扁长公式条/解析截图在题干或选项中被误打 qb-block-figure / qb-option-img）：
+  现象：题干中行内混排公式图若高>=100或面积较大，或选项图混入解析截图/扁长公式条时，可能被误赋块级或选项大图样式，
+        进而在入库阶段被剥离进 svg_diagram 造成题干断句。
+  修法：在 resolve_orig_inline_imgs 中对非纯图行/扁长公式条禁止误打 qb-block-figure，选项大图剔除横幅/水印/解析截图。
 """
-__version__ = "2.4.0"  # ★ 2026-12-08 v2.4.0：根治 R38「切题吞题致 G8 断号假缺陷」三机制
+__version__ = "2.4.1"  # ★ 2026-12-10 v2.4.1：防行内公式条误判 qb-block-figure 与选项解析图误标
 
 import os, re, json, html, sys
 # ★ 2026-12-06 v2.3.1：脱离「脚本必须住在工作区」的位置耦合。
@@ -1390,9 +1395,18 @@ def resolve_orig_inline_imgs(text, pid, is_option=False):
             except Exception:
                 pass
 
-        # 选项真大图（电路图/坐标图/装置图）走 qb-option-img 卡片，跳过扁长单行公式条
+        # 选项真大图（电路图/坐标图/装置图）走 qb-option-img 卡片，跳过扁长单行公式条与解析/横幅图
+        _is_bad_opt_img = False
+        if is_option and os.path.exists(target_p):
+            try:
+                from strip_watermark_images import is_watermark_image, check_solution_screenshot_image
+                if is_watermark_image(target_p) or check_solution_screenshot_image(target_p)[0]:
+                    _is_bad_opt_img = True
+            except Exception:
+                pass
         is_opt_big = bool(
             is_option
+            and not _is_bad_opt_img
             and real_sz
             and not (real_sz[1] <= 120 and (real_sz[0] / max(1, real_sz[1])) >= 1.8)
             and ((real_sz[0] >= 100 and real_sz[1] >= 100) or (real_sz[0] * real_sz[1] >= 15000))
@@ -1403,13 +1417,11 @@ def resolve_orig_inline_imgs(text, pid, is_option=False):
                     f'style="max-height:140px;object-fit:contain;" alt="选项图">')
 
         # ★ 2026-12-07 R23：题干/正文内嵌的「物理大图」必须走块级，绝不当公式贴片压成 2.8em。
-        #   现象：数学8/数学7 讲义卷题干里独占一行的几何图（M8058 image7.png 102x126、
-        #         M8095 image1.png 179x202）被判行内公式 → max-height:2.8em(≈45px)，触发
-        #         G4.4「原图 WxH 被 2.8em 压成行内小图」，两段 60 卷因此全数淘汰。
-        #   根因：本函数只对 is_option 分支做了大图分流，题干/正文路径无条件落行内分支。
-        #   修法：非选项路径补与 G4.4 完全相同的阻断判据（w≥100 且 h≥100）做块级分流；
-        #         qc_gate.G4.4 / resolve_sol_imgs 完全一致，不放宽任何判据。
-        if real_sz and real_sz[0] >= 100 and real_sz[1] >= 100:
+        # ★ 2026-12-10 v2.4.1：排除扁长单行公式条（w/h >= 1.8 且 h <= 120）与同行前后带中文句子上下文的公式，
+        #   防止句中公式被误打 qb-block-figure 后在入库侧剥离成 svg_diagram 导致题干断句。
+        _is_pure_img_line = bool(re.fullmatch(r"(?:\s*\[IMG:[^\]]+\]\s*)+", text.strip()))
+        _is_flat_formula = bool(real_sz and real_sz[1] <= 120 and (real_sz[0] / max(1, real_sz[1])) >= 1.8)
+        if real_sz and real_sz[0] >= 100 and real_sz[1] >= 100 and (_is_pure_img_line or not _is_flat_formula):
             return (f'<img src="media/{res_name}" class="qb-block-figure" alt="题图" '
                     f'style="display:block;margin:8px auto;max-width:100%;height:auto;'
                     f'max-height:480px;object-fit:contain;">')
