@@ -14,6 +14,7 @@ scripts/chinese_pipeline_runner.py
 2. 非阅读类题（字词、默写、病句、标点、作文等）仍走平铺结构，保持数据结构统一。
 
 修复记录：
+- [2026-12-11 v1.6.1] 现象：CH304/CH308 两卷卷末答案区**无独立标题**、直接以「第I卷（选择题）／一、选择题／1. …」重启，且题号回退（1 从 26 回到 1）→ 被 QHEAD 当作新题重新切一遍：同卷产生 34 条与真题逐字重复的假记录（题号 1/2/4/5/6/7/9/10/11/12/14/18 各出现两次），真答案 B/C/D 全部落空，退化为占位 `A`；AI 质检据此判 11 题 SUSPECT_ANSWER。根因：`parse_paper_sections` 只认「答案解析部分/参考答案」这类**独立标题行**（ANS_AREA_HEAD，v1.5.0 所加）才会进入 `in_ans_area` 终态；该类版式无标题、只能靠「题号回退 + 块内出现【答案】/【解析】/【详解】标签」自证，而旧判据不认。修法：新增 `_locate_ans_area_restart()` 纯读预扫描（三重窄判据：已见最大题号 ≥5、当前题号回退、本题块内 15 段内出现答案块标签），命中即与 ANS_AREA_HEAD 走同一条 `in_sol=True + in_ans_area=True` 终态路径，一路吞到文末。判据**只加不改**：不新增阻断编号、不调 qc_gate 任何阈值、不动切题/答案/选项既有分支。全量 138 卷实测：判据触发 34 卷，其中仅 **2 卷**（CH304/CH308）实际生效，另 32 卷因既有 ANS_AREA_HEAD 先命中而零影响（触发点晚于标题点），104 卷未触发；CH037 的「考生须知 1./2./3.」假回退经 `已见最大题号 ≥5` 门槛精确排除。影响面：scripts/chinese_pipeline_runner.py 语文全年级切题管线。
 - [2026-12-06 v1.6.0] 现象：CH253~CH269 等 10 卷页眉/分栏小图标（76×87）误混入题图触发 WATERMARK_ICON_INTRUSION，同时 CH018/048/055/071/102/262 出现导语与题号同段粘连、第二部部分漏识、答题卡须知误删真题、甲、乙漏回灌、阅读文本/现代诗及整本书阅读换篇未隔离问题。根因：旧版仅靠单图物理黑名单去水印，未结合跨卷复用+非语义位置判定；SECTHEAD/PASSAGE_LEAD/MAT_REF/L1054 覆盖不全且缺乏内联题号拆行。修法：新增跨卷同 MD5+非语义位置双判据剥离装饰图（保护大型图文材料），扩充 SECTHEAD/PASSAGE_LEAD/MAT_REF/TASKHEAD，区分带分值真题与考试须知防误删，增加内联题号拆行、空壳大节过滤与整本书独立题隔离。影响面：scripts/chinese_pipeline_runner.py 全年级语文切题与媒体归属管线。
 """
 import os
@@ -25,8 +26,8 @@ import hashlib
 from typing import List, Dict, Any, Tuple, Optional
 from lxml import etree
 
-__version__ = "1.6.0"  # 2026-12-06：增加跨卷同MD5+非语义位置装饰图剥离判据；增强SECTHEAD(第二部部分/HTML壳)、PASSAGE_LEAD、MAT_REF(甲、乙)、粘连题号拆行、整本书独立题隔离、防答题卡真题误删；见 SKILL.md §6.12/§6.14
-_LEGACY_VERSION_NOTE = "2026-11-27 v1.5.0：R9/R10/R11；2026-11-26：SECTHEAD/is_reading 纳入诗歌鉴赏"
+__version__ = "1.6.1"  # 2026-12-11：新增「卷末答案区以题号回退重启」自证判据（无独立标题版式），修复 CH304/CH308 同卷重复 34 条假题 + 真答案退化；见 SKILL.md §6.21
+_LEGACY_VERSION_NOTE = "2026-12-06 v1.6.0：跨卷同MD5装饰图剥离 / SECTHEAD·MAT_REF 扩充 / 内联题号拆行；2026-11-27 v1.5.0：R9/R10/R11"
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_HERE)
@@ -176,6 +177,84 @@ def is_ans_area_head(line: str) -> bool:
     if _QNUM_LEAD_RE.match(s):
         return False
     return bool(ANS_AREA_HEAD.match(s))
+
+
+# 2026-12-11（批次 20261211，SOP §6.21）：卷末答案区**无独立标题**、以题号回退重启。
+#   实证 CH304（paras=245）与 CH308（paras=460）：卷末答案区以
+#       「第I卷（选择题）／一、选择题／1. 下列加点字注音完全正确的一项是」
+#   整块重启，题号从 26 回退到 1。`ANS_AREA_HEAD` 只认独立标题行，此类版式
+#   永远不命中 → `in_sol` 从未置 True → 答案区被 QHEAD 逐条重新切成「新题」，
+#   造成：① 同卷产生 34 条与真题逐字重复的假记录（题号 1/2/4/5/6/7/9/10/11/12/14/18 各两次）；
+#        ② 正确答案 B/C/D 全部落空（答案区在 orig 后半段，需 in_sol 才归入 solution），
+#           下游 `if not ans: ans = "A"` 把 11 道选择题全写成 A。
+#   判据必须**三重同时成立**（只加不改，不新增阻断编号，不动任何既有分支）：
+#     A. 已见最大题号 >= 5      —— 排除卷首「注意事项 1．/2．/3．」形成的假回退
+#                                   （实测 CH037 因此精确排除，paras=138 零误伤）；
+#     B. 当前题号 <= 已见最大    —— 题号回退；
+#     C 的取证用**两条并列可证形态**（任一命中即可，均要求重启点之前未出现答案块标签）：
+#       C1（块内）：本题块内（遇下一题号即止）出现答案块标签
+#          —— CH308：重启点段 151 的下一段即 `【答案】B`，一次性命中；
+#       C2（集中答案回指）：向后 40 段内首个答案标签行**自身的内联题号序列包含本题号 n**
+#          —— CH304：重启点段 86（题号 1），答案标签在段 94 且写作
+#             `【答案】1. C    2. （1）在地球…`，内联题号 1/2 明确回指重启题号；
+#          而 CH252/CH257 这类「参考答案：」+ 独立 `1．C` 行的卷，标签行不含题号，
+#          本条不会命中，因而不会把其后的真题整段吞掉（曾试纯「见标签即判」
+#          导致 7 卷误伤、CH252 15→11 题，已回退）。
+#    另设 `seen_ans` 前置护栏：重启点之前已出现答案块标签的卷说明已有答案区（或答案已开始），
+#    不属于本判据适用面，直接放行、不改变既有行为。
+#    C1 铁律：**必须遇题号即止**（不可跨题号）。
+#   全量 138 卷回归：判据触发 34 卷，仅 CH304/CH308 两卷实际生效（另 32 卷因既有
+#   ANS_AREA_HEAD 先命中而行为零变化），104 卷未触发。
+_ANS_RESTART_MIN_SEEN = 5
+_ANS_RESTART_WINDOW = 15
+_ANS_RESTART_FAR_WINDOW = 40
+_ANS_RESTART_TAG_RE = re.compile(
+    r"^\s*(?:\d{1,2}\s*[．.、]?\s*)?"
+    r"【\s*(?:参考)?(?:答案|解析|详解|知识点|考点|点睛|点拨)\s*】"
+)
+_ANS_RESTART_ANS_LINE_RE = re.compile(r"^\s*(?:\d{1,2}\s*[．.、]?\s*)?【\s*(?:参考)?答案\s*】")
+_INLINE_QNUM_RE = re.compile(r"(?<![\d.])(\d{1,2})\s*[．.、]")
+
+
+def _locate_ans_area_restart(paras: List[str]) -> Optional[int]:
+    """返回「无标题卷末答案区以题号回退重启」的段落下标；未命中返回 None。
+
+    纯读函数：只遍历传入的段落文本，不写文件、不改目录、不产生副作用。
+    """
+    max_n = 0
+    seen_ans = False
+    for i, v in enumerate(paras):
+        s = str(v or "").strip()
+        if _ANS_RESTART_TAG_RE.match(s):
+            seen_ans = True
+        m = QHEAD.match(s)
+        if not m:
+            continue
+        try:
+            n = int(m.group(1))
+        except (TypeError, ValueError):
+            continue
+        # A + B + 前置护栏：已进入实质题号区、题号回退、且此前未出现答案块标签
+        if n <= max_n and max_n >= _ANS_RESTART_MIN_SEEN and not seen_ans:
+            # C1：本题块内出现答案块标签（**遇下一题号即止**）
+            for j in range(i + 1, min(len(paras), i + 1 + _ANS_RESTART_WINDOW)):
+                nxt = str(paras[j] or "").strip()
+                if QHEAD.match(nxt):
+                    break
+                if _ANS_RESTART_TAG_RE.match(nxt):
+                    return i
+            # C2：集中答案行的内联题号回指本题号
+            for j in range(i + 1, min(len(paras), i + 1 + _ANS_RESTART_FAR_WINDOW)):
+                line = str(paras[j] or "").strip()
+                if not _ANS_RESTART_ANS_LINE_RE.match(line):
+                    continue
+                nums = {int(x) for x in _INLINE_QNUM_RE.findall(line) if 1 <= int(x) <= 40}
+                if n in nums:
+                    return i
+                break
+        if n > max_n:
+            max_n = n
+    return None
 ANS_KEY_FRAGMENT = re.compile(r"^[\s（(]*\d{1,2}\s*[分]?\s*[\)）]?\s*[．.、]?\s*(?:[（(]\s*\d{1,3}\s*分\s*[)）]\s*)+(?:[A-DＡ-Ｄ]\s*[．.、]?\s*){1,3}$")
 
 # ── 2026-11-13 语文9 月考体例（CH020~CH024）G8 全量阻断的两条根因补丁 ──────────
@@ -1306,9 +1385,23 @@ def parse_paper_sections(paper_dir: str, pid: str = ""):
 
     in_sol = False
     in_ans_area = False
+    # 2026-12-11（SOP §6.21）：卷末答案区**无独立标题**、以题号回退重启的版式。
+    #   ANS_AREA_HEAD 不命中 → 旧逻辑会把整段答案区当新题再切一遍（CH304/CH308）。
+    #   此处预扫描一次拿到重启点，命中即在对应下标前与标题分支**共用同一条终态路径**，
+    #   不改动任何既有题号/答案/选项分支，也不影响未命中的 104 卷。
+    _para_texts = [str(tk["v"]) for tk in toks if tk.get("t") == "p"]
+    _ans_restart_at = _locate_ans_area_restart(_para_texts)
+    _p_idx = -1
     for tk_idx, tk in enumerate(toks):
         t, v = tk["t"], tk["v"]
         if t == "p":
+            _p_idx += 1
+            if _ans_restart_at is not None and not in_ans_area and _p_idx == _ans_restart_at:
+                # 答案区重启点：收口当前题，此后全部归答案解析，不再因题号/大节标题复位
+                push_q()
+                in_sol = True
+                in_ans_area = True
+                continue
             if pid in PATCH_TOKENS:
                 for old_kw, new_kw in PATCH_TOKENS[pid]:
                     if old_kw not in v:
