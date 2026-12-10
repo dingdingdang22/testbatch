@@ -120,8 +120,14 @@ r"""
   现象：题干中行内混排公式图若高>=100或面积较大，或选项图混入解析截图/扁长公式条时，可能被误赋块级或选项大图样式，
         进而在入库阶段被剥离进 svg_diagram 造成题干断句。
   修法：在 resolve_orig_inline_imgs 中对非纯图行/扁长公式条禁止误打 qb-block-figure，选项大图剔除横幅/水印/解析截图。
+
+2026-12-10 v2.4.2（兼容 `tk["t"] == "table"` 表格 token 方言，根治数学7/8表格静默丢失）：
+  现象：数学7/8经 ws_proxy 走本解析器时，M7053#20、M7066#23、M8167#24、M8172#20 等正文中包含数据表的题目丢失整张表格。
+  根因：数学切题器 build_papers.py 写入 `orig_stream.json` 的表格 token 类型为 `"table"`，而本文件 `parse_paper` 与讲义分支仅识别 `"tbl"`，导致所有 `"table"` token 被静默跳过。
+  修法：将两处 `tk["t"] == "tbl"` 扩展为 `tk["t"] in ("tbl", "table")`。
+  影响面：仅恢复此前被静默跳过的 `"table"` 数据表；对物理 `"tbl"` 及无表题目行为零变化。
 """
-__version__ = "2.4.1"  # ★ 2026-12-10 v2.4.1：防行内公式条误判 qb-block-figure 与选项解析图误标
+__version__ = "2.4.2"  # ★ 2026-12-10 v2.4.2：兼容 tk["t"] == "table" 方言，根治数学7/8丢表格
 
 import os, re, json, html, sys
 # ★ 2026-12-06 v2.3.1：脱离「脚本必须住在工作区」的位置耦合。
@@ -526,7 +532,7 @@ def _parse_handout_paper(pid, toks):
                 if tk["v"] not in deco_imgs and img_name not in deco_imgs:
                     if not cur_q["imgs"] or cur_q["imgs"][-1] != img_name:
                         cur_q["imgs"].append(img_name)
-        elif tk["t"] == "tbl":
+        elif tk["t"] in ("tbl", "table"):
             if mode != "NOTES" and cur_q is not None:
                 if cur_q.get("_is_ex") and cur_q.get("opts"):
                     cur_q = None
@@ -892,7 +898,7 @@ def parse_paper(pid):
                     cur_q["imgs"].append(img_name)
                     cap_stage.append(img_name)
                     cap_owner_idx[0] = len(questions_all) - 1
-        elif tk["t"] == "tbl":
+        elif tk["t"] in ("tbl", "table"):
             if cur_q is not None:
                 cur_q["tables"].append(tk["v"])
     _flush_cap()

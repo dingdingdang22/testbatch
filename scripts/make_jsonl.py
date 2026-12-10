@@ -40,9 +40,15 @@
   修法：引入 core.subject_norm.canonical_subject / CANONICAL_SUBJECTS，
         强约束 _QB_SUBJECT 永远归一化为标准基础学科名（如「数学」），
         非标准学科名直接报错阻断，彻底杜绝学段后缀流入 JSONL 与 qc_gate。
+
+2026-12-10 v1.9.3（按 `_QB_SUBJECT` 区分短/空解析兜底模板，消除非物理学科「物理规律」错词）：
+  现象：数学7/8（M8167#14/#15、M8172#14/#15、M7066#13/#14/#15/#18）等无解析/短解析题生成了「根据题意与物理规律分析推导」。
+  根因：第 767、769 行兜底字符串硬编码「物理规律」，未依据 `_QB_SUBJECT` 适配学科。
+  修法：按 `_QB_SUBJECT` 选择学科短语（物理→「物理规律」、数学→「数学知识」、其余→「相关学科知识」）。
+  影响面：物理段零变化；非物理段仅修复兜底解析错词，不改题号、题干、选项与标准答案。
 """
 import os, re, json, hashlib, sys
-__version__ = "1.9.2"# ★ 2026-12-07 v1.9.2：强约束 _QB_SUBJECT 为标准基础学科名。
+__version__ = "1.9.3"# ★ 2026-12-10 v1.9.3：按 _QB_SUBJECT 区分兜底解析短语，消除数学段「物理规律」错词。
 #   本文件已迁到 scripts/ 下共用，工作区必须由 QB_WORK_DIR 显式指定。
 _SELF_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = (os.path.dirname(_SELF_DIR) if os.path.basename(_SELF_DIR).lower() == "scripts"
@@ -760,13 +766,14 @@ def build_paper(pid):
             if "[IMG:" in answer:
                 answer = clean_answer_text(m.resolve_sol_imgs(answer, pid, is_ans=True), q_num=n, q_type=curr_qtype)
             # 解析为空（如作图/实验题源文件无文字解析）时，回退到答案文本，避免空解析
+            _rule_phrase = "物理规律" if _QB_SUBJECT == "物理" else ("数学知识" if _QB_SUBJECT == "数学" else "相关学科知识")
             if not expl or expl in ("略", "解析略。"):
                 if answer and answer != "见解析" and len(answer) >= 15:
                     expl = answer
                 else:
-                    expl = f"【解析】根据题意与物理规律分析推导，本题参考标准答案为：{answer}。"
+                    expl = f"【解析】根据题意与{_rule_phrase}分析推导，本题参考标准答案为：{answer}。"
             elif len(expl) < 15:
-                expl = f"【解析】根据题意与物理规律分析推导，{expl}（参考答案为：{answer}）。"
+                expl = f"【解析】根据题意与{_rule_phrase}分析推导，{expl}（参考答案为：{answer}）。"
             if pid in EXPL_OVERRIDE and n in EXPL_OVERRIDE[pid]:
                 expl = EXPL_OVERRIDE[pid][n]
             has_fig_kw = bool(re.search(r"如图|下图|示意图|图象|图像|图所示|关系图|变化图|曲线图", stem))
