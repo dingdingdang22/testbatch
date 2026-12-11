@@ -27,6 +27,15 @@ push_turso_hub.py - 本地题库唯一指定官方上传入口
     修法：新增 iter_sub_texts()；两函数均补 sub_questions（stem/options/answer/analysis/explanation）；
           「改写后仍残留相对路径」硬断言因 content 含 sub_questions 而自然覆盖到子题。
     影响面：线上存量 38 题（全为语文）已被探针锁定，待原位修复。
+   v1.4.0（2026-12-11 · 体检 R3/G4.7）入库前 `_sol_` 命名空间护栏。
+     症状：历史 Q_MATH9 / Q_CHEM9 / Q_PHY9 卷族 556 题、1,491 次 G4.7 命中；
+           题干与解析复用完全相同的 CDN URL，解析图未走 `_sol_` 隔离命名空间。
+     根因：to_turso_record 改写后直接组装 18 列记录，validate_single_question 只校验
+           本地物理配图，未复用 qc_gate.check_media_namespace_integrity(phase='push')；
+           CDN 化后的「同题同裸文件名未 _sol_ 隔离」可穿透入库。
+     修法：新增 assert_media_namespace_integrity()，对改写后的线上记录调用同一判据，
+           命中即硬失败并阻断该卷入库；入库阶段解析图 URL 必须带 `_sol_` 隔离。
+     影响面：只拦截/隔离新的错配记录，不放宽任何既有闸门阈值；存量按外置证据台账修复。
   v1.3.0（2026-12-10 · M182 事故全链路根治）入库强隔离、句中公式禁剥离与解析截图硬阻断。
     症状：1) `p_media_tasks` 用卷级 `task_key` 作键，同卷多题共用 `image6.png` 时后者覆盖前者 QID 命名
             （线上 543 题出现跨题 QID 图片 URL），且 `rewrite_qid_scoped_urls` 正则误写 `\\d`/`\\s` 失效；
@@ -55,6 +64,8 @@ import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from typing import Dict, List, Optional, Set, Tuple
+
+__version__ = "1.4.0"  # 2026-12-11 体检 R3/G4.7：入库前 `_sol_` 命名空间护栏
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_ROOT = HERE
@@ -493,6 +504,23 @@ def to_turso_record(subject: str, rec: dict, url_map: Dict[str, str], url_list: 
     }
 
 
+def assert_media_namespace_integrity(trec: dict) -> List[str]:
+    """G4.7 入库前护栏：复用 qc_gate 唯一判据，禁止题干/解析同 URL 未 `_sol_` 隔离。
+
+    与 scripts/qc_gate.py#check_media_namespace_integrity(phase='push') 同口径，
+    不另造阈值、不放宽判定；只把线上体检发现的穿透点前移到 to_turso_record 之后。
+    """
+    rep = qc_gate.GateReport(subject=str(trec.get("subject") or ""), subject_dir="turso://questions")
+    check_rec = {
+        "question_id": trec.get("question_id"),
+        "subject": trec.get("subject"),
+        "content": trec.get("content") or {},
+        "solution": trec.get("solution") or {},
+    }
+    qc_gate.check_media_namespace_integrity(check_rec, str(trec.get("question_id") or ""), rep, "", phase="push")
+    return [f"G4.7:media_namespace_collision={x}" for x in rep.samples.get("G4.7", [])]
+
+
 def validate_single_question(subject: str, rec: dict, paper_dir: str) -> List[str]:
     """单题质检门禁。"""
     reasons = []
@@ -909,6 +937,11 @@ def push_incoming_papers(
                         print(f"❌ [致命阻断] 试卷 {pid} 题目 {r.get('question_id')} 配图上传失败: {task_key} (Key: {k})")
                         paper_upload_failed = True
                         break
+                    # G4.7：解析图必须落在 `_sol_` 隔离命名空间，禁止与题干图同名复用。
+                    if task_key.startswith(("media_sol/", "media_sol_hd/")) and "_sol_" not in u:
+                        print(f"❌ [致命阻断] 试卷 {pid} 题目 {r.get('question_id')} 解析图 URL 未 `_sol_` 隔离: {u}")
+                        paper_upload_failed = True
+                        break
                     r_fname_map[task_key] = u
                     # 兼容可能在其它字段出现裸 fname 替换
                     r_fname_map[fname] = u
@@ -916,6 +949,13 @@ def push_incoming_papers(
             if paper_upload_failed:
                 break
             trec = to_turso_record(sub, r, r_fname_map, r_urls)
+
+            # G4.7 入库前护栏：CDN 化后复用 qc_gate 同一判据，命中即整卷阻断。
+            g47_errs = assert_media_namespace_integrity(trec)
+            if g47_errs:
+                print(f"❌ [致命阻断] 试卷 {pid} 题目 {r.get('question_id')} 解析图未 `_sol_` 隔离: {g47_errs[0]}")
+                paper_upload_failed = True
+                break
 
             # 严格断言：改写后绝对不允许残留任何相对路径！
             trec_blob = json.dumps(trec["content"], ensure_ascii=False) + json.dumps(trec["solution"], ensure_ascii=False)
