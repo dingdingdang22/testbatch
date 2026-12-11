@@ -1,0 +1,3823 @@
+{
+  "batch": "20261212",
+  "created_at": "2026-12-11T23:31:39",
+  "updated_at": "2026-12-12T01:07:00",
+  "deadline": "2026-12-12 09:00",
+  "stages": {
+    "物理": {
+      "status": "FAILED",
+      "pids": [],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "replenish",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-11 23:32:30] [SCAN   ] [语文高三] 扫描路径: D:\\BaiduSyncdisk\\语文 完成，耗时 0.09s，共发现有效 docx 文件 1254 个 | [2026-12-11 23:32:30] [SCAN   ] [语文高三] 年级过滤(grade_filter=高三): 由 1254 降至 0 个文件 | [2026-12-11 23:32:30] [INFO   ] [语文高三] 未在扫描目录下发现任何可用 docx 文件，保持当前待办队列不变。",
+          "blocked": false,
+          "secs": 50.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理__replenish.log"
+        },
+        {
+          "name": "replenish_on_demand",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-11 23:32:34] [SCAN   ] [物理] 年级过滤(grade_filter=9): 由 2348 降至 582 个文件 | [2026-12-11 23:32:34] [DEDUP  ] [物理] 关卡 A (路径查重) 完成: 拦截已知路径 582 个, 待深入特征比对文件 0 个 | [2026-12-11 23:32:34] [INFO   ] [物理] 所有扫描文件均已被收录，未发现新试题源。待办队列保持不变。",
+          "blocked": false,
+          "secs": 4.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理__replenish_on_demand.log"
+        }
+      ],
+      "started_at": "2026-12-11T23:31:39",
+      "target_papers": 5,
+      "partial": false,
+      "error": "only 0/5 papers passed generation gate",
+      "finished_at": "2026-12-11T23:32:35",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261212_物理_preview.html"
+    },
+    "物理8": {
+      "status": "DONE",
+      "pids": [
+        "P8154",
+        "P8157",
+        "P8158",
+        "P8242",
+        "P8247"
+      ],
+      "rejected": [
+        "P8268",
+        "P8420",
+        "P8145",
+        "P8047",
+        "P8147",
+        "P8148",
+        "P8149",
+        "P8045",
+        "P8156",
+        "P8185"
+      ],
+      "steps": [
+        {
+          "name": "P8268_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8268 tokens= 215 orig_imgs= 37 sol_imgs= 38 sol_lines= 436",
+          "blocked": false,
+          "secs": 43.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8268_build_papers.log"
+        },
+        {
+          "name": "P8268_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8268 questions= 39 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8268\\P8268.html",
+          "blocked": false,
+          "secs": 7.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8268_make_html.log"
+        },
+        {
+          "name": "P8268_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_D0F91EE33' resolve_topic_names: 模型主名 24 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8268_make_jsonl.log"
+        },
+        {
+          "name": "P8420_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8420] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image2.png'] | [P8420] 自动清洗第三方广告水印图片 1 张: {'image92.png'} | P8420 tokens= 162 orig_imgs= 42 sol_imgs= 93 sol_lines= 411",
+          "blocked": false,
+          "secs": 8.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8420_build_papers.log"
+        },
+        {
+          "name": "P8420_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8420 questions= 32 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8420\\P8420.html",
+          "blocked": false,
+          "secs": 7.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8420_make_html.log"
+        },
+        {
+          "name": "P8420_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_D2AEE841A' resolve_topic_names: 模型主名 27 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8420_make_jsonl.log"
+        },
+        {
+          "name": "P8145_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8145 tokens= 74 orig_imgs= 39 sol_imgs= 71 sol_lines= 150",
+          "blocked": false,
+          "secs": 15.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8145_build_papers.log"
+        },
+        {
+          "name": "P8145_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8145 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8145\\P8145.html",
+          "blocked": false,
+          "secs": 7.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8145_make_html.log"
+        },
+        {
+          "name": "P8145_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[P8145] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8145_make_jsonl.log"
+        },
+        {
+          "name": "P8145_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8145_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8047_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8047] trimmed 13 media images (black border) | P8047 tokens= 145 orig_imgs= 34 sol_imgs= 49 sol_lines= 313",
+          "blocked": false,
+          "secs": 3.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8047_build_papers.log"
+        },
+        {
+          "name": "P8047_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8047 questions= 32 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8047\\P8047.html",
+          "blocked": false,
+          "secs": 9.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8047_make_html.log"
+        },
+        {
+          "name": "P8047_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_102' resolve_topic_names: 模型主名 21 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8047_make_jsonl.log"
+        },
+        {
+          "name": "P8147_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8147] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image24.png'] | [P8147] 自动清洗第三方广告水印图片 3 张: {'image31.png', 'image16.png', 'image63.png'} | P8147 tokens= 182 orig_imgs= 39 sol_imgs= 71 sol_lines= 425",
+          "blocked": false,
+          "secs": 23.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8147_build_papers.log"
+        },
+        {
+          "name": "P8147_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8147 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8147\\P8147.html",
+          "blocked": false,
+          "secs": 9.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8147_make_html.log"
+        },
+        {
+          "name": "P8147_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[P8147] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8147_make_jsonl.log"
+        },
+        {
+          "name": "P8147_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8147_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8148_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8148] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 5 个: ['image13.png', 'image23.png', 'image26.png', 'image32.png', 'image7.png'] | [P8148] 自动清洗第三方广告水印图片 5 张: {'image30.png', 'image12.png', 'image25.png', 'image6.png', 'image22.png'} | P8148 tokens= 204 orig_imgs= 38 sol_imgs= 42 sol_lines= 387",
+          "blocked": false,
+          "secs": 10.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8148_build_papers.log"
+        },
+        {
+          "name": "P8148_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8148 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8148\\P8148.html",
+          "blocked": false,
+          "secs": 4.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8148_make_html.log"
+        },
+        {
+          "name": "P8148_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[P8148] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8148_make_jsonl.log"
+        },
+        {
+          "name": "P8148_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8148_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8149_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8149] 发现水印图片 (media: 2, media_sol: 2): {'image4.png', 'image15.png'} | [P8149] 自动清洗第三方广告水印图片 2 张: {'image4.png', 'image15.png'} | P8149 tokens= 191 orig_imgs= 33 sol_imgs= 83 sol_lines= 491",
+          "blocked": false,
+          "secs": 20.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8149_build_papers.log"
+        },
+        {
+          "name": "P8149_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8149 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8149\\P8149.html",
+          "blocked": false,
+          "secs": 6.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8149_make_html.log"
+        },
+        {
+          "name": "P8149_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[P8149] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 7.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8149_make_jsonl.log"
+        },
+        {
+          "name": "P8149_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8149_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8045_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8045] trimmed 2 media images (black border) | P8045 tokens= 136 orig_imgs= 23 sol_imgs= 26 sol_lines= 280",
+          "blocked": false,
+          "secs": 5.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8045_build_papers.log"
+        },
+        {
+          "name": "P8045_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8045 questions= 29 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8045\\P8045.html",
+          "blocked": false,
+          "secs": 9.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8045_make_html.log"
+        },
+        {
+          "name": "P8045_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· P8045/CA2841#L27 → 小题编号出现跳跃中断（从 Q25 突变为 Q27，缺失题号 Q26），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（7 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 19.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8045_make_jsonl.log"
+        },
+        {
+          "name": "P8045_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+          "blocked": false,
+          "secs": 7.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8045_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "P8154_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8154 tokens= 115 orig_imgs= 14 sol_imgs= 33 sol_lines= 307",
+          "blocked": false,
+          "secs": 2.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8154_build_papers.log"
+        },
+        {
+          "name": "P8154_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8154 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8154\\P8154.html",
+          "blocked": false,
+          "secs": 8.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8154_make_html.log"
+        },
+        {
+          "name": "P8154_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· P8154/AC1029#L26 → image14.png：浅灰水印带占比 17.5%（白底 80.1%，灰度众数 0.14，纹理 0.143，彩色 0.0%），高置信网站斜向水印（须先清洗再入库） | ❌ 质检未通过（8 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 11.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8154_make_jsonl.log"
+        },
+        {
+          "name": "P8154_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=25 removed=5 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 4.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8154_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8156_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8156 tokens= 138 orig_imgs= 30 sol_imgs= 37 sol_lines= 291",
+          "blocked": false,
+          "secs": 14.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8156_build_papers.log"
+        },
+        {
+          "name": "P8156_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8156 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8156\\P8156.html",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8156_make_html.log"
+        },
+        {
+          "name": "P8156_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_D1CD1BBF8' resolve_topic_names: 模型主名 22 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 8.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8156_make_jsonl.log"
+        },
+        {
+          "name": "P8157_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8157 tokens= 133 orig_imgs= 43 sol_imgs= 52 sol_lines= 278",
+          "blocked": false,
+          "secs": 5.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8157_build_papers.log"
+        },
+        {
+          "name": "P8157_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8157 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8157\\P8157.html",
+          "blocked": false,
+          "secs": 6.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8157_make_html.log"
+        },
+        {
+          "name": "P8157_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· P8157/4AAFCD#L15 → image28.png：浅灰水印带占比 12.3%（白底 74.3%，灰度众数 0.08，纹理 0.157，彩色 0.0%），高置信网站斜向水印（须先清洗再入库） | ❌ 质检未通过（8 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 10.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8157_make_jsonl.log"
+        },
+        {
+          "name": "P8157_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=24 removed=6 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 6.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8157_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8158_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8158 tokens= 125 orig_imgs= 16 sol_imgs= 83 sol_lines= 432",
+          "blocked": false,
+          "secs": 4.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8158_build_papers.log"
+        },
+        {
+          "name": "P8158_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8158 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8158\\P8158.html",
+          "blocked": false,
+          "secs": 9.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8158_make_html.log"
+        },
+        {
+          "name": "P8158_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· P8158/49A7DE#L29 → 答案字段为题干回灌（分号重排型）：'（1）“白气”是如何生成的？；（2）冰棍“冒”出的“白气”为什么会向下落？；（1' | ❌ 质检未通过（17 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 19.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8158_make_jsonl.log"
+        },
+        {
+          "name": "P8158_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=14 removed=16 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8158_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8185_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8185] 发现水印图片 (media: 1, media_sol: 1): {'image3.png'} | [P8185] 自动清洗第三方广告水印图片 1 张: {'image3.png'} | P8185 tokens= 132 orig_imgs= 41 sol_imgs= 41 sol_lines= 263",
+          "blocked": false,
+          "secs": 5.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8185_build_papers.log"
+        },
+        {
+          "name": "P8185_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8185 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8185\\P8185.html",
+          "blocked": false,
+          "secs": 6.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8185_make_html.log"
+        },
+        {
+          "name": "P8185_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_102' resolve_topic_names: 模型主名 21 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8185_make_jsonl.log"
+        },
+        {
+          "name": "P8242_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8242 tokens= 140 orig_imgs= 21 sol_imgs= 24 sol_lines= 318",
+          "blocked": false,
+          "secs": 6.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8242_build_papers.log"
+        },
+        {
+          "name": "P8242_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8242 questions= 35 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8242\\P8242.html",
+          "blocked": false,
+          "secs": 5.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8242_make_html.log"
+        },
+        {
+          "name": "P8242_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· P8242/50443F#L5 → 填空题答案退化为单变量字母 'C'，疑似不等式/公式丢失 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 15.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8242_make_jsonl.log"
+        },
+        {
+          "name": "P8242_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=34 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 9.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8242_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "P8247_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8247 tokens= 152 orig_imgs= 22 sol_imgs= 22 sol_lines= 325",
+          "blocked": false,
+          "secs": 5.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8247_build_papers.log"
+        },
+        {
+          "name": "P8247_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "P8247 questions= 35 -> D:\\zy\\project\\testbatch\\work_phys8_scan\\papers\\P8247\\P8247.html",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8247_make_html.log"
+        },
+        {
+          "name": "P8247_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys8_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[P8247] ✅ PASS  rows=35 | ✅ 质检全通过，允许入库 Turso / R2 | Sync complete: 326 completed items marked in todo_data.json and 物理9年级_题库生成任务清单.md",
+          "blocked": false,
+          "secs": 19.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__P8247_make_jsonl.log"
+        },
+        {
+          "name": "qc_export",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 10,
+          "ok": false,
+          "tail": "QC_VERDICTS_FILE=D:\\zy\\project\\scheduled-outputs\\question-bank\\qc_session\\20261212_物理8\\verdicts.json | QC_CHUNKS=9 (132 题待当前会话 Agent 评审) | 待评审包已就绪（退出码 10），请当前 Automation 会话 Agent 评审后执行 --mode agent-apply。",
+          "blocked": false,
+          "secs": 31.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__qc_export.log"
+        },
+        {
+          "name": "qc_apply",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\物理8\\latest.json | 总判定: PASS | 耗时 63.6s | 物理聚合报告保持基准学科本体（不覆盖） -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\物理\\latest.json",
+          "blocked": false,
+          "secs": 63.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__qc_apply.log"
+        },
+        {
+          "name": "collect",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "🎉 归集结果: 成功 5/5 套试卷 | 累计归集试题: 128 题 | 配图: 134 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\物理 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 物理 --execute",
+          "blocked": false,
+          "secs": 2.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__collect.log"
+        },
+        {
+          "name": "push",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "- 试卷 P8242 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\物理\\papers\\P8242 | - 试卷 P8247 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\物理\\papers\\P8247 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261212_001358.log",
+          "blocked": false,
+          "secs": 43.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__push.log"
+        },
+        {
+          "name": "gate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 物理8 AI 全量质检闸门: ✅ 物理8 100% AI质检 PASS：132/132 题 | PASS 113 WARN 15 FIXED 0 QUAR 4 FAIL 0 | 闸门 0 | 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性达标；双树映射 100% 达标）",
+          "blocked": false,
+          "secs": 11.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理8__gate.log"
+        }
+      ],
+      "started_at": "2026-12-11T23:32:35",
+      "target_papers": 5,
+      "partial": false,
+      "updated_at": "2026-12-11T23:40:59",
+      "note": "self-contained: generate→qc→collect→push→gate（无跨段依赖）",
+      "finished_at": "2026-12-12T00:14:09",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261212_物理8_preview.html"
+    },
+    "物理高一": {
+      "status": "FAILED",
+      "pids": [],
+      "rejected": [
+        "PG1009",
+        "PG1001",
+        "PG1002",
+        "PG1016",
+        "PG1065",
+        "PG1040",
+        "PG1006",
+        "PG1010",
+        "PG1008",
+        "PG1014",
+        "PG1013",
+        "PG1074",
+        "PG1067",
+        "PG1069",
+        "PG1062",
+        "PG1064",
+        "PG1018",
+        "PG1005",
+        "PG1068",
+        "PG1070",
+        "PG1012",
+        "PG1061",
+        "PG1015",
+        "PG1059",
+        "PG1058",
+        "PG1011",
+        "PG1060",
+        "PG1093",
+        "PG1003",
+        "PG1034",
+        "PG1042",
+        "PG1043",
+        "PG1053",
+        "PG1032",
+        "PG1047",
+        "PG1027",
+        "PG1033",
+        "PG1036",
+        "PG1037",
+        "PG1045",
+        "PG1056",
+        "PG1041",
+        "PG1044",
+        "PG1029",
+        "PG1051",
+        "PG1031",
+        "PG1035",
+        "PG1052",
+        "PG1054",
+        "PG1076",
+        "PG1028",
+        "PG1030",
+        "PG1048",
+        "PG1050",
+        "PG1038",
+        "PG1039",
+        "PG1046",
+        "PG1017",
+        "PG1022",
+        "PG1066"
+      ],
+      "steps": [
+        {
+          "name": "PG1009_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1009] 发现水印图片 (media: 0, media_sol: 1): {'image14.wmf'} | [PG1009] 自动清洗第三方广告水印图片 1 张: {'image14.wmf'} | PG1009 tokens= 118 orig_imgs= 17 sol_imgs= 17 sol_lines= 224",
+          "blocked": false,
+          "secs": 3.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1009_build_papers.log"
+        },
+        {
+          "name": "PG1009_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1009 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1009\\PG1009.html",
+          "blocked": false,
+          "secs": 5.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1009_make_html.log"
+        },
+        {
+          "name": "PG1009_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_124' resolve_topic_names: 模型主名 27 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 11.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1009_make_jsonl.log"
+        },
+        {
+          "name": "PG1001_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1001] 发现水印图片 (media: 0, media_sol: 2): {'image29.wmf', 'image3.wmf'} | [PG1001] 自动清洗第三方广告水印图片 2 张: {'image29.wmf', 'image3.wmf'} | PG1001 tokens= 108 orig_imgs= 11 sol_imgs= 14 sol_lines= 292",
+          "blocked": false,
+          "secs": 2.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1001_build_papers.log"
+        },
+        {
+          "name": "PG1001_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1001 questions= 23 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1001\\PG1001.html",
+          "blocked": false,
+          "secs": 4.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1001_make_html.log"
+        },
+        {
+          "name": "PG1001_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_151' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1001_make_jsonl.log"
+        },
+        {
+          "name": "PG1002_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1002: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1002_build_papers.log"
+        },
+        {
+          "name": "PG1016_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1016] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image18.wmf'] | [PG1016] 自动清洗第三方广告水印图片 3 张: {'image36.wmf', 'image54.wmf', 'image60.wmf'} | PG1016 tokens= 88 orig_imgs= 4 sol_imgs= 4 sol_lines= 243",
+          "blocked": false,
+          "secs": 5.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1016_build_papers.log"
+        },
+        {
+          "name": "PG1016_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1016 questions= 23 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1016\\PG1016.html",
+          "blocked": false,
+          "secs": 5.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1016_make_html.log"
+        },
+        {
+          "name": "PG1016_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_160' resolve_topic_names: 模型主名 31 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1016_make_jsonl.log"
+        },
+        {
+          "name": "PG1065_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1065: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1065_build_papers.log"
+        },
+        {
+          "name": "PG1040_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1040] 发现水印图片 (media: 0, media_sol: 1): {'image25.wmf'} | [PG1040] 自动清洗第三方广告水印图片 1 张: {'image25.wmf'} | PG1040 tokens= 133 orig_imgs= 35 sol_imgs= 39 sol_lines= 354",
+          "blocked": false,
+          "secs": 10.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1040_build_papers.log"
+        },
+        {
+          "name": "PG1040_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1040 questions= 24 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1040\\PG1040.html",
+          "blocked": false,
+          "secs": 4.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1040_make_html.log"
+        },
+        {
+          "name": "PG1040_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_122' resolve_topic_names: 模型主名 36 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 3.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1040_make_jsonl.log"
+        },
+        {
+          "name": "PG1006_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1006] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 2 个: ['image14.wmf', 'image22.wmf'] | [PG1006] 自动清洗第三方广告水印图片 9 张: {'image65.wmf', 'image39.wmf', 'image67.wmf', 'image63.wmf', 'image36.wmf', 'image59.wmf', 'image60.wmf', 'image62.wmf', 'image64.wmf'} | PG1006 tokens= 86 orig_imgs= 4 sol_imgs= 4 sol_lines= 261",
+          "blocked": false,
+          "secs": 10.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1006_build_papers.log"
+        },
+        {
+          "name": "PG1006_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1006 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1006\\PG1006.html",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1006_make_html.log"
+        },
+        {
+          "name": "PG1006_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 8.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1006_make_jsonl.log"
+        },
+        {
+          "name": "PG1010_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1010] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image18.wmf'] | [PG1010] 自动清洗第三方广告水印图片 5 张: {'image48.wmf', 'image50.wmf', 'image74.wmf', 'image43.wmf', 'image42.wmf'} | PG1010 tokens= 91 orig_imgs= 11 sol_imgs= 12 sol_lines= 280",
+          "blocked": false,
+          "secs": 6.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1010_build_papers.log"
+        },
+        {
+          "name": "PG1010_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1010 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1010\\PG1010.html",
+          "blocked": false,
+          "secs": 10.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1010_make_html.log"
+        },
+        {
+          "name": "PG1010_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_128' resolve_topic_names: 模型主名 36 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1010_make_jsonl.log"
+        },
+        {
+          "name": "PG1008_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1008] auto-converted 110 WMF/EMF images to PNG | PG1008 tokens= 90 orig_imgs= 18 sol_imgs= 26 sol_lines= 259",
+          "blocked": false,
+          "secs": 3.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1008_build_papers.log"
+        },
+        {
+          "name": "PG1008_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1008 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1008\\PG1008.html",
+          "blocked": false,
+          "secs": 21.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1008_make_html.log"
+        },
+        {
+          "name": "PG1008_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_140' resolve_topic_names: 模型主名 43 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 8.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1008_make_jsonl.log"
+        },
+        {
+          "name": "PG1014_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1014] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 2 个: ['image17.wmf', 'image45.wmf'] | [PG1014] 自动清洗第三方广告水印图片 6 张: {'image71.wmf', 'image93.wmf', 'image103.wmf', 'image55.wmf', 'image35.wmf', 'image72.wmf'} | PG1014 tokens= 94 orig_imgs= 21 sol_imgs= 39 sol_lines= 307",
+          "blocked": false,
+          "secs": 9.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1014_build_papers.log"
+        },
+        {
+          "name": "PG1014_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1014 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1014\\PG1014.html",
+          "blocked": false,
+          "secs": 4.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1014_make_html.log"
+        },
+        {
+          "name": "PG1014_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_159' resolve_topic_names: 模型主名 26 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1014_make_jsonl.log"
+        },
+        {
+          "name": "PG1013_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1013] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 5 个: ['image10.wmf', 'image11.wmf', 'image13.png', 'image21.wmf', 'image34.wmf'] | [PG1013] 自动清洗第三方广告水印图片 2 张: {'image75.wmf', 'image38.wmf'} | PG1013 tokens= 70 orig_imgs= 15 sol_imgs= 16 sol_lines= 246",
+          "blocked": false,
+          "secs": 4.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1013_build_papers.log"
+        },
+        {
+          "name": "PG1013_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1013 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1013\\PG1013.html",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1013_make_html.log"
+        },
+        {
+          "name": "PG1013_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG1013] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1013_make_jsonl.log"
+        },
+        {
+          "name": "PG1013_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1013_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG1074_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1074] 发现水印图片 (media: 0, media_sol: 5): {'image68.wmf', 'image71.wmf', 'image29.wmf', 'image73.wmf', 'image32.wmf'} | [PG1074] 自动清洗第三方广告水印图片 5 张: {'image68.wmf', 'image71.wmf', 'image29.wmf', 'image73.wmf', 'image32.wmf'} | PG1074 tokens= 108 orig_imgs= 15 sol_imgs= 18 sol_lines= 269",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1074_build_papers.log"
+        },
+        {
+          "name": "PG1074_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1074 questions= 17 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1074\\PG1074.html",
+          "blocked": false,
+          "secs": 5.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1074_make_html.log"
+        },
+        {
+          "name": "PG1074_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1074_make_jsonl.log"
+        },
+        {
+          "name": "PG1067_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1067] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 5 个: ['image12.wmf', 'image26.wmf', 'image32.wmf', 'image33.wmf', 'image44.wmf'] | [PG1067] 自动清洗第三方广告水印图片 10 张: {'image73.wmf', 'image92.wmf', 'image90.wmf', 'image87.wmf', 'image74.wmf', 'image100.wmf', 'image93.wmf', 'image60.wmf', 'image76.wmf', 'image79.wmf'} | PG1067 tokens= 85 orig_imgs= 12 sol_imgs= 15 sol_lines= 279",
+          "blocked": false,
+          "secs": 22.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1067_build_papers.log"
+        },
+        {
+          "name": "PG1067_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1067 questions= 15 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1067\\PG1067.html",
+          "blocked": false,
+          "secs": 8.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1067_make_html.log"
+        },
+        {
+          "name": "PG1067_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_162' resolve_topic_names: 模型主名 25 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1067_make_jsonl.log"
+        },
+        {
+          "name": "PG1069_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1069] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 4 个: ['image36.wmf', 'image42.wmf', 'image46.wmf', 'image47.wmf'] | [PG1069] 自动清洗第三方广告水印图片 4 张: {'image86.wmf', 'image16.wmf', 'image73.wmf', 'image19.wmf'} | PG1069 tokens= 109 orig_imgs= 21 sol_imgs= 23 sol_lines= 323",
+          "blocked": false,
+          "secs": 11.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1069_build_papers.log"
+        },
+        {
+          "name": "PG1069_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1069 questions= 17 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1069\\PG1069.html",
+          "blocked": false,
+          "secs": 4.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1069_make_html.log"
+        },
+        {
+          "name": "PG1069_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_152' resolve_topic_names: 模型主名 43 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1069_make_jsonl.log"
+        },
+        {
+          "name": "PG1062_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1062] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image51.wmf'] | [PG1062] 自动清洗第三方广告水印图片 8 张: {'image80.wmf', 'image95.wmf', 'image94.wmf', 'image96.wmf', 'image77.wmf', 'image69.wmf', 'image12.wmf', 'image71.wmf'} | PG1062 tokens= 94 orig_imgs= 19 sol_imgs= 25 sol_lines= 265",
+          "blocked": false,
+          "secs": 17.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1062_build_papers.log"
+        },
+        {
+          "name": "PG1062_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1062 questions= 15 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1062\\PG1062.html",
+          "blocked": false,
+          "secs": 6.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1062_make_html.log"
+        },
+        {
+          "name": "PG1062_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1062_make_jsonl.log"
+        },
+        {
+          "name": "PG1064_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1064] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image17.wmf'] | [PG1064] 自动清洗第三方广告水印图片 8 张: {'image66.wmf', 'image112.wmf', 'image83.wmf', 'image87.wmf', 'image77.wmf', 'image15.wmf', 'image14.wmf', 'image67.wmf'} | PG1064 tokens= 98 orig_imgs= 17 sol_imgs= 23 sol_lines= 300",
+          "blocked": false,
+          "secs": 4.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1064_build_papers.log"
+        },
+        {
+          "name": "PG1064_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1064 questions= 17 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1064\\PG1064.html",
+          "blocked": false,
+          "secs": 4.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1064_make_html.log"
+        },
+        {
+          "name": "PG1064_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1064_make_jsonl.log"
+        },
+        {
+          "name": "PG1018_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1018] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 3 个: ['image16.wmf', 'image27.wmf', 'image28.wmf'] | [PG1018] 自动清洗第三方广告水印图片 12 张: {'image120.wmf', 'image59.wmf', 'image107.wmf', 'image38.wmf', 'image62.wmf', 'image17.wmf', 'image105.wmf', 'image20.wmf', 'image19.wmf', 'image77.wmf', 'image32.wmf', 'image76.wmf'} | PG1018 tokens= 108 orig_imgs= 24 sol_imgs= 25 sol_lines= 344",
+          "blocked": false,
+          "secs": 9.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1018_build_papers.log"
+        },
+        {
+          "name": "PG1018_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1018 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1018\\PG1018.html",
+          "blocked": false,
+          "secs": 9.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1018_make_html.log"
+        },
+        {
+          "name": "PG1018_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_121' resolve_topic_names: 模型主名 35 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 9.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1018_make_jsonl.log"
+        },
+        {
+          "name": "PG1005_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1005] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 5 个: ['image35.wmf', 'image36.wmf', 'image41.wmf', 'image43.wmf', 'image45.wmf'] | [PG1005] 自动清洗第三方广告水印图片 6 张: {'image71.wmf', 'image69.wmf', 'image78.wmf', 'image90.wmf', 'image46.wmf', 'image70.wmf'} | PG1005 tokens= 69 orig_imgs= 15 sol_imgs= 18 sol_lines= 229",
+          "blocked": false,
+          "secs": 6.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1005_build_papers.log"
+        },
+        {
+          "name": "PG1005_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1005 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1005\\PG1005.html",
+          "blocked": false,
+          "secs": 7.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1005_make_html.log"
+        },
+        {
+          "name": "PG1005_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG1005] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1005_make_jsonl.log"
+        },
+        {
+          "name": "PG1005_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1005_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG1068_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1068: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1068_build_papers.log"
+        },
+        {
+          "name": "PG1070_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1070] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 5 个: ['image10.wmf', 'image34.wmf', 'image7.wmf', 'image8.wmf', 'image9.wmf'] | [PG1070] 自动清洗第三方广告水印图片 13 张: {'image100.wmf', 'image82.wmf', 'image11.wmf', 'image103.wmf', 'image84.wmf', 'image39.wmf', 'image109.wmf', 'image105.wmf', 'image112.wmf', 'image46.wmf', 'image41.wmf', 'image110.wmf', 'image6.wmf'} | PG1070 tokens= 108 orig_imgs= 23",
+          "blocked": false,
+          "secs": 15.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1070_build_papers.log"
+        },
+        {
+          "name": "PG1070_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1070 questions= 17 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1070\\PG1070.html",
+          "blocked": false,
+          "secs": 4.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1070_make_html.log"
+        },
+        {
+          "name": "PG1070_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_DD1C93523' resolve_topic_names: 模型主名 26 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1070_make_jsonl.log"
+        },
+        {
+          "name": "PG1012_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1012: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1012_build_papers.log"
+        },
+        {
+          "name": "PG1061_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1061] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image20.wmf'] | [PG1061] 自动清洗第三方广告水印图片 10 张: {'image56.wmf', 'image70.wmf', 'image100.wmf', 'image80.wmf', 'image138.wmf', 'image93.wmf', 'image125.wmf', 'image113.wmf', 'image141.wmf', 'image133.wmf'} | PG1061 tokens= 95 orig_imgs= 16 sol_imgs= 20 sol_lines= 337",
+          "blocked": false,
+          "secs": 7.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1061_build_papers.log"
+        },
+        {
+          "name": "PG1061_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1061 questions= 15 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1061\\PG1061.html",
+          "blocked": false,
+          "secs": 6.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1061_make_html.log"
+        },
+        {
+          "name": "PG1061_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_122' resolve_topic_names: 模型主名 36 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1061_make_jsonl.log"
+        },
+        {
+          "name": "PG1015_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1015] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 2 个: ['image40.wmf', 'image55.wmf'] | [PG1015] 自动清洗第三方广告水印图片 10 张: {'image156.wmf', 'image102.wmf', 'image31.wmf', 'image19.wmf', 'image50.wmf', 'image114.wmf', 'image35.wmf', 'image23.wmf', 'image63.wmf', 'image5.wmf'} | PG1015 tokens= 104 orig_imgs= 28 sol_imgs= 36 sol_lines= 387",
+          "blocked": false,
+          "secs": 10.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1015_build_papers.log"
+        },
+        {
+          "name": "PG1015_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1015 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1015\\PG1015.html",
+          "blocked": false,
+          "secs": 6.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1015_make_html.log"
+        },
+        {
+          "name": "PG1015_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_122' resolve_topic_names: 模型主名 36 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1015_make_jsonl.log"
+        },
+        {
+          "name": "PG1059_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1059: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 2.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1059_build_papers.log"
+        },
+        {
+          "name": "PG1058_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1058: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 2.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1058_build_papers.log"
+        },
+        {
+          "name": "PG1011_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1011] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 11 个: ['image15.wmf', 'image36.wmf', 'image39.wmf', 'image41.wmf', 'image45.wmf', 'image46.wmf', 'image57.wmf', 'image58.wmf', 'image62.wmf', 'image64.wmf', 'image65.wmf'] | [PG1011] 自动清洗第三方广告水印图片 15 张: {'image110.wmf', 'image23.wmf', 'image26.wmf', 'image61.wmf', 'image69.wmf', 'image151.wmf', 'image51.wmf', 'image101.wmf', 'image68.wmf', 'i",
+          "blocked": false,
+          "secs": 21.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1011_build_papers.log"
+        },
+        {
+          "name": "PG1011_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1011 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1011\\PG1011.html",
+          "blocked": false,
+          "secs": 6.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1011_make_html.log"
+        },
+        {
+          "name": "PG1011_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1011_make_jsonl.log"
+        },
+        {
+          "name": "PG1060_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1060: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 2.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1060_build_papers.log"
+        },
+        {
+          "name": "PG1093_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1093] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 3 个: ['image32.wmf', 'image33.wmf', 'image79.wmf'] | [PG1093] 自动清洗第三方广告水印图片 10 张: {'image138.wmf', 'image94.wmf', 'image146.wmf', 'image17.wmf', 'image147.wmf', 'image111.wmf', 'image158.wmf', 'image104.wmf', 'image101.wmf', 'image172.wmf'} | PG1093 tokens= 85 orig_imgs= 15 sol_imgs= 19 sol_lines= 322",
+          "blocked": false,
+          "secs": 16.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1093_build_papers.log"
+        },
+        {
+          "name": "PG1093_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1093 questions= 15 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1093\\PG1093.html",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1093_make_html.log"
+        },
+        {
+          "name": "PG1093_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 8.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1093_make_jsonl.log"
+        },
+        {
+          "name": "PG1003_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"D:\\zy\\project\\testbatch\\work_phys9_scan\\build_papers.py\", line 480, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出坏图/白图\") | RuntimeError: PG1003: 1 张 WMF/EMF 转码失败，拒绝产出坏图/白图",
+          "blocked": false,
+          "secs": 3.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1003_build_papers.log"
+        },
+        {
+          "name": "PG1034_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1034] trimmed 2 media images (black border) | PG1034 tokens= 237 orig_imgs= 17 sol_imgs= 17 sol_lines= 237",
+          "blocked": false,
+          "secs": 3.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1034_build_papers.log"
+        },
+        {
+          "name": "PG1034_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1034 questions= 36 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1034\\PG1034.html",
+          "blocked": false,
+          "secs": 6.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1034_make_html.log"
+        },
+        {
+          "name": "PG1034_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1034_make_jsonl.log"
+        },
+        {
+          "name": "PG1042_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1042 tokens= 146 orig_imgs= 14 sol_imgs= 14 sol_lines= 146",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1042_build_papers.log"
+        },
+        {
+          "name": "PG1042_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1042 questions= 36 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1042\\PG1042.html",
+          "blocked": false,
+          "secs": 7.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1042_make_html.log"
+        },
+        {
+          "name": "PG1042_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1042_make_jsonl.log"
+        },
+        {
+          "name": "PG1043_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1043 tokens= 204 orig_imgs= 27 sol_imgs= 27 sol_lines= 204",
+          "blocked": false,
+          "secs": 2.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1043_build_papers.log"
+        },
+        {
+          "name": "PG1043_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1043 questions= 36 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1043\\PG1043.html",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1043_make_html.log"
+        },
+        {
+          "name": "PG1043_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 11.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1043_make_jsonl.log"
+        },
+        {
+          "name": "PG1053_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1053 tokens= 251 orig_imgs= 25 sol_imgs= 25 sol_lines= 251",
+          "blocked": false,
+          "secs": 3.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1053_build_papers.log"
+        },
+        {
+          "name": "PG1053_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1053 questions= 36 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1053\\PG1053.html",
+          "blocked": false,
+          "secs": 3.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1053_make_html.log"
+        },
+        {
+          "name": "PG1053_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1053_make_jsonl.log"
+        },
+        {
+          "name": "PG1032_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1032 tokens= 154 orig_imgs= 13 sol_imgs= 13 sol_lines= 154",
+          "blocked": false,
+          "secs": 3.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1032_build_papers.log"
+        },
+        {
+          "name": "PG1032_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1032 questions= 34 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1032\\PG1032.html",
+          "blocked": false,
+          "secs": 7.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1032_make_html.log"
+        },
+        {
+          "name": "PG1032_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 9.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1032_make_jsonl.log"
+        },
+        {
+          "name": "PG1047_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1047] trimmed 2 media images (black border) | PG1047 tokens= 130 orig_imgs= 10 sol_imgs= 10 sol_lines= 130",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1047_build_papers.log"
+        },
+        {
+          "name": "PG1047_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1047 questions= 34 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1047\\PG1047.html",
+          "blocked": false,
+          "secs": 3.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1047_make_html.log"
+        },
+        {
+          "name": "PG1047_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_126' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1047_make_jsonl.log"
+        },
+        {
+          "name": "PG1027_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1027 tokens= 231 orig_imgs= 63 sol_imgs= 63 sol_lines= 262",
+          "blocked": false,
+          "secs": 2.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1027_build_papers.log"
+        },
+        {
+          "name": "PG1027_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1027 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1027\\PG1027.html",
+          "blocked": false,
+          "secs": 5.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1027_make_html.log"
+        },
+        {
+          "name": "PG1027_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1027_make_jsonl.log"
+        },
+        {
+          "name": "PG1033_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1033] 发现水印图片 (media: 1, media_sol: 1): {'image41.png'} | [PG1033] 自动清洗第三方广告水印图片 1 张: {'image41.png'} | PG1033 tokens= 274 orig_imgs= 100 sol_imgs= 100 sol_lines= 308",
+          "blocked": false,
+          "secs": 2.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1033_build_papers.log"
+        },
+        {
+          "name": "PG1033_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1033 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1033\\PG1033.html",
+          "blocked": false,
+          "secs": 9.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1033_make_html.log"
+        },
+        {
+          "name": "PG1033_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1033_make_jsonl.log"
+        },
+        {
+          "name": "PG1036_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1036 tokens= 230 orig_imgs= 78 sol_imgs= 78 sol_lines= 284",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1036_build_papers.log"
+        },
+        {
+          "name": "PG1036_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1036 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1036\\PG1036.html",
+          "blocked": false,
+          "secs": 61.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1036_make_html.log"
+        },
+        {
+          "name": "PG1036_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1036_make_jsonl.log"
+        },
+        {
+          "name": "PG1037_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1037 tokens= 318 orig_imgs= 103 sol_imgs= 103 sol_lines= 349",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1037_build_papers.log"
+        },
+        {
+          "name": "PG1037_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1037 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1037\\PG1037.html",
+          "blocked": false,
+          "secs": 4.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1037_make_html.log"
+        },
+        {
+          "name": "PG1037_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 9.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1037_make_jsonl.log"
+        },
+        {
+          "name": "PG1045_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1045 tokens= 264 orig_imgs= 84 sol_imgs= 84 sol_lines= 290",
+          "blocked": false,
+          "secs": 1.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1045_build_papers.log"
+        },
+        {
+          "name": "PG1045_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1045 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1045\\PG1045.html",
+          "blocked": false,
+          "secs": 7.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1045_make_html.log"
+        },
+        {
+          "name": "PG1045_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 14.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1045_make_jsonl.log"
+        },
+        {
+          "name": "PG1056_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1056 tokens= 120 orig_imgs= 20 sol_imgs= 20 sol_lines= 120",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1056_build_papers.log"
+        },
+        {
+          "name": "PG1056_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1056 questions= 30 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1056\\PG1056.html",
+          "blocked": false,
+          "secs": 7.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1056_make_html.log"
+        },
+        {
+          "name": "PG1056_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 10.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1056_make_jsonl.log"
+        },
+        {
+          "name": "PG1041_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1041] trimmed 2 media images (black border) | PG1041 tokens= 138 orig_imgs= 18 sol_imgs= 18 sol_lines= 138",
+          "blocked": false,
+          "secs": 3.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1041_build_papers.log"
+        },
+        {
+          "name": "PG1041_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1041 questions= 26 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1041\\PG1041.html",
+          "blocked": false,
+          "secs": 8.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1041_make_html.log"
+        },
+        {
+          "name": "PG1041_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_151' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1041_make_jsonl.log"
+        },
+        {
+          "name": "PG1044_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1044] trimmed 2 media images (black border) | PG1044 tokens= 128 orig_imgs= 13 sol_imgs= 13 sol_lines= 128",
+          "blocked": false,
+          "secs": 1.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1044_build_papers.log"
+        },
+        {
+          "name": "PG1044_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1044 questions= 26 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1044\\PG1044.html",
+          "blocked": false,
+          "secs": 7.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1044_make_html.log"
+        },
+        {
+          "name": "PG1044_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_126' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1044_make_jsonl.log"
+        },
+        {
+          "name": "PG1029_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1029 tokens= 75 orig_imgs= 2 sol_imgs= 2 sol_lines= 75",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1029_build_papers.log"
+        },
+        {
+          "name": "PG1029_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1029 questions= 22 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1029\\PG1029.html",
+          "blocked": false,
+          "secs": 7.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1029_make_html.log"
+        },
+        {
+          "name": "PG1029_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1029_make_jsonl.log"
+        },
+        {
+          "name": "PG1051_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1051] trimmed 2 media images (black border) | PG1051 tokens= 113 orig_imgs= 10 sol_imgs= 10 sol_lines= 113",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1051_build_papers.log"
+        },
+        {
+          "name": "PG1051_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1051 questions= 22 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1051\\PG1051.html",
+          "blocked": false,
+          "secs": 6.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1051_make_html.log"
+        },
+        {
+          "name": "PG1051_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1051_make_jsonl.log"
+        },
+        {
+          "name": "PG1031_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1031 tokens= 82 orig_imgs= 5 sol_imgs= 5 sol_lines= 82",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1031_build_papers.log"
+        },
+        {
+          "name": "PG1031_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1031 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1031\\PG1031.html",
+          "blocked": false,
+          "secs": 4.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1031_make_html.log"
+        },
+        {
+          "name": "PG1031_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1031_make_jsonl.log"
+        },
+        {
+          "name": "PG1035_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1035 tokens= 80 orig_imgs= 3 sol_imgs= 3 sol_lines= 80",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1035_build_papers.log"
+        },
+        {
+          "name": "PG1035_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1035 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1035\\PG1035.html",
+          "blocked": false,
+          "secs": 5.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1035_make_html.log"
+        },
+        {
+          "name": "PG1035_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1035_make_jsonl.log"
+        },
+        {
+          "name": "PG1052_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1052 tokens= 79 orig_imgs= 9 sol_imgs= 9 sol_lines= 79",
+          "blocked": false,
+          "secs": 2.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1052_build_papers.log"
+        },
+        {
+          "name": "PG1052_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1052 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1052\\PG1052.html",
+          "blocked": false,
+          "secs": 8.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1052_make_html.log"
+        },
+        {
+          "name": "PG1052_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_162' resolve_topic_names: 模型主名 25 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1052_make_jsonl.log"
+        },
+        {
+          "name": "PG1054_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1054 tokens= 84 orig_imgs= 9 sol_imgs= 9 sol_lines= 84",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1054_build_papers.log"
+        },
+        {
+          "name": "PG1054_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1054 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1054\\PG1054.html",
+          "blocked": false,
+          "secs": 5.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1054_make_html.log"
+        },
+        {
+          "name": "PG1054_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_162' resolve_topic_names: 模型主名 25 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 10.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1054_make_jsonl.log"
+        },
+        {
+          "name": "PG1076_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1076 tokens= 155 orig_imgs= 13 sol_imgs= 13 sol_lines= 155",
+          "blocked": false,
+          "secs": 5.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1076_build_papers.log"
+        },
+        {
+          "name": "PG1076_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1076 questions= 16 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1076\\PG1076.html",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1076_make_html.log"
+        },
+        {
+          "name": "PG1076_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_156' resolve_topic_names: 模型主名 24 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1076_make_jsonl.log"
+        },
+        {
+          "name": "PG1028_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1028 tokens= 82 orig_imgs= 9 sol_imgs= 9 sol_lines= 82",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1028_build_papers.log"
+        },
+        {
+          "name": "PG1028_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1028 questions= 18 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1028\\PG1028.html",
+          "blocked": false,
+          "secs": 10.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1028_make_html.log"
+        },
+        {
+          "name": "PG1028_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1028_make_jsonl.log"
+        },
+        {
+          "name": "PG1030_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1030 tokens= 72 orig_imgs= 4 sol_imgs= 4 sol_lines= 72",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1030_build_papers.log"
+        },
+        {
+          "name": "PG1030_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1030 questions= 18 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1030\\PG1030.html",
+          "blocked": false,
+          "secs": 6.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1030_make_html.log"
+        },
+        {
+          "name": "PG1030_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1030_make_jsonl.log"
+        },
+        {
+          "name": "PG1048_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1048 tokens= 56 orig_imgs= 0 sol_imgs= 0 sol_lines= 56",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1048_build_papers.log"
+        },
+        {
+          "name": "PG1048_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1048 questions= 18 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1048\\PG1048.html",
+          "blocked": false,
+          "secs": 7.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1048_make_html.log"
+        },
+        {
+          "name": "PG1048_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 13.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1048_make_jsonl.log"
+        },
+        {
+          "name": "PG1050_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1050 tokens= 66 orig_imgs= 4 sol_imgs= 4 sol_lines= 66",
+          "blocked": false,
+          "secs": 2.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1050_build_papers.log"
+        },
+        {
+          "name": "PG1050_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1050 questions= 18 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1050\\PG1050.html",
+          "blocked": false,
+          "secs": 6.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1050_make_html.log"
+        },
+        {
+          "name": "PG1050_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PG1050/6C6D76#L3 → 题干混入解答/解析正文：'【解析】' | ❌ 质检未通过（35 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 15.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1050_make_jsonl.log"
+        },
+        {
+          "name": "PG1050_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+          "blocked": false,
+          "secs": 2.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1050_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "PG1038_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1038 tokens= 56 orig_imgs= 8 sol_imgs= 8 sol_lines= 56",
+          "blocked": false,
+          "secs": 2.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1038_build_papers.log"
+        },
+        {
+          "name": "PG1038_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1038 questions= 16 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1038\\PG1038.html",
+          "blocked": false,
+          "secs": 6.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1038_make_html.log"
+        },
+        {
+          "name": "PG1038_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 9.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1038_make_jsonl.log"
+        },
+        {
+          "name": "PG1039_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1039 tokens= 73 orig_imgs= 5 sol_imgs= 5 sol_lines= 73",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1039_build_papers.log"
+        },
+        {
+          "name": "PG1039_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1039 questions= 16 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1039\\PG1039.html",
+          "blocked": false,
+          "secs": 5.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1039_make_html.log"
+        },
+        {
+          "name": "PG1039_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_124' resolve_topic_names: 模型主名 27 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1039_make_jsonl.log"
+        },
+        {
+          "name": "PG1046_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1046 tokens= 52 orig_imgs= 5 sol_imgs= 5 sol_lines= 52",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1046_build_papers.log"
+        },
+        {
+          "name": "PG1046_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1046 questions= 16 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1046\\PG1046.html",
+          "blocked": false,
+          "secs": 10.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1046_make_html.log"
+        },
+        {
+          "name": "PG1046_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1046_make_jsonl.log"
+        },
+        {
+          "name": "PG1017_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1017] 发现水印图片 (media: 1, media_sol: 1): {'image6.png'} | [PG1017] 自动清洗第三方广告水印图片 1 张: {'image6.png'} | PG1017 tokens= 199 orig_imgs= 12 sol_imgs= 12 sol_lines= 199",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1017_build_papers.log"
+        },
+        {
+          "name": "PG1017_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1017 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1017\\PG1017.html",
+          "blocked": false,
+          "secs": 5.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1017_make_html.log"
+        },
+        {
+          "name": "PG1017_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_120' resolve_topic_names: 模型主名 32 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1017_make_jsonl.log"
+        },
+        {
+          "name": "PG1022_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1022] 发现水印图片 (media: 6, media_sol: 6): {'image6.wmf', 'image2.wmf', 'image26.wmf', 'image18.wmf', 'image4.wmf', 'image22.wmf'} | [PG1022] 自动清洗第三方广告水印图片 6 张: {'image6.wmf', 'image2.wmf', 'image26.wmf', 'image18.wmf', 'image4.wmf', 'image22.wmf'} | PG1022 tokens= 104 orig_imgs= 1 sol_imgs= 1 sol_lines= 105",
+          "blocked": false,
+          "secs": 4.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1022_build_papers.log"
+        },
+        {
+          "name": "PG1022_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1022 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1022\\PG1022.html",
+          "blocked": false,
+          "secs": 4.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1022_make_html.log"
+        },
+        {
+          "name": "PG1022_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG1022] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1022_make_jsonl.log"
+        },
+        {
+          "name": "PG1022_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1022_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG1066_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG1066] 发现水印图片 (media: 8, media_sol: 8): {'image14.wmf', 'image13.wmf', 'image19.png', 'image8.wmf', 'image4.wmf', 'image46.wmf', 'image12.wmf', 'image11.wmf'} | [PG1066] 自动清洗第三方广告水印图片 8 张: {'image14.wmf', 'image13.wmf', 'image19.png', 'image8.wmf', 'image4.wmf', 'image46.wmf', 'image12.wmf', 'image11.wmf'} | PG1066 tokens= 280 orig_imgs= 15 sol_imgs= 15 sol_lines= 281",
+          "blocked": false,
+          "secs": 10.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1066_build_papers.log"
+        },
+        {
+          "name": "PG1066_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG1066 questions= 20 -> D:\\zy\\project\\testbatch\\work_phys_g1_scan\\papers\\PG1066\\PG1066.html",
+          "blocked": false,
+          "secs": 7.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1066_make_html.log"
+        },
+        {
+          "name": "PG1066_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g1_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_121' resolve_topic_names: 模型主名 35 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高一__PG1066_make_jsonl.log"
+        }
+      ],
+      "started_at": "2026-12-11T23:40:59",
+      "target_papers": 5,
+      "partial": false,
+      "error": "only 0/5 papers passed generation gate",
+      "finished_at": "2026-12-11T23:58:52",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261212_物理高一_preview.html"
+    },
+    "物理高二": {
+      "status": "FAILED",
+      "pids": [],
+      "rejected": [
+        "PG2062",
+        "PG2057",
+        "PG2061",
+        "PG2064",
+        "PG2024",
+        "PG2055",
+        "PG2042",
+        "PG2056",
+        "PG2058",
+        "PG2007",
+        "PG2059",
+        "PG2060",
+        "PG2039",
+        "PG2010",
+        "PG2006",
+        "PG2005",
+        "PG2009",
+        "PG2003",
+        "PG2092",
+        "PG2098",
+        "PG2097",
+        "PG2093",
+        "PG2094",
+        "PG2100",
+        "PG2008",
+        "PG2001",
+        "PG2004",
+        "PG2002"
+      ],
+      "steps": [
+        {
+          "name": "PG2062_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2062] 发现水印图片 (media: 0, media_sol: 1): {'image21.png'} | [PG2062] 自动清洗第三方广告水印图片 1 张: {'image21.png'} | PG2062 tokens= 68 orig_imgs= 18 sol_imgs= 24 sol_lines= 129",
+          "blocked": false,
+          "secs": 7.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2062_build_papers.log"
+        },
+        {
+          "name": "PG2062_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2062 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2062\\PG2062.html",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2062_make_html.log"
+        },
+        {
+          "name": "PG2062_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2062] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 9.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2062_make_jsonl.log"
+        },
+        {
+          "name": "PG2062_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2062_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2057_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2057] 发现水印图片 (media: 0, media_sol: 1): {'image22.wmf'} | [PG2057] 自动清洗第三方广告水印图片 1 张: {'image22.wmf'} | PG2057 tokens= 89 orig_imgs= 20 sol_imgs= 22 sol_lines= 179",
+          "blocked": false,
+          "secs": 4.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2057_build_papers.log"
+        },
+        {
+          "name": "PG2057_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2057 questions= 16 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2057\\PG2057.html",
+          "blocked": false,
+          "secs": 3.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2057_make_html.log"
+        },
+        {
+          "name": "PG2057_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_145' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 3.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2057_make_jsonl.log"
+        },
+        {
+          "name": "PG2061_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2061] auto-converted 10 WMF/EMF images to PNG | PG2061 tokens= 100 orig_imgs= 20 sol_imgs= 22 sol_lines= 192",
+          "blocked": false,
+          "secs": 2.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2061_build_papers.log"
+        },
+        {
+          "name": "PG2061_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2061 questions= 17 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2061\\PG2061.html",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2061_make_html.log"
+        },
+        {
+          "name": "PG2061_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_151' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 3.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2061_make_jsonl.log"
+        },
+        {
+          "name": "PG2064_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2064] 发现水印图片 (media: 0, media_sol: 1): {'image49.wmf'} | [PG2064] 自动清洗第三方广告水印图片 1 张: {'image49.wmf'} | PG2064 tokens= 95 orig_imgs= 24 sol_imgs= 24 sol_lines= 186",
+          "blocked": false,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2064_build_papers.log"
+        },
+        {
+          "name": "PG2064_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2064 questions= 15 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2064\\PG2064.html",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2064_make_html.log"
+        },
+        {
+          "name": "PG2064_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_151' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2064_make_jsonl.log"
+        },
+        {
+          "name": "PG2024_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2024] 发现水印图片 (media: 0, media_sol: 2): {'image41.wmf', 'image40.wmf'} | [PG2024] 自动清洗第三方广告水印图片 2 张: {'image41.wmf', 'image40.wmf'} | PG2024 tokens= 90 orig_imgs= 14 sol_imgs= 15 sol_lines= 201",
+          "blocked": false,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2024_build_papers.log"
+        },
+        {
+          "name": "PG2024_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2024 questions= 15 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2024\\PG2024.html",
+          "blocked": false,
+          "secs": 12.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2024_make_html.log"
+        },
+        {
+          "name": "PG2024_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_151' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 9.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2024_make_jsonl.log"
+        },
+        {
+          "name": "PG2055_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2055] auto-converted 56 WMF/EMF images to PNG | PG2055 tokens= 64 orig_imgs= 7 sol_imgs= 7 sol_lines= 116",
+          "blocked": false,
+          "secs": 17.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2055_build_papers.log"
+        },
+        {
+          "name": "PG2055_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2055 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2055\\PG2055.html",
+          "blocked": false,
+          "secs": 6.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2055_make_html.log"
+        },
+        {
+          "name": "PG2055_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2055] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2055_make_jsonl.log"
+        },
+        {
+          "name": "PG2055_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2055_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2042_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2042] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image29.wmf'] | [PG2042] 自动清洗第三方广告水印图片 3 张: {'image64.wmf', 'image36.wmf', 'image65.wmf'} | PG2042 tokens= 90 orig_imgs= 16 sol_imgs= 17 sol_lines= 144",
+          "blocked": false,
+          "secs": 7.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2042_build_papers.log"
+        },
+        {
+          "name": "PG2042_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2042 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2042\\PG2042.html",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2042_make_html.log"
+        },
+        {
+          "name": "PG2042_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2042] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2042_make_jsonl.log"
+        },
+        {
+          "name": "PG2042_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2042_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2056_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2056] 发现水印图片 (media: 0, media_sol: 1): {'image67.wmf'} | [PG2056] 自动清洗第三方广告水印图片 1 张: {'image67.wmf'} | PG2056 tokens= 79 orig_imgs= 13 sol_imgs= 14 sol_lines= 144",
+          "blocked": false,
+          "secs": 50.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2056_build_papers.log"
+        },
+        {
+          "name": "PG2056_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2056 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2056\\PG2056.html",
+          "blocked": false,
+          "secs": 6.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2056_make_html.log"
+        },
+        {
+          "name": "PG2056_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2056] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2056_make_jsonl.log"
+        },
+        {
+          "name": "PG2056_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2056_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2058_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2058] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 5 个: ['image4.wmf', 'image48.wmf', 'image51.wmf', 'image52.wmf', 'image54.wmf'] | [PG2058] 自动清洗第三方广告水印图片 6 张: {'image12.wmf', 'image101.wmf', 'image24.wmf', 'image86.wmf', 'image68.wmf', 'image69.wmf'} | PG2058 tokens= 96 orig_imgs= 22 sol_imgs= 23 sol_lines= 273",
+          "blocked": false,
+          "secs": 10.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2058_build_papers.log"
+        },
+        {
+          "name": "PG2058_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2058 questions= 16 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2058\\PG2058.html",
+          "blocked": false,
+          "secs": 6.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2058_make_html.log"
+        },
+        {
+          "name": "PG2058_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_151' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2058_make_jsonl.log"
+        },
+        {
+          "name": "PG2007_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2007] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 2 个: ['image23.wmf', 'image43.wmf'] | [PG2007] 自动清洗第三方广告水印图片 8 张: {'image59.wmf', 'image46.wmf', 'image124.wmf', 'image63.wmf', 'image125.wmf', 'image26.wmf', 'image25.wmf', 'image104.wmf'} | PG2007 tokens= 80 orig_imgs= 17 sol_imgs= 17 sol_lines= 157",
+          "blocked": false,
+          "secs": 15.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2007_build_papers.log"
+        },
+        {
+          "name": "PG2007_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2007 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2007\\PG2007.html",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2007_make_html.log"
+        },
+        {
+          "name": "PG2007_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2007] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2007_make_jsonl.log"
+        },
+        {
+          "name": "PG2007_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2007_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2059_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2059] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image5.wmf'] | [PG2059] 自动清洗第三方广告水印图片 13 张: {'image67.wmf', 'image134.wmf', 'image4.wmf', 'image136.wmf', 'image108.wmf', 'image131.wmf', 'image137.wmf', 'image138.wmf', 'image86.wmf', 'image135.wmf', 'image68.wmf', 'image139.wmf', 'image85.wmf'} | PG2059 tokens= 107 orig_imgs= 22 sol_imgs= 28 sol_lines= 360",
+          "blocked": false,
+          "secs": 7.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2059_build_papers.log"
+        },
+        {
+          "name": "PG2059_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2059 questions= 17 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2059\\PG2059.html",
+          "blocked": false,
+          "secs": 5.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2059_make_html.log"
+        },
+        {
+          "name": "PG2059_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_152' resolve_topic_names: 模型主名 43 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 3.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2059_make_jsonl.log"
+        },
+        {
+          "name": "PG2060_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2060] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 2 个: ['image16.wmf', 'image27.wmf'] | [PG2060] 自动清洗第三方广告水印图片 1 张: {'image72.wmf'} | PG2060 tokens= 70 orig_imgs= 16 sol_imgs= 26 sol_lines= 260",
+          "blocked": false,
+          "secs": 6.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2060_build_papers.log"
+        },
+        {
+          "name": "PG2060_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2060 questions= 15 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2060\\PG2060.html",
+          "blocked": false,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2060_make_html.log"
+        },
+        {
+          "name": "PG2060_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_167' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2060_make_jsonl.log"
+        },
+        {
+          "name": "PG2039_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2039] auto-converted 149 WMF/EMF images to PNG | PG2039 tokens= 85 orig_imgs= 16 sol_imgs= 16 sol_lines= 140",
+          "blocked": false,
+          "secs": 41.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2039_build_papers.log"
+        },
+        {
+          "name": "PG2039_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2039 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2039\\PG2039.html",
+          "blocked": false,
+          "secs": 6.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2039_make_html.log"
+        },
+        {
+          "name": "PG2039_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2039] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2039_make_jsonl.log"
+        },
+        {
+          "name": "PG2039_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2039_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2010_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2010] [跨目录同名保护] media_sol 判水印但 media 同名实体存在且非水印，原样保留 1 个: ['image47.wmf'] | [PG2010] 自动清洗第三方广告水印图片 13 张: {'image107.wmf', 'image133.wmf', 'image78.wmf', 'image35.wmf', 'image98.wmf', 'image27.wmf', 'image152.wmf', 'image86.wmf', 'image81.wmf', 'image51.wmf', 'image82.wmf', 'image85.wmf', 'image147.wmf'} | PG2010 tokens= 106 orig_imgs= 21 sol_imgs= 32 sol_lines= 350",
+          "blocked": false,
+          "secs": 16.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2010_build_papers.log"
+        },
+        {
+          "name": "PG2010_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2010 questions= 18 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2010\\PG2010.html",
+          "blocked": false,
+          "secs": 4.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2010_make_html.log"
+        },
+        {
+          "name": "PG2010_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_154' resolve_topic_names: 模型主名 35 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2010_make_jsonl.log"
+        },
+        {
+          "name": "PG2006_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2006 tokens= 178 orig_imgs= 42 sol_imgs= 42 sol_lines= 182",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2006_build_papers.log"
+        },
+        {
+          "name": "PG2006_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2006 questions= 36 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2006\\PG2006.html",
+          "blocked": false,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2006_make_html.log"
+        },
+        {
+          "name": "PG2006_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_126' resolve_topic_names: 模型主名 34 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2006_make_jsonl.log"
+        },
+        {
+          "name": "PG2005_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2005] 发现水印图片 (media: 1, media_sol: 1): {'image45.png'} | [PG2005] 自动清洗第三方广告水印图片 1 张: {'image45.png'} | PG2005 tokens= 242 orig_imgs= 73 sol_imgs= 73 sol_lines= 244",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2005_build_papers.log"
+        },
+        {
+          "name": "PG2005_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2005 questions= 35 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2005\\PG2005.html",
+          "blocked": false,
+          "secs": 10.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2005_make_html.log"
+        },
+        {
+          "name": "PG2005_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2005_make_jsonl.log"
+        },
+        {
+          "name": "PG2009_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2009 tokens= 269 orig_imgs= 58 sol_imgs= 58 sol_lines= 269",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2009_build_papers.log"
+        },
+        {
+          "name": "PG2009_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2009 questions= 35 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2009\\PG2009.html",
+          "blocked": false,
+          "secs": 6.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2009_make_html.log"
+        },
+        {
+          "name": "PG2009_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2009_make_jsonl.log"
+        },
+        {
+          "name": "PG2003_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2003] auto-converted 2 WMF/EMF images to PNG | PG2003 tokens= 245 orig_imgs= 52 sol_imgs= 52 sol_lines= 247",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2003_build_papers.log"
+        },
+        {
+          "name": "PG2003_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2003 questions= 34 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2003\\PG2003.html",
+          "blocked": false,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2003_make_html.log"
+        },
+        {
+          "name": "PG2003_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_117' resolve_topic_names: 模型主名 39 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 6.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2003_make_jsonl.log"
+        },
+        {
+          "name": "PG2092_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2092] 发现水印图片 (media: 9, media_sol: 9): {'image53.wmf', 'image47.wmf', 'image68.wmf', 'image90.wmf', 'image75.wmf', 'image88.wmf', 'image30.wmf', 'image49.wmf', 'image87.wmf'} | [PG2092] 自动清洗第三方广告水印图片 9 张: {'image53.wmf', 'image47.wmf', 'image68.wmf', 'image90.wmf', 'image75.wmf', 'image88.wmf', 'image30.wmf', 'image49.wmf', 'image87.wmf'} | PG2092 tokens= 94 orig_imgs= 3 sol_imgs= 3 sol_lines= ",
+          "blocked": false,
+          "secs": 9.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2092_build_papers.log"
+        },
+        {
+          "name": "PG2092_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2092 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2092\\PG2092.html",
+          "blocked": false,
+          "secs": 7.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2092_make_html.log"
+        },
+        {
+          "name": "PG2092_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2092] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2092_make_jsonl.log"
+        },
+        {
+          "name": "PG2092_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2092_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2098_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2098] 发现水印图片 (media: 10, media_sol: 10): {'image37.png', 'image101.wmf', 'image99.wmf', 'image100.wmf', 'image61.wmf', 'image62.wmf', 'image114.wmf', 'image79.wmf', 'image66.wmf', 'image102.wmf'} | [PG2098] 自动清洗第三方广告水印图片 10 张: {'image37.png', 'image101.wmf', 'image99.wmf', 'image100.wmf', 'image61.wmf', 'image62.wmf', 'image114.wmf', 'image79.wmf', 'image66.wmf', 'image102.wmf'} | PG2098 tokens",
+          "blocked": false,
+          "secs": 14.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2098_build_papers.log"
+        },
+        {
+          "name": "PG2098_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2098 questions= 40 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2098\\PG2098.html",
+          "blocked": false,
+          "secs": 7.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2098_make_html.log"
+        },
+        {
+          "name": "PG2098_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_162' resolve_topic_names: 模型主名 25 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2098_make_jsonl.log"
+        },
+        {
+          "name": "PG2097_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2097] 发现水印图片 (media: 13, media_sol: 13): {'image90.wmf', 'image88.wmf', 'image91.wmf', 'image59.wmf', 'image80.wmf', 'image72.wmf', 'image54.wmf', 'image120.wmf', 'image74.wmf', 'image87.wmf', 'image123.wmf', 'image79.wmf', 'image81.wmf'} | [PG2097] 自动清洗第三方广告水印图片 13 张: {'image90.wmf', 'image88.wmf', 'image91.wmf', 'image59.wmf', 'image80.wmf', 'image72.wmf', 'image54.wmf', 'image120.wmf', 'imag",
+          "blocked": false,
+          "secs": 19.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2097_build_papers.log"
+        },
+        {
+          "name": "PG2097_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2097 questions= 40 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2097\\PG2097.html",
+          "blocked": false,
+          "secs": 5.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2097_make_html.log"
+        },
+        {
+          "name": "PG2097_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_152' resolve_topic_names: 模型主名 43 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 11.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2097_make_jsonl.log"
+        },
+        {
+          "name": "PG2093_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2093] 发现水印图片 (media: 17, media_sol: 17): {'image83.wmf', 'image13.wmf', 'image56.wmf', 'image86.wmf', 'image63.wmf', 'image95.wmf', 'image58.wmf', 'image17.wmf', 'image100.wmf', 'image40.wmf', 'image131.wmf', 'image64.wmf', 'image133.wmf', 'image12.wmf', 'image105.wmf', 'image16.wmf', 'image129.wmf'} | [PG2093] 自动清洗第三方广告水印图片 17 张: {'image83.wmf', 'image13.wmf', 'image56.wmf', 'image86.wmf', 'im",
+          "blocked": false,
+          "secs": 25.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2093_build_papers.log"
+        },
+        {
+          "name": "PG2093_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2093 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2093\\PG2093.html",
+          "blocked": false,
+          "secs": 4.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2093_make_html.log"
+        },
+        {
+          "name": "PG2093_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2093] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 9.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2093_make_jsonl.log"
+        },
+        {
+          "name": "PG2093_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2093_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2094_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2094] 发现水印图片 (media: 17, media_sol: 17): {'image70.wmf', 'image81.wmf', 'image127.wmf', 'image66.wmf', 'image74.wmf', 'image106.wmf', 'image93.wmf', 'image138.wmf', 'image78.wmf', 'image135.wmf', 'image133.wmf', 'image149.wmf', 'image92.wmf', 'image69.wmf', 'image86.wmf', 'image87.wmf', 'image118.wmf'} | [PG2094] 自动清洗第三方广告水印图片 17 张: {'image70.wmf', 'image81.wmf', 'image127.wmf', 'image66.wmf', ",
+          "blocked": false,
+          "secs": 24.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2094_build_papers.log"
+        },
+        {
+          "name": "PG2094_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2094 questions= 0 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2094\\PG2094.html",
+          "blocked": false,
+          "secs": 5.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2094_make_html.log"
+        },
+        {
+          "name": "PG2094_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "[PG2094] ❌ FAIL(EMPTY)  未切出任何题目（检查分节标题与题号正则）  rows=0 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2094_make_jsonl.log"
+        },
+        {
+          "name": "PG2094_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=0 removed=0 changed=False reason=静态闸门本就全绿，无需隔离",
+          "blocked": false,
+          "secs": 0.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2094_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PG2100_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2100] 发现水印图片 (media: 20, media_sol: 20): {'image157.wmf', 'image75.wmf', 'image92.wmf', 'image150.wmf', 'image119.wmf', 'image87.wmf', 'image91.wmf', 'image179.wmf', 'image111.wmf', 'image171.wmf', 'image136.wmf', 'image155.wmf', 'image120.wmf', 'image106.wmf', 'image175.wmf', 'image89.wmf', 'image164.wmf', 'image96.wmf', 'image95.wmf', 'image93.wmf'} | [PG2100] 自动清洗第三方广告水印图片 20 张: {'image157.w",
+          "blocked": false,
+          "secs": 24.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2100_build_papers.log"
+        },
+        {
+          "name": "PG2100_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2100 questions= 40 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2100\\PG2100.html",
+          "blocked": false,
+          "secs": 10.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2100_make_html.log"
+        },
+        {
+          "name": "PG2100_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_162' resolve_topic_names: 模型主名 25 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 4.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2100_make_jsonl.log"
+        },
+        {
+          "name": "PG2008_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2008] 发现水印图片 (media: 15, media_sol: 15): {'image79.wmf', 'image155.wmf', 'image92.wmf', 'image161.wmf', 'image167.wmf', 'image158.wmf', 'image172.wmf', 'image173.wmf', 'image142.wmf', 'image20.wmf', 'image6.wmf', 'image82.wmf', 'image143.wmf', 'image160.wmf', 'image89.wmf'} | [PG2008] 自动清洗第三方广告水印图片 15 张: {'image79.wmf', 'image155.wmf', 'image92.wmf', 'image161.wmf', 'image167.wmf', 'image158.wm",
+          "blocked": false,
+          "secs": 19.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2008_build_papers.log"
+        },
+        {
+          "name": "PG2008_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2008 questions= 39 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2008\\PG2008.html",
+          "blocked": false,
+          "secs": 4.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2008_make_html.log"
+        },
+        {
+          "name": "PG2008_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_162' resolve_topic_names: 模型主名 25 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 15.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2008_make_jsonl.log"
+        },
+        {
+          "name": "PG2001_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2001] 发现水印图片 (media: 10, media_sol: 10): {'image139.wmf', 'image203.wmf', 'image132.wmf', 'image96.wmf', 'image171.wmf', 'image120.wmf', 'image22.wmf', 'image134.wmf', 'image141.wmf', 'image198.wmf'} | [PG2001] 自动清洗第三方广告水印图片 10 张: {'image139.wmf', 'image203.wmf', 'image132.wmf', 'image96.wmf', 'image171.wmf', 'image120.wmf', 'image22.wmf', 'image134.wmf', 'image141.wmf', 'image198.wmf'} | PG200",
+          "blocked": false,
+          "secs": 12.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2001_build_papers.log"
+        },
+        {
+          "name": "PG2001_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2001 questions= 38 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2001\\PG2001.html",
+          "blocked": false,
+          "secs": 11.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2001_make_html.log"
+        },
+        {
+          "name": "PG2001_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='物理' cid='C_160' resolve_topic_names: 模型主名 31 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 13.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2001_make_jsonl.log"
+        },
+        {
+          "name": "PG2004_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2004] 发现水印图片 (media: 7, media_sol: 7): {'image179.wmf', 'image128.wmf', 'image206.wmf', 'image139.wmf', 'image131.wmf', 'image148.wmf', 'image153.wmf'} | [PG2004] 自动清洗第三方广告水印图片 7 张: {'image179.wmf', 'image128.wmf', 'image206.wmf', 'image139.wmf', 'image131.wmf', 'image148.wmf', 'image153.wmf'} | PG2004 tokens= 144 orig_imgs= 23 sol_imgs= 23 sol_lines= 172",
+          "blocked": false,
+          "secs": 13.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2004_build_papers.log"
+        },
+        {
+          "name": "PG2004_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2004 questions= 38 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2004\\PG2004.html",
+          "blocked": false,
+          "secs": 6.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2004_make_html.log"
+        },
+        {
+          "name": "PG2004_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PG2004/D1FE9E#L3 → 题干疑似参考答案倒灌（以示例/答案标签开头且无设问）：'答案：C\\n\\n解析：光线从P点垂直界面入射后，恰好在玻璃砖圆形表面发生全反射，则，' | ❌ 质检未通过（81 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 26.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2004_make_jsonl.log"
+        },
+        {
+          "name": "PG2004_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2004_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "PG2002_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PG2002] 发现水印图片 (media: 12, media_sol: 12): {'image165.wmf', 'image183.wmf', 'image162.wmf', 'image163.wmf', 'image186.wmf', 'image109.wmf', 'image157.wmf', 'image172.wmf', 'image143.wmf', 'image173.wmf', 'image148.wmf', 'image175.wmf'} | [PG2002] 自动清洗第三方广告水印图片 12 张: {'image165.wmf', 'image183.wmf', 'image162.wmf', 'image163.wmf', 'image186.wmf', 'image109.wmf', 'image157.wmf', 'image172.wmf', 'im",
+          "blocked": false,
+          "secs": 12.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2002_build_papers.log"
+        },
+        {
+          "name": "PG2002_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PG2002 questions= 38 -> D:\\zy\\project\\testbatch\\work_phys_g2_scan\\papers\\PG2002\\PG2002.html",
+          "blocked": false,
+          "secs": 5.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2002_make_html.log"
+        },
+        {
+          "name": "PG2002_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys_g2_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PG2002/B5E14D#L3 → 题干疑似参考答案倒灌（以示例/答案标签开头且无设问）：'答案：D\\n解析：本题结合图像比较冲量的大小。由题意可知，与平行，说明推力撤去后两' | ❌ 质检未通过（79 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 15.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2002_make_jsonl.log"
+        },
+        {
+          "name": "PG2002_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+          "blocked": false,
+          "secs": 3.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高二__PG2002_quarantine.log",
+          "rescued": false
+        }
+      ],
+      "started_at": "2026-12-11T23:58:53",
+      "target_papers": 5,
+      "partial": false,
+      "error": "only 0/5 papers passed generation gate",
+      "finished_at": "2026-12-12T00:11:50",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261212_物理高二_preview.html"
+    },
+    "物理高三": {
+      "status": "SKIPPED_EMPTY",
+      "pids": [],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "replenish_on_demand",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-12 00:11:51] [SCAN   ] [物理高三] 扫描路径: D:\\BaiduSyncdisk\\物理 完成，耗时 0.20s，共发现有效 docx 文件 2348 个 | [2026-12-12 00:11:51] [SCAN   ] [物理高三] 年级过滤(grade_filter=高三): 由 2348 降至 0 个文件 | [2026-12-12 00:11:51] [INFO   ] [物理高三] 未在扫描目录下发现任何可用 docx 文件，保持当前待办队列不变。",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\物理高三__replenish_on_demand.log"
+        }
+      ],
+      "started_at": "2026-12-12T00:11:50",
+      "target_papers": 5,
+      "partial": false,
+      "note": "暂无该学段待处理源卷，自动跳过",
+      "finished_at": "2026-12-12T00:11:51"
+    },
+    "语文9": {
+      "status": "DONE",
+      "pids": [
+        "CH214"
+      ],
+      "rejected": [
+        "CH197",
+        "CH193",
+        "CH291",
+        "CH204",
+        "CH304"
+      ],
+      "steps": [
+        {
+          "name": "CH214_generate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "[CH214] ❌ Gate failed with 1 blockers: | · ('语文9年级_CH214.jsonl', 'G4.2', \"CH214/0E2336#L7 → 题干含显式看图提法 '下图' 但无任何配图（非自画作图题，判为丢图）\") | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+          "blocked": true,
+          "secs": 9.5,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH214_generate.log"
+        },
+        {
+          "name": "CH214_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=10 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 1.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH214_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "CH197_generate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "[CH197] ❌ Gate failed with 1 blockers: | · ('语文9年级_CH197.jsonl', 'G8', 'CH197/9105A8#L9 → 小题编号出现跳跃中断（从 Q6 突变为 Q9，缺失题号 Q7），判定为源卷漏排题号导致题目被吞并粘连') | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+          "blocked": true,
+          "secs": 95.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH197_generate.log"
+        },
+        {
+          "name": "CH197_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH197_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "CH193_generate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 1,
+          "ok": false,
+          "tail": "File \"C:\\Users\\zy\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\zipfile\\__init__.py\", line 1572, in _RealGetContents | raise BadZipFile(\"File is not a zip file\") | zipfile.BadZipFile: File is not a zip file",
+          "blocked": false,
+          "secs": 6.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH193_generate.log"
+        },
+        {
+          "name": "CH291_generate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='语文' cid='C_051' resolve_topic_names: 模型主名 23 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 5.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH291_generate.log"
+        },
+        {
+          "name": "CH204_generate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_NAME_TOO_LONG: subject='语文' cid='C_038' resolve_topic_names: 模型主名 17 字 > 16 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1",
+          "blocked": false,
+          "secs": 7.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH204_generate.log"
+        },
+        {
+          "name": "CH304_generate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 1,
+          "ok": false,
+          "tail": "raise ModelTopicNameError(e.code, self.subject, e.cid, | f\"resolve_topic_names: {e.detail}\") from e | core.topic_dual_mapper.ModelTopicNameError: MODEL_CONCEPT_MISSING: subject='语文' cid='unmapped_no_match' resolve_topic_names: 模型无该概念，须先补模型（evidence={'stem': '第④段内容是为了说明（    ）', 'domain': '基础积累与运用'}）",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__CH304_generate.log"
+        },
+        {
+          "name": "qc_export",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 10,
+          "ok": false,
+          "tail": "QC_VERDICTS_FILE=D:\\zy\\project\\scheduled-outputs\\question-bank\\qc_session\\20261212_语文9\\verdicts.json | QC_CHUNKS=1 (10 题待当前会话 Agent 评审) | 待评审包已就绪（退出码 10），请当前 Automation 会话 Agent 评审后执行 --mode agent-apply。",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__qc_export.log"
+        },
+        {
+          "name": "qc_apply",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文9\\latest.json | 总判定: PASS | 耗时 3.1s | 语文聚合报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文\\latest.json",
+          "blocked": false,
+          "secs": 3.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__qc_apply.log"
+        },
+        {
+          "name": "collect",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "🎉 归集结果: 成功 1/1 套试卷 | 累计归集试题: 10 题 | 配图: 1 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\语文 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 语文 --execute",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__collect.log"
+        },
+        {
+          "name": "push",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "📦 正在将已入库试卷归档至 repository/ 并更新权威镜像... | - 试卷 CH214 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH214 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261212_010314.log",
+          "blocked": false,
+          "secs": 17.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__push.log"
+        },
+        {
+          "name": "gate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 1,
+          "ok": false,
+          "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 语文9 AI 全量质检闸门: ✅ 语文9 100% AI质检 PASS：10/10 题 | PASS 6 WARN 4 FIXED 0 QUAR 0 FAIL 0 | 闸门 0 | 0.0h 内 | ❌ 门禁判定：FAIL（本批次数据存在质量缺陷，请排查阻断）",
+          "blocked": false,
+          "secs": 8.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__gate.log"
+        },
+        {
+          "name": "qc_apply",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文9\\latest.json | 总判定: PASS | 耗时 3.3s | 语文聚合报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文\\latest.json",
+          "blocked": false,
+          "secs": 3.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__qc_apply.log"
+        },
+        {
+          "name": "collect",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "🎉 归集结果: 成功 1/1 套试卷 | 累计归集试题: 10 题 | 配图: 1 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\语文 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 语文 --execute",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__collect.log"
+        },
+        {
+          "name": "push",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "📦 正在将已入库试卷归档至 repository/ 并更新权威镜像... | - 试卷 CH214 合并归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH214 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261212_010436.log",
+          "blocked": false,
+          "secs": 10.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__push.log"
+        },
+        {
+          "name": "gate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 1,
+          "ok": false,
+          "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 语文9 AI 全量质检闸门: ✅ 语文9 100% AI质检 PASS：10/10 题 | PASS 6 WARN 4 FIXED 0 QUAR 0 FAIL 0 | 闸门 0 | 0.0h 内 | ❌ 门禁判定：FAIL（本批次数据存在质量缺陷，请排查阻断）",
+          "blocked": false,
+          "secs": 10.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__gate.log"
+        },
+        {
+          "name": "qc_apply",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文9\\latest.json | 总判定: PASS | 耗时 3.2s | 语文聚合报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文\\latest.json",
+          "blocked": false,
+          "secs": 3.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__qc_apply.log"
+        },
+        {
+          "name": "collect",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "🎉 归集结果: 成功 1/1 套试卷 | 累计归集试题: 10 题 | 配图: 1 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\语文 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 语文 --execute",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__collect.log"
+        },
+        {
+          "name": "push",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "📦 正在将已入库试卷归档至 repository/ 并更新权威镜像... | - 试卷 CH214 合并归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH214 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261212_010652.log",
+          "blocked": false,
+          "secs": 13.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__push.log"
+        },
+        {
+          "name": "gate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 语文9 AI 全量质检闸门: ✅ 语文9 100% AI质检 PASS：10/10 题 | PASS 6 WARN 4 FIXED 0 QUAR 0 FAIL 0 | 闸门 0 | 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性达标；双树字段残缺 1 题已列规范告警（不阻断，待专项治理））",
+          "blocked": false,
+          "secs": 7.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文9__gate.log"
+        }
+      ],
+      "started_at": "2026-12-12T00:57:28",
+      "target_papers": 5,
+      "partial": true,
+      "updated_at": "2026-12-12T00:59:46",
+      "finished_at": "2026-12-12T01:07:00",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261212_语文9_preview.html",
+      "note": "self-contained: generate→qc→collect→push→gate（无跨段依赖）"
+    },
+    "语文8": {
+      "status": "FAILED",
+      "pids": [],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "replenish_on_demand",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-12 00:59:47] [INFO   ] [语文8] 并发特征抽取完成，耗时 0.14s | [2026-12-12 00:59:47] [DEDUP  ] [语文8] 深度指纹查重拦截完成: 内容指纹拦截=38, 题目指纹拦截=0, 剩余候选试卷文档=0 | [2026-12-12 00:59:47] [INFO   ] [语文8] 所有未处理文件内容指纹或题目已在历史题库中存在，无可用新试题。待办队列保持不变。",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文8__replenish_on_demand.log"
+        }
+      ],
+      "started_at": "2026-12-12T00:59:46",
+      "target_papers": 5,
+      "partial": false,
+      "error": "only 0/5 papers passed generation gate",
+      "finished_at": "2026-12-12T00:59:47",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261212_语文8_preview.html"
+    },
+    "语文7": {
+      "status": "FAILED",
+      "pids": [],
+      "rejected": [
+        "CH018"
+      ],
+      "steps": [
+        {
+          "name": "replenish_on_demand",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-12 00:59:49] [INFO   ] [语文7] 并发特征抽取完成，耗时 0.08s | [2026-12-12 00:59:49] [DEDUP  ] [语文7] 深度指纹查重拦截完成: 内容指纹拦截=12, 题目指纹拦截=0, 剩余候选试卷文档=0 | [2026-12-12 00:59:49] [INFO   ] [语文7] 所有未处理文件内容指纹或题目已在历史题库中存在，无可用新试题。待办队列保持不变。",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文7__replenish_on_demand.log"
+        },
+        {
+          "name": "CH018_generate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "[CH018] ❌ Gate failed with 1 blockers: | · ('语文7年级_CH018.jsonl', 'G8', 'CH018/DA04F1#L8 → 小题编号出现跳跃中断（从 Q5 突变为 Q8，缺失题号 Q6），判定为源卷漏排题号导致题目被吞并粘连') | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+          "blocked": true,
+          "secs": 16.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文7__CH018_generate.log"
+        },
+        {
+          "name": "CH018_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+          "blocked": false,
+          "secs": 3.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文7__CH018_quarantine.log",
+          "rescued": false
+        }
+      ],
+      "started_at": "2026-12-12T00:59:48",
+      "target_papers": 5,
+      "partial": false,
+      "error": "only 0/5 papers passed generation gate",
+      "finished_at": "2026-12-12T01:00:09",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261212_语文7_preview.html"
+    },
+    "语文高一": {
+      "status": "SKIPPED_EMPTY",
+      "pids": [],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "replenish_on_demand",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-12 01:00:09] [SCAN   ] [语文高一] 扫描路径: D:\\BaiduSyncdisk\\语文 完成，耗时 0.05s，共发现有效 docx 文件 1254 个 | [2026-12-12 01:00:09] [SCAN   ] [语文高一] 年级过滤(grade_filter=高一): 由 1254 降至 0 个文件 | [2026-12-12 01:00:09] [INFO   ] [语文高一] 未在扫描目录下发现任何可用 docx 文件，保持当前待办队列不变。",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文高一__replenish_on_demand.log"
+        }
+      ],
+      "started_at": "2026-12-12T01:00:09",
+      "target_papers": 5,
+      "partial": false,
+      "note": "暂无该学段待处理源卷，自动跳过",
+      "finished_at": "2026-12-12T01:00:09"
+    },
+    "语文高二": {
+      "status": "SKIPPED_EMPTY",
+      "pids": [],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "replenish_on_demand",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-12 01:00:10] [SCAN   ] [语文高二] 扫描路径: D:\\BaiduSyncdisk\\语文 完成，耗时 0.07s，共发现有效 docx 文件 1254 个 | [2026-12-12 01:00:10] [SCAN   ] [语文高二] 年级过滤(grade_filter=高二): 由 1254 降至 0 个文件 | [2026-12-12 01:00:10] [INFO   ] [语文高二] 未在扫描目录下发现任何可用 docx 文件，保持当前待办队列不变。",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文高二__replenish_on_demand.log"
+        }
+      ],
+      "started_at": "2026-12-12T01:00:09",
+      "target_papers": 5,
+      "partial": false,
+      "note": "暂无该学段待处理源卷，自动跳过",
+      "finished_at": "2026-12-12T01:00:10"
+    },
+    "语文高三": {
+      "status": "SKIPPED_EMPTY",
+      "pids": [],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "replenish_on_demand",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-12-12 01:00:10] [SCAN   ] [语文高三] 扫描路径: D:\\BaiduSyncdisk\\语文 完成，耗时 0.04s，共发现有效 docx 文件 1254 个 | [2026-12-12 01:00:10] [SCAN   ] [语文高三] 年级过滤(grade_filter=高三): 由 1254 降至 0 个文件 | [2026-12-12 01:00:10] [INFO   ] [语文高三] 未在扫描目录下发现任何可用 docx 文件，保持当前待办队列不变。",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261212\\语文高三__replenish_on_demand.log"
+        }
+      ],
+      "started_at": "2026-12-12T01:00:10",
+      "target_papers": 5,
+      "partial": false,
+      "note": "暂无该学段待处理源卷，自动跳过",
+      "finished_at": "2026-12-12T01:00:10"
+    }
+  }
+}

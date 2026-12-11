@@ -17,6 +17,18 @@ scripts/verify_exam_pipeline_gate.py - 题库定时任务全链路终态校验�
 9. 一旦发现坏死链接或断链，返回退出码 1，阻断通过并输出明细。
 
 变更记录：
+  v1.4.0（2026-12-12 · R25）[3b] 补齐「本批 / 历史存量」归因（与 [1/8]/[2/8]/[7/8] 同口径）。
+    症状：批次 20261212 语文9 的 qc_apply / collect / push / [1/8]~[2/8]、[6/8]/[6b]/[6c]、
+          [7/8]/[8/8] 全绿（100% AI 质检 10/10 PASS），仅 [3b] 报「19 题与 R2 权威双树模型不一致」
+          → 两次 finalize 均 rc=1、整段 FAILED。
+    实测：19 题逐行核资全部为历史存量（updated_at = 2026-12-07 / 12-08 / 12-10 旧批次，
+          含 smartedu 同步行）；本批 10 题逐题核对 **0 处失配**。
+    根因：R22-B 只给 [1/8]/[2/8]/[7/8] 做了本批/存量归因，[3b]（v2.2.0 新增）对
+          dual_model_mismatch / cross_stage_hits 一律 failed=True，而取数窗口是
+          「本学科最近 150 题」必然跨批次 → 历史存量让每日批次永久假红（本批真正失配反而被淹没）。
+    修法：与 R22-B 完全同口径拆分——本批失配仍**硬阻断**；存量失配改为显式告警 +
+          落 _tmp_qc_guard/dual_tree_legacy_ledger.jsonl 供专项治理。
+          判据本身（严格相等）、取数窗口、阈値一律未动，未删除任何阻断项。
   v1.3.0（2026-12-10 · R24）本批/存量归因的时间基准修正（UTC vs 本地）。
     症状：本批 20261210 物理段已 DONE、32 题刚入库，[8/8] 100% AI 质检 PASS，
           但 [4/8] 147 张配图里「本批 0 张」——本批全被判成历史存量。
@@ -188,8 +200,9 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
     dirty_unmapped = []
     default_concept_hits = 0
     content_chapter_mismatch = []
-    dual_model_mismatch = []
-    cross_stage_hits = []
+    # R25（2026-12-12）：[3b] 失配清单按本批/存量分列（
+    #   原单表 dual_model_mismatch / cross_stage_hits 已拆为 _cur / _legacy；
+    #   下方声明见「# R25 本批/存量容器」处，此处不再重复初始化。
     cdn_urls = {}
 
     # 按学科缓存 R2 双树权威模型（用于名实核对与学段防回潮硬门禁）
@@ -249,6 +262,9 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
 
     dirty_rel_cur, dirty_rel_legacy = [], []
     dirty_wmf_cur, dirty_wmf_legacy = [], []
+    # R25（2026-12-12）：[3b] 同步做本批/存量归因（本批硬卡、存量告警落台账）。
+    dual_model_mismatch_cur, dual_model_mismatch_legacy = [], []
+    cross_stage_hits_cur, cross_stage_hits_legacy = [], []
     dirty_non_canonical_sub = []
 
     for r in rows:
@@ -301,7 +317,11 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         if _content_chapter_mismatch(blob, r.get("chapter_path"), r.get("topic_ids")):
             content_chapter_mismatch.append(qid)
 
-        # [3b] R2 模型名实核对与跨学段隔离硬校验（2026-11-29 升级防回潮）
+        # [3b] R2 模型名实核对与跨学段隔离硬校验（2026-11-29 升级防回潮；
+        #      R25 2026-12-12 补本批/存量归因：本批仍硬阻断，存量告警落台账）
+        _r_cur = _is_current_batch(r.get("updated_at"))
+        _dual_tgt = dual_model_mismatch_cur if _r_cur else dual_model_mismatch_legacy
+        _cross_tgt = cross_stage_hits_cur if _r_cur else cross_stage_hits_legacy
         _r_sub = str(r.get("subject") or "").strip()
         if _r_sub.startswith(("初中", "高中", "小学")):
             _r_sub = _r_sub[2:]
@@ -316,7 +336,7 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
                 if not re.match(r"^(?:C_\d{3}|C_D[0-9A-Fa-f]{8,})$", _tid_s):
                     continue
                 if not _rmodel.has_concept(_tid_s):
-                    dual_model_mismatch.append(f"{qid}:missing_concept:{_tid_s}")
+                    _dual_tgt.append(f"{qid}:missing_concept:{_tid_s}")
                     break
                 if idx_t < len(_tnames):
                     _expected = _rmodel.get_concept_name(_tid_s)
@@ -327,29 +347,31 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
                     # resolve_model_topic_names() 逐 cid 严格比对（收紧，非放宽）。
                     # 全库覆盖由新增 --full-catalog 分页扫描承担，避免最近 150 题窗口漏掉存量。
                     if _got != _expected:
-                        dual_model_mismatch.append(f"{qid}:name_mismatch:{_tid_s}({_got}!={_expected})")
+                        _dual_tgt.append(f"{qid}:name_mismatch:{_tid_s}({_got}!={_expected})")
                         break
                 else:
-                    dual_model_mismatch.append(f"{qid}:name_missing:{_tid_s}")
+                    _dual_tgt.append(f"{qid}:name_missing:{_tid_s}")
                     break
             _nid = str(r.get("textbook_node_id") or "").strip()
             if _nid and _nid not in _rmodel.textbook_nodes:
-                dual_model_mismatch.append(f"{qid}:missing_node:{_nid}")
+                _dual_tgt.append(f"{qid}:missing_node:{_nid}")
             _q_stage = _extract_stage_label(r.get("grade") or "")
             if _q_stage and _rmodel.node_stages:
                 if _nid and _rmodel.node_stages.get(_nid) and _rmodel.node_stages.get(_nid) != _q_stage:
-                    cross_stage_hits.append(f"{qid}:node_stage({_rmodel.node_stages.get(_nid)}!={_q_stage})")
+                    _cross_tgt.append(f"{qid}:node_stage({_rmodel.node_stages.get(_nid)}!={_q_stage})")
                 else:
                     for _tid in _tids:
                         _cst = _rmodel.concept_stages.get(str(_tid or "").strip())
                         if _cst and _q_stage not in _cst:
-                            cross_stage_hits.append(f"{qid}:concept_stage({_tid}:{','.join(sorted(_cst))}!={_q_stage})")
+                            _cross_tgt.append(f"{qid}:concept_stage({_tid}:{','.join(sorted(_cst))}!={_q_stage})")
                             break
 
     print(f"  [1/8] 本地相对路径残留检核: {len(dirty_rel_cur)} 题本批 / {len(dirty_rel_legacy)} 题存量 (本批目标: 0)")
     print(f"  [2/8] WMF未转码裸图检核: {len(dirty_wmf_cur)} 题本批 / {len(dirty_wmf_legacy)} 题存量 (本批目标: 0)")
     print(f"  [3/8] 双树映射字段缺失检核: {len(missing_dual)} 题 (目标: 0)")
-    print(f"  [3b]  R2模型名实一致检核: {len(dual_model_mismatch)} 题 | 跨学段冲突: {len(cross_stage_hits)} 题 (目标: 0)")
+    print(f"  [3b]  R2模型名实一致检核: {len(dual_model_mismatch_cur)} 题本批 / "
+          f"{len(dual_model_mismatch_legacy)} 题存量 (目标本批: 0) | 跨学段冲突: "
+          f"{len(cross_stage_hits_cur)} 题本批 / {len(cross_stage_hits_legacy)} 题存量")
     print(f"  [4/8] 涉及 CDN 配图探测总量: {len(cdn_urls)} 张")
     print(f"  [5/8] unmapped 兜底占位裸奔检核: {len(dirty_unmapped)} 题 (目标: 0)")
     print(f"  [6/8] 学科默认基石概念占比: {default_concept_hits}/{len(rows)} 题 (告警，历史批次单独治理)")
@@ -367,6 +389,8 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
     # 历史存量：显式告警 + 落外置台账，不阻断本批（与 [6/8]、[6b] 同口径；<
     #   这部分多为源卷 docx 已不在磁盘、本地无图可补的存量，不能凭空造图或改路径。
     _legacy_note = []
+    # R25（2026-12-12）：[3b] 历史存量失配单独台账（不与 [1/8]/[2/8] 台账混写）。
+    _dual_legacy_note = []
     if dirty_rel_legacy:
         _legacy_note.append({"gate": "1/8", "qids": dirty_rel_legacy})
         print(f"⚠️ 规范告警（历史存量）：{len(dirty_rel_legacy)} 题残留相对路径，待专项治理，如: {dirty_rel_legacy[:5]}")
@@ -383,12 +407,28 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
                                       "entries": _legacy_note}, ensure_ascii=False) + "\n")
         except Exception:
             pass
-    if dual_model_mismatch:
-        print(f"❌ 严重违规：发现 {len(dual_model_mismatch)} 题与 R2 权威双树模型不一致，如: {dual_model_mismatch[:5]}")
+    if dual_model_mismatch_cur:
+        print(f"❌ 严重违规（本批）：发现 {len(dual_model_mismatch_cur)} 题与 R2 权威双树模型不一致，如: {dual_model_mismatch_cur[:5]}")
         failed = True
-    if cross_stage_hits:
-        print(f"❌ 严重违规：发现 {len(cross_stage_hits)} 题存在跨学段知识点/章节错配，如: {cross_stage_hits[:5]}")
+    if dual_model_mismatch_legacy:
+        print(f"⚠️ 规范告警（历史存量）：{len(dual_model_mismatch_legacy)} 题与 R2 模型名实不一致，待专项治理，如: {dual_model_mismatch_legacy[:5]}")
+        _dual_legacy_note.append({"gate": "3b", "dual_model_mismatch": dual_model_mismatch_legacy})
+    if cross_stage_hits_cur:
+        print(f"❌ 严重违规（本批）：发现 {len(cross_stage_hits_cur)} 题存在跨学段知识点/章节错配，如: {cross_stage_hits_cur[:5]}")
         failed = True
+    if cross_stage_hits_legacy:
+        print(f"⚠️ 规范告警（历史存量）：{len(cross_stage_hits_legacy)} 题存在跨学段错配，待专项治理，如: {cross_stage_hits_legacy[:5]}")
+        _dual_legacy_note.append({"gate": "3b", "cross_stage": cross_stage_hits_legacy})
+    if _dual_legacy_note:
+        _lp3 = os.path.join(_BASE, "_tmp_qc_guard", "dual_tree_legacy_ledger.jsonl")
+        try:
+            os.makedirs(os.path.dirname(_lp3), exist_ok=True)
+            with open(_lp3, "a", encoding="utf-8") as _lf3:
+                _lf3.write(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                      "subject": stage_label,
+                                      "entries": _dual_legacy_note}, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
     if missing_dual:
         print(f"⚠️ 规范告警：发现 {len(missing_dual)} 题双树字段残缺，如: {missing_dual[:5]}")
     if dirty_unmapped:

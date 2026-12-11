@@ -14,6 +14,10 @@ scripts/chinese_pipeline_runner.py
 2. 非阅读类题（字词、默写、病句、标点、作文等）仍走平铺结构，保持数据结构统一。
 
 修复记录：
+- [2026-12-12 v1.6.2] 现象：批次 20261212 语文9 段 0 卷可入库（段 FAILED），其中 CH214 卷被 qc_gate G8 判定「小题编号跳跃中断（从 Q4 突变为 Q8，缺失题号 Q5）」，quarantine_gate 因 G8 属卷级闸门无法逐题剔除 → 整卷回滚报废；同时 G4.2（Q7 含「根据下图」提法但源卷无图）本可逐题隔离却因 G8 先卡死而失效。
+  根因：CH214 第 7 题题干为「请你根据下图，为张琳进行讲解」，其材料在源卷里是 4 行**编号文字列表**（「1．开馆时间为…」「2．网上预约…」「3．请持…」「4．20人以上…」）。旧 `parse_paper_sections` 只认 QHEAD 打头即切题，于是这 4 个列表项被切成 4 道伪题（题号 1/2/3/4），把真题号序列从 1..7 拉回 1..4，随后第 8 题出现 → 产生「Q4→Q8」假跳号；并且这 4 条伪题还会带着 Q7 的材料去抢配图与答案。
+  修法：新增纯读判据 `_is_material_numbered_list()` + 列表状态机，在 `parse_paper_sections` 切题分支**之前**拦截：仅当「① 已见最大题号 ≥5；② 当前行题号 == 1（列表回到表头）；③ 已见最大题号 − 当前题号 ≥ 4（确认是明显回退而非正常续号）；④ 上一题的题干/正文含材料引导语（根据下图/如下表/注意事项/观察下…）；⑤ 当前行 ≤80 字（列表项而非整段材料）」同时成立时，才判为材料内嵌编号列表并入上一题正文，并按 1,2,3,4… 顺序链式吞入后续列表项，遇到题号不再是「期望值」即刻退出恢复常规切题。
+  影响面：只影响「材料内嵌编号列表」这一形态（CH214 类）；其余卷的题号/答案/选项/材料分支一字未改，不新增阻断编号、不动 qc_gate 任何阈值。
 - [2026-12-11 v1.6.1] 现象：CH304/CH308 两卷卷末答案区**无独立标题**、直接以「第I卷（选择题）／一、选择题／1. …」重启，且题号回退（1 从 26 回到 1）→ 被 QHEAD 当作新题重新切一遍：同卷产生 34 条与真题逐字重复的假记录（题号 1/2/4/5/6/7/9/10/11/12/14/18 各出现两次），真答案 B/C/D 全部落空，退化为占位 `A`；AI 质检据此判 11 题 SUSPECT_ANSWER。根因：`parse_paper_sections` 只认「答案解析部分/参考答案」这类**独立标题行**（ANS_AREA_HEAD，v1.5.0 所加）才会进入 `in_ans_area` 终态；该类版式无标题、只能靠「题号回退 + 块内出现【答案】/【解析】/【详解】标签」自证，而旧判据不认。修法：新增 `_locate_ans_area_restart()` 纯读预扫描（三重窄判据：已见最大题号 ≥5、当前题号回退、本题块内 15 段内出现答案块标签），命中即与 ANS_AREA_HEAD 走同一条 `in_sol=True + in_ans_area=True` 终态路径，一路吞到文末。判据**只加不改**：不新增阻断编号、不调 qc_gate 任何阈值、不动切题/答案/选项既有分支。全量 138 卷实测：判据触发 34 卷，其中仅 **2 卷**（CH304/CH308）实际生效，另 32 卷因既有 ANS_AREA_HEAD 先命中而零影响（触发点晚于标题点），104 卷未触发；CH037 的「考生须知 1./2./3.」假回退经 `已见最大题号 ≥5` 门槛精确排除。影响面：scripts/chinese_pipeline_runner.py 语文全年级切题管线。
 - [2026-12-06 v1.6.0] 现象：CH253~CH269 等 10 卷页眉/分栏小图标（76×87）误混入题图触发 WATERMARK_ICON_INTRUSION，同时 CH018/048/055/071/102/262 出现导语与题号同段粘连、第二部部分漏识、答题卡须知误删真题、甲、乙漏回灌、阅读文本/现代诗及整本书阅读换篇未隔离问题。根因：旧版仅靠单图物理黑名单去水印，未结合跨卷复用+非语义位置判定；SECTHEAD/PASSAGE_LEAD/MAT_REF/L1054 覆盖不全且缺乏内联题号拆行。修法：新增跨卷同 MD5+非语义位置双判据剥离装饰图（保护大型图文材料），扩充 SECTHEAD/PASSAGE_LEAD/MAT_REF/TASKHEAD，区分带分值真题与考试须知防误删，增加内联题号拆行、空壳大节过滤与整本书独立题隔离。影响面：scripts/chinese_pipeline_runner.py 全年级语文切题与媒体归属管线。
 """
@@ -26,7 +30,7 @@ import hashlib
 from typing import List, Dict, Any, Tuple, Optional
 from lxml import etree
 
-__version__ = "1.6.1"  # 2026-12-11：新增「卷末答案区以题号回退重启」自证判据（无独立标题版式），修复 CH304/CH308 同卷重复 34 条假题 + 真答案退化；见 SKILL.md §6.21
+__version__ = "1.6.2"  # 2026-12-12：新增「材料内嵌编号列表」拦截判据，修复 CH214 列表项被切成伪题导致的 G8 假断号；见文件头修复记录
 _LEGACY_VERSION_NOTE = "2026-12-06 v1.6.0：跨卷同MD5装饰图剥离 / SECTHEAD·MAT_REF 扩充 / 内联题号拆行；2026-11-27 v1.5.0：R9/R10/R11"
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -314,6 +318,43 @@ PASSAGE_LEAD = re.compile(
 MAT_REF = re.compile(
     r'上面|上文|文中|语段|选段|材料|选文|加点|画线|波浪线|横线|这首|本诗|本文|该文|新闻|这则|'
     r'表格|示意图|图中|漫画|【甲】|【乙】|【材料|甲、乙|甲乙|甲文|乙文|甲诗|乙诗|丙文')
+
+# ── 2026-12-12 v1.6.2：材料内嵌编号列表（非题目）拦截 ──────────────────────
+# 现象（批次 20261212 语文9 CH214）：第 7 题「请你根据下图，为张琳进行讲解」的材料
+#   在源卷里是 4 行编号文字列表（「1．开馆时间为…」「2．网上预约…」「3．请持…」
+#   「4．20人以上团队…」）。旧判据见 QHEAD 即切题，于是这 4 个列表项变成 4 道伪题
+#   （题号重新从 1 数起），真题号序列被拉回 1..4，随后 Q8 出现 → G8 报
+#   「Q4→Q8 跳跃中断，缺失 Q5」；整卷因 G8 属卷级闸门无法逐题剔除而报废。
+# 判据（必须同时成立，全为结构/字数事实，不引入学科语义猜想）：
+#   ① 当前行题号 == 1（列表回到表头）；
+#   ② 已见最大题号 ≥ 5（卷首「注意事项 1./2.」不可能走到这里，因未切出题时 cur_q 为空）；
+#   ③ 已见最大题号 − 1 ≥ 4（确属明显回退，不是正常续号）；
+#   ④ 上一题题干/正文含显式材料引用语（根据下图/如下表/注意事项…）；
+#   ⑤ 当前行 ≤ 80 字且不含设问特征（？/（　）/下列…一项是）。
+#  命中后按 1,2,3,4… 期望值链式吞入后续列表项，遇到题号不等于期望值立即退出、
+#  恢复常规切题（零状态残留）。
+_MAT_LIST_CUE = re.compile(
+    r'根据下图|如下图|如下图所示|如图所示|图示所示|根据下表|如下表|见下表|下表|'
+    r'示意图|注意事项|流程图|流程图示|结合图表|根据图表|观察下面')
+_MAT_LIST_QUESTION_LIKE = re.compile(
+    r'[？?]|（\s*）|\(\s*\)|下列|以下.{0,6}一项|哪一项|选择最')
+
+
+def _is_material_numbered_list(cur_q: Optional[Dict[str, Any]], line: str, max_seen_n: int, n: int) -> bool:
+    """判定「题号 1」当前行是否为上一题材料里的编号列表首项（纯读，无副作用）。"""
+    s = str(line or "").strip()
+    if not s or len(s) > 80:
+        return False
+    if not cur_q:
+        return False
+    if n != 1 or max_seen_n < 5 or (max_seen_n - n) < 4:
+        return False
+    blob = str(cur_q.get("stem") or "") + " " + " ".join(str(x) for x in (cur_q.get("body") or []))
+    if not _MAT_LIST_CUE.search(blob):
+        return False
+    if _MAT_LIST_QUESTION_LIKE.search(s):
+        return False
+    return True
 
 def strip_all_scores(text: str) -> str:
     if not text:
@@ -1385,6 +1426,10 @@ def parse_paper_sections(paper_dir: str, pid: str = ""):
 
     in_sol = False
     in_ans_area = False
+    # 2026-12-12 v1.6.2：材料内嵌编号列表状态（见 `_is_material_numbered_list`）。
+    #   _max_seen_n —— 已切出题目的最大题号；_list_expect —— 列表中下一项的期望题号（0=未处于列表）。
+    _max_seen_n = 0
+    _list_expect = 0
     # 2026-12-11（SOP §6.21）：卷末答案区**无独立标题**、以题号回退重启的版式。
     #   ANS_AREA_HEAD 不命中 → 旧逻辑会把整段答案区当新题再切一遍（CH304/CH308）。
     #   此处预扫描一次拿到重启点，命中即在对应下标前与标题分支**共用同一条终态路径**，
@@ -1579,12 +1624,27 @@ def parse_paper_sections(paper_dir: str, pid: str = ""):
             # 小题答案全部落空。已回退，作业体例的第二题组保留为平铺题（闸门通过）。
 
             m_q = QHEAD.match(v)
+            # 2026-12-12 v1.6.2：材料内嵌编号列表拦截（见 `_is_material_numbered_list` 注释）。
+            #   必须**先于**切题分支判定，否则列表项已变成伪题，后续无法回头纠正。
+            if m_q:
+                _n_peek = int(m_q.group(1))
+                if _list_expect and cur_q is not None and _n_peek == _list_expect:
+                    cur_q["body"].append(strip_score_annotations(v).strip())
+                    _list_expect += 1
+                    continue
+                _list_expect = 0
+                if _is_material_numbered_list(cur_q, v, _max_seen_n, _n_peek):
+                    cur_q["body"].append(strip_score_annotations(v).strip())
+                    _list_expect = 2
+                    continue
             if m_q and ANS_KEY_FRAGMENT.match(v.strip()):
                 continue
             if m_q:
                 push_q()
                 seen_first_q = True
                 n = int(m_q.group(1))
+                if n > _max_seen_n:
+                    _max_seen_n = n
                 rest = strip_score_annotations(m_q.group(2)).strip()
                 # 2026-12-06：仅当前序材料是另一篇阅读长文（不含整本书/名著标签且≥60字），且本题自带「整本书阅读/名著阅读 + 《书名》」时才脱离前材料（防 CH018#20 串篇，同时保住 CH043/CH041 等独立名著复合大题）
                 _pm_blob = " ".join(pending_material)
