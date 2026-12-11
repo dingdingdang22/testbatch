@@ -131,7 +131,8 @@ def _resolve_subject_pair(subject: str, qc_subject: str = ""):
     return db_sub, (qc_sub or db_sub)
 
 
-def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: str = "") -> int:
+def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: str = "",
+                    full_catalog: bool = False) -> int:
     db_subject, resolved_qc_sub = _resolve_subject_pair(subject, qc_subject)
     stage_label = f"{db_subject} / {resolved_qc_sub}" if resolved_qc_sub and resolved_qc_sub != db_subject else db_subject
     print("=" * 80)
@@ -153,14 +154,32 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
     #   改用 `datetime(updated_at)` 归一后排序（SQLite 的 datetime() 同时认这两种格式）。
     if db_subject != "全部":
         sql += f" WHERE subject = '{db_subject}'"
-    sql += f" ORDER BY datetime(updated_at) DESC LIMIT {limit_papers * 30}"
-
-    rows = tw._exec(sql)
+    if full_catalog:
+        # v2.2.0（2026-12-11 全库体检 R2）：[3b] 收紧为全库严格判据。
+        # 按主键分页批量拉取（LIMIT 1000），避免 ORDER BY datetime(updated_at) 全库排序与读取放大；
+        # 名实一致、missing_node、跨学段隔离逐行覆盖 60,127 题，不再只检最近 150 题窗口。
+        rows = []
+        cursor = ""
+        while True:
+            part_sql = ("SELECT id, subject, difficulty, content, solution, topic_ids, topic_names, "
+                        "chapter_path, textbook_node_id, updated_at, grade FROM questions "
+                        "WHERE id > ?" + (f" AND subject = '{db_subject}'" if db_subject != "全部" else "") +
+                        " ORDER BY id LIMIT 1000")
+            part = tw._exec(part_sql, [cursor])
+            if not part:
+                break
+            rows.extend(part)
+            cursor = str(part[-1]["id"])
+            if len(part) < 1000:
+                break
+    else:
+        sql += f" ORDER BY datetime(updated_at) DESC LIMIT {limit_papers * 30}"
+        rows = tw._exec(sql)
     if not rows:
         print("⚠️ 未查询到近期试题记录。")
         return 0
 
-    print(f"📊 抽检最新入库试题总量: {len(rows)} 题")
+    print(f"📊 {'全库严格检核' if full_catalog else '抽检最新入库试题'}总量: {len(rows)} 题")
 
     # 2. 检查相对路径与 WMF 残留
     dirty_rel = []
@@ -302,10 +321,17 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
                 if idx_t < len(_tnames):
                     _expected = _rmodel.get_concept_name(_tid_s)
                     _got = str(_tnames[idx_t] or "").strip()
-                    _exp_short = re.sub(r"[（(].*?[）)]", "", _expected).strip()[:16]
-                    if _got and _expected and _got not in _expected and _exp_short not in _got and _expected[:16] != _got:
-                        dual_model_mismatch.append(f"{qid}:name_mismatch:{_tid_s}({_got}!={_expected[:16]})")
+                    # v2.2.0 收紧（2026-12-11 全库体检 R2）：由相容式改为模型来源严格相等。
+                    # 现象：topic_names 被写成概念全称/专题描述/旁路标签仍可通过旧的 got-in-expected 判据；
+                    # 根因：名实一致判据偏宽 + 只覆盖最近 150 题；修法：直接委托唯一解析函数
+                    # resolve_model_topic_names() 逐 cid 严格比对（收紧，非放宽）。
+                    # 全库覆盖由新增 --full-catalog 分页扫描承担，避免最近 150 题窗口漏掉存量。
+                    if _got != _expected:
+                        dual_model_mismatch.append(f"{qid}:name_mismatch:{_tid_s}({_got}!={_expected})")
                         break
+                else:
+                    dual_model_mismatch.append(f"{qid}:name_missing:{_tid_s}")
+                    break
             _nid = str(r.get("textbook_node_id") or "").strip()
             if _nid and _nid not in _rmodel.textbook_nodes:
                 dual_model_mismatch.append(f"{qid}:missing_node:{_nid}")
@@ -373,12 +399,13 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         failed = True
 
     # 3. 真实并发网络探测配图（抽查前 50 张，本批优先）
+    # v2.2.0：--full-catalog 为纯 D1/R2 静态全库严格检核，跳过网络抽样（避免 60k 行的 CDN 放大）。
     # 2026-11-08：cdn_urls 是 set，list() 顺序随进程 hash 随机化而变，
     # 导致「10 张水印抽测」每次抽到不同图片，偶发告警无法复现。改为确定性排序。
     # ★ R23（2026-12-09）：本批 URL 优先入样；存量坏链只告警不阻断本批。
     _cur_urls = sorted(u for u, is_cur in cdn_urls.items() if is_cur)
     _legacy_urls = sorted(u for u, is_cur in cdn_urls.items() if not is_cur)
-    sample_urls = (_cur_urls + _legacy_urls)[:50]
+    sample_urls = [] if full_catalog else (_cur_urls + _legacy_urls)[:50]
     _cur_set = set(_cur_urls)
     if sample_urls:
         print(f"\n🌐 开始对最新入库配图进行真实 HTTP HEAD 网络探测 ({len(sample_urls)} 张,"
@@ -486,7 +513,16 @@ def verify_pipeline(subject: str = "全部", limit_papers: int = 5, qc_subject: 
         except Exception as e:
             return False, f"{sub} AI 质检报告无法解析: {str(e)[:60]}"
         rep_sub = str(g.get("subject") or "").strip()
-        if rep_sub and rep_sub != sub:
+        # v2.2.0（2026-12-11 R5）：以 core.subject_norm.canonical_subject 为单一真源折叠学段键。
+        # 现象：化学报告 subject=化学高二（学段键）而门禁期望化学（基础学科）→ 误判跨段覆盖 FAIL；
+        # 修法：报告字段与门禁期望统一按 canonical_subject 折叠后比对（不降低任何阈值）。
+        try:
+            from core.subject_norm import canonical_subject as _canon
+            rep_sub = _canon(rep_sub)
+            sub_expected = _canon(sub)
+        except ImportError:
+            sub_expected = sub
+        if rep_sub and rep_sub != sub_expected:
             return False, f"{sub} AI 质检报告 subject 字段不匹配（实际={rep_sub}，疑似跨段覆盖）"
         if g.get("mode") != "live":
             return False, f"{sub} AI 质检报告是 {g.get('mode')} 模式，不算真实 AI 全量质检"
@@ -546,5 +582,8 @@ if __name__ == "__main__":
     parser.add_argument("--subject", default="全部", help="学科（或分学段名，如 物理8/数学7/语文9）")
     parser.add_argument("--qc-subject", default="", help="显式指定 _tmp_qc_guard 下的学段目录名")
     parser.add_argument("--limit-papers", type=int, default=5, help="抽检试卷套数")
+    parser.add_argument("--full-catalog", action="store_true",
+                        help="[3b] 全库严格名实一致检核（分页批量；不跑 [7/8] 网络抽样）")
     args = parser.parse_args()
-    sys.exit(verify_pipeline(args.subject, args.limit_papers, qc_subject=args.qc_subject))
+    sys.exit(verify_pipeline(args.subject, args.limit_papers, qc_subject=args.qc_subject,
+                             full_catalog=args.full_catalog))

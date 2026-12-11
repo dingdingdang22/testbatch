@@ -10,12 +10,21 @@ r"""topic_dual_mapper.py - K12 试题双映射模型 (SubjectMappingModel) 知�
 5. 进程内模型缓存（Lazy Load & Singleton Cache），确保大批量切题时零性能开销。
 
 修复记录：
+- [2026-12-11 v2.2.0] 现象：全库体检 `G3` 13,412 次命中，13,075 次为 `topic_names` 概念名超 16 字（188 个不同长名），
+  线上 `topic_names` 被写成概念全称/专题描述/章节标题或 my_exercises_sync 旁路标签。根因：`get_topic_chinese_name()`
+  取值链为「模型标准名 → SUBJECT_FALLBACK_CONCEPT_NAMES → COMMON_FALLBACK_CONCEPT_NAMES → 中文标签原样 → domain →
+  {学科}核心考点」，本地字典/启发式/domain 都成了事实源；且映射未命中走 AI/基石/UNMAPPED_SENTINEL 兜底，没有
+  「先更新双树映射模型」这一步。修法：新增模块级唯一解析函数 `resolve_model_topic_names()`（只认 R2 线上模型
+  `get_concept_name()`，不回退字典/domain、不截断、不写 unmapped、不落基石概念），`resolve_topic_names()` /
+  `get_topic_chinese_name()` 一律委托它；生成期未命中改抛 `ModelTopicNameError` 并落 `MODEL_UPDATE_REQUIRED`
+  证据队列（保持 staged，绝不先入库再补）。影响面：core/topic_dual_mapper.py 的 topic_names 生成链路；
+  `G3` / `G3.3` 闸门阈值零改动。
 - [2026-12-06 v2.1.0] 现象：语文基础语用题（注音/字形/病句/标点/对联/朗读节奏/成语）、古诗默写及《红星照耀中国》等名著题大面积命中 unmapped_no_match。根因：_match_concepts_by_ngram 仅切片概念 name 且强制 min_score=6，忽略 core_target 中专名/作品名/核心考点词，导致与概念名同义的语文题干术语（如「加点字注音」「没有语病」）得 0 分。修法：增加标准库 .env 兜底加载；在 _last_resort_concepts 严格剥离通用域名防止硬映射伪造，在 _match_concepts_by_ngram 内对语文引入 core_target 4-gram、自动书名《...》抽取与受控概念术语加分（严守 candidate_cids 学段隔离与有证据召回原则）。影响面：core/topic_dual_mapper.py 末位概念召回。
 """
 
 from __future__ import annotations
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 import copy
 import datetime
@@ -737,6 +746,72 @@ class SubjectModel:
 
 
 _MODEL_CACHE: Dict[str, SubjectModel] = {}
+
+
+# ═══ v2.2.0 · topic_names 模型唯一来源（2026-12-11 全库体检 R2 根因修补）═══════
+MODEL_TOPIC_NAME_MAX_LEN = 16  # 与 qc_gate G3.1 强控阈值一致；模型侧超长属模型命名缺陷，先修模型再回填
+
+
+class ModelTopicNameError(RuntimeError):
+    """模型来源解析失败：调用方必须落 MODEL_UPDATE_REQUIRED 证据队列并保持 staged，不得兜底。"""
+
+    def __init__(self, code: str, subject: str, cid: str, detail: str = ""):
+        self.code, self.subject, self.cid, self.detail = code, subject, cid, detail
+        super().__init__(f"{code}: subject={subject!r} cid={cid!r} {detail}")
+
+
+def resolve_model_topic_names(subject: str, topic_ids: Any,
+                             model: Optional[SubjectModel] = None,
+                             evidence: Optional[Dict[str, Any]] = None) -> List[str]:
+    """**唯一真源**：按 topic_ids 从线上双树模型解析 topic_names。
+
+    硬约束：只认 R2 发布包的 `SubjectModel.get_concept_name(cid)`（`" - "` 前纯净主名）；
+    不回退本地字典、不回退 domain、不截断、不写 unmapped、不落基石概念、不接受调用方传入的 topic_names。
+    失败一律抛 `ModelTopicNameError`，由生成期转为 `MODEL_UPDATE_REQUIRED`（先补模型，再重跑映射）。
+    """
+    m = model if model is not None else get_subject_model(subject)
+    if m is None or not m.concepts:
+        raise ModelTopicNameError("MODEL_UNAVAILABLE", subject, "-", "线上 R2 双树模型不可达或概念池为空")
+    out: List[str] = []
+    for raw in (topic_ids or []):
+        cid = str(raw).strip()
+        if not cid or cid == UNMAPPED_SENTINEL or not m.has_concept(cid):
+            raise ModelTopicNameError("MODEL_CONCEPT_MISSING", subject, cid,
+                                     f"模型无该概念，须先补模型（evidence={evidence or {}}）")
+        name = m.get_concept_name(cid)
+        if not name or not name.strip() or name == cid:
+            raise ModelTopicNameError("MODEL_NAME_INVALID", subject, cid, f"模型概念名为空/非法: {name!r}")
+        if len(name) > MODEL_TOPIC_NAME_MAX_LEN:
+            raise ModelTopicNameError("MODEL_NAME_TOO_LONG", subject, cid,
+                                     f"模型主名 {len(name)} 字 > {MODEL_TOPIC_NAME_MAX_LEN} 字，属模型侧命名缺陷，先修 R2 概念名并同步 D1")
+        out.append(name)
+    return out
+
+
+def model_topic_name_evidence(subject: str, err: ModelTopicNameError,
+                             context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """构造 MODEL_UPDATE_REQUIRED 证据条目（含足以补模型的上下文，绝不静默丢弃）。"""
+    ev = {"code": err.code, "subject": subject, "concept_id": err.cid, "detail": err.detail}
+    for k, v in (context or {}).items():
+        if v not in (None, "", [], {}):
+            ev[k] = v
+    return ev
+
+
+MODEL_UPDATE_REQUIRED_QUEUE = os.getenv(
+    "MODEL_UPDATE_REQUIRED_QUEUE",
+    os.path.join(r"D:\zy\project\scheduled-outputs\question-bank", "fix_20261211", "MODEL_UPDATE_REQUIRED.jsonl"),
+)
+
+
+def emit_model_update_required(subject: str, evidence: Dict[str, Any]) -> str:
+    """生成期模型缺概念的证据队列（外置 JSONL，供 dual_tree_auto_repair 消费；绝不静默丢弃）。"""
+    import time
+    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"), "subject": subject, **evidence}
+    os.makedirs(os.path.dirname(MODEL_UPDATE_REQUIRED_QUEUE), exist_ok=True)
+    with open(MODEL_UPDATE_REQUIRED_QUEUE, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    return MODEL_UPDATE_REQUIRED_QUEUE
 
 
 def _read_wrangler_oauth_token() -> str:
@@ -1580,80 +1655,19 @@ class TopicDualMapper:
         stem: str = "",
         domain: str = ""
     ) -> List[str]:
-        """将标准 concept_id 列表解析为规范中文知识点名称列表。"""
-        names: List[str] = []
-        for tid in topic_ids:
-            names.append(self.get_topic_chinese_name(tid, stem=stem, domain=domain))
-        return names
+        """将标准 concept_id 列表解析为规范中文知识点名称列表（v2.2.0：委托模型唯一真源）。"""
+        try:
+            return resolve_model_topic_names(self.subject, topic_ids, model=self.model,
+                                            evidence={"stem": stem[:120], "domain": domain})
+        except ModelTopicNameError as e:
+            raise ModelTopicNameError(e.code, self.subject, e.cid,
+                                     f"resolve_topic_names: {e.detail}") from e
 
     def get_topic_chinese_name(self, tid: str, stem: str = "", domain: str = "") -> str:
-        """单个考点 ID 转换为人可读规范中文名称（优先取模型标准名，次取基石字典，后取语义与兜底）。"""
-        tid_str = str(tid).strip()
-        if not tid_str:
-            return domain or f"{self.subject}核心考点"
-
-        # ★ 0. 章节上下文规范名覆盖（2026-11-10 M174）：
-        #   R2 概念池里 C_069/C_070 的 name 是第 24 章「圆」的旧名，
-        #   而 core_target 实际是第 25 章「统计与概率」。直接取 name 会让
-        #   「第二十五章 概率初步」的题挂上「圆内接四边形性质」（A/B 树自相矛盾）。
-        #   这里只在「统计与概率」领域内按 core_target 输出规范中文名，
-        #   不动概念池（云端事实源）、不影响第 24 章题目。
-        if self.subject == "数学" and domain == "统计与概率":
-            _override = MATH_PROBABILITY_DISPLAY_NAMES.get(tid_str)
-            if _override:
-                return _override
-
-        # 1. 优先从学科双映射模型概念池中获取纯净中文主名
-        if self.model and self.model.has_concept(tid_str):
-            clean = self.model.get_concept_name(tid_str)
-            if clean and clean != tid_str:
-                # 闸门 G3 铁律：topic_names 概念名称超长拦截（硬限制 len <= 16）
-                if len(clean) <= 16:
-                    return clean
-                # 超长时优先回退学科隔离的标准基石字典精简名称
-                #
-                # 2026-12-02 修复（批次 20261202 物理段 [3b] 门禁 FAIL 根因）：
-                #   旧逻辑「只要 sub_dict 里登记了 ≤16 字的名字就直接返回」，未校验该名字
-                #   与 R2 权威名的语义一致性。物理段 SUBJECT_FALLBACK_CONCEPT_NAMES 里
-                #   C_095/C_102/C_104/C_105/C_115 五条是人工简写的历史遗留（如
-                #   C_115 登记「能源的分类与可持续发展」，R2 权威名是「能源的分类、核能太阳能与可持续发展」），
-                #   而 verify_exam_pipeline_gate.py [3b] 的判据是
-                #   got in expected / expected_short16 in got / expected[:16] == got，
-                #   简写既不包含于权威名、也不包含权威名前 16 字 → 整段 gate FAIL。
-                #   这批题本身没错，错的是「兜底名与权威名脱节」。
-                #   修法（最小面）：仅当兜底简写确实过不了 [3b] 判据时，才改用权威名
-                #   剥离括号后的前 16 字；兜底名本来就与权威名相容的（如 C_107、C_109）
-                #   保持原样，零副作用。实测影响面：物理 5 个 CID、化学 13、英语 3、数学/语文 0。
-                sub_dict = SUBJECT_FALLBACK_CONCEPT_NAMES.get(self.subject, {})
-                if tid_str in sub_dict and len(sub_dict[tid_str]) <= 16:
-                    _cand = sub_dict[tid_str]
-                    _exp_short = re.sub(r"[（(].*?[）)]", "", clean).strip()[:16]
-                    if (_cand in clean) or (_exp_short in _cand) or (clean[:16] == _cand):
-                        return _cand
-                # 剥离括号说明后再次校验
-                clean_short = re.sub(r"[（(].*?[）)]", "", clean).strip()
-                if 2 <= len(clean_short) <= 16:
-                    return clean_short
-                return clean[:16]
-
-        # 2. 从学科隔离的标准基石概念字典获取（防跨学科覆盖）
-        sub_dict = SUBJECT_FALLBACK_CONCEPT_NAMES.get(self.subject, {})
-        if tid_str in sub_dict:
-            val = sub_dict[tid_str]
-            return val if len(val) <= 16 else val[:16]
-        if tid_str in COMMON_FALLBACK_CONCEPT_NAMES:
-            val = COMMON_FALLBACK_CONCEPT_NAMES[tid_str]
-            return val if len(val) <= 16 else val[:16]
-
-        # 3. 若本身就是人可读的中文考点标签（非 C_xxx，非纯字母下划线代码）
-        if not re.match(r"^[A-Za-z0-9_]+$", tid_str) and len(tid_str) >= 2:
-            return tid_str if len(tid_str) <= 16 else tid_str[:16]
-
-        # 4. 章节拓扑与启发式推导
-        if domain:
-            return domain if len(domain) <= 16 else domain[:16]
-
-        return f"{self.subject}核心考点"
+        """单个考点 ID → 模型唯一来源的中文名（v2.2.0：移除本地字典/domain/截断兜底链）。"""
+        names = resolve_model_topic_names(self.subject, [tid], model=self.model,
+                                         evidence={"stem": stem[:120], "domain": domain})
+        return names[0]
 
     def remap_topics_with_names(
         self,
@@ -2079,6 +2093,22 @@ class TopicDualMapper:
             source_chapter=source_chapter if isinstance(source_chapter, dict) else None,
             grade=grade,
         )
+        # v2.2.0 · 生成期未命中 → 主动先更新双树映射模型（R2→D1→重跑），绝不先入库再补。
+        # 落 MODEL_UPDATE_REQUIRED 证据队列（保持 staged），由调用方交给 dual_tree_auto_repair.py。
+        if (not cids or cids == [UNMAPPED_SENTINEL] or
+                any(str(x) == UNMAPPED_SENTINEL for x in cids) or
+                audit.get("status") == "unmatched"):
+            ev = model_topic_name_evidence(self.subject, ModelTopicNameError(
+                "MODEL_UPDATE_REQUIRED", self.subject, "-", "映射未命中，须先补双树模型再重跑映射"),
+                {"grade": grade, "domain": domain, "stem": stem[:200],
+                 "paper": (source_chapter or {}).get("paper") if isinstance(source_chapter, dict) else None,
+                 "source_chapter": source_chapter if isinstance(source_chapter, dict) else None,
+                 "remap_reason": audit.get("reason", "")})
+            emit_model_update_required(self.subject, ev)
+            raise ModelTopicNameError("MODEL_UPDATE_REQUIRED", self.subject, "-",
+                                     f"已落证据队列，模型补齐并回读通过前保持 staged: {ev}")
+        # v2.2.0 · topic_names 只由模型唯一真源解析（resolve_topic_names 已委托）。
+        # 模型主名超 16 字属模型侧命名缺陷：先修 R2 概念名并同步 D1，绝不改 G3 阈值或截断。
         tnames = self.resolve_topic_names(cids, stem=stem, domain=domain)
         node_id, chapter_path = self.resolve_atree_node(cids, domain=domain, raw_topics=raw_topics, grade=grade)
 

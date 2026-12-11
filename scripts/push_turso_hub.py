@@ -142,13 +142,19 @@ def get_topic_mapper(subject: str) -> TopicDualMapper:
 
 
 def ensure_record_dual_mapping(subject: str, rec: dict) -> None:
-    """双树映射入库前自愈防护网：若缺失中文短名或未映射为原子C_概念，自动补齐。"""
+    """双树映射入库前自愈防护网（v2.2.0：topic_names 只由模型唯一真源解析）。
+
+    修复记录 2026-12-11：现象=线上 topic_names 大面积为概念全称/专题描述/旁路标签（G3 13,412 命中）；
+    根因=写入端接受调用方传入的 topic_names 与本地字典/启发式兜底链；修法=topic_names 一律由
+    core.topic_dual_mapper.resolve_model_topic_names() 按 topic_ids 重算，不接受 rec 自带值；
+    模型缺概念/主名超长 → ModelTopicNameError 向上传播，落 MODEL_UPDATE_REQUIRED 队列并保持 staged。
+    影响面：push_turso_hub.ensure_record_dual_mapping；G3/G3.3 闸门阈值零改动。
+    """
     raw_tids = rec.get("topic_ids") or []
     has_c = any(str(x).startswith("C_") for x in raw_tids)
-    has_tn = bool(rec.get("topic_names"))
     has_path = bool(rec.get("chapter_path"))
 
-    if not has_c or not has_tn or not has_path:
+    if not has_c or not has_path:
         mapper = get_topic_mapper(subject)
         if mapper:
             content = rec.get("content") or {}
@@ -163,13 +169,25 @@ def ensure_record_dual_mapping(subject: str, rec: dict) -> None:
                 dual_res = mapper.resolve_dual_tree_all(raw_tids, stem=stem, domain=domain)
                 rec.setdefault("_provenance", {})["dual_mapper_source_chapter_degraded"] = True
             rec["topic_ids"] = dual_res["topic_ids"]
-            rec["topic_names"] = dual_res["topic_names"]
             if dual_res["textbook_node_id"] and not rec.get("textbook_node_id"):
                 rec["textbook_node_id"] = dual_res["textbook_node_id"]
             if dual_res["chapter_path"] and not rec.get("chapter_path"):
                 rec["chapter_path"] = dual_res["chapter_path"]
             rec["mapping_source"] = dual_res["mapping_source"]
             rec["mapping_score"] = dual_res["mapping_score"]
+
+    # ★ 唯一真源收口：无论是否触发上面的重映射，topic_names 一律由模型按 topic_ids 重算。
+    # 绝不沿用 rec 自带 topic_names、绝不回退本地字典/domain、绝不截断。
+    from core.topic_dual_mapper import resolve_model_topic_names, ModelTopicNameError, model_topic_name_evidence, emit_model_update_required
+    try:
+        rec["topic_names"] = resolve_model_topic_names(subject, rec.get("topic_ids") or [],
+                                                       evidence={"paper": rec.get("question_id") or rec.get("id")})
+        rec["mapping_source"] = rec.get("mapping_source") or "dual_model_recompute"
+    except ModelTopicNameError as e:
+        emit_model_update_required(subject, model_topic_name_evidence(
+            subject, e, {"question_id": rec.get("question_id") or rec.get("id"),
+                         "domain": rec.get("domain"), "entry": "push_turso_hub"}))
+        raise  # 模型补齐并回读通过前，该题绝不入库
 
 
 def ensure_record_source_chapter(subject: str, rec: dict, pid: str, paper_dir: str) -> None:

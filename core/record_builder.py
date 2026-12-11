@@ -438,16 +438,17 @@ class RecordBuilder:
                 if not chapter_path and auto_cpath:
                     chapter_path = auto_cpath
         else:
-            final_topic_ids = raw_tids or [SUBJECT_DEFAULT_TOPIC.get(self.subject, "C_001")]
-            topic_names = [domain_val or f"{self.subject}核心考点"]
-            topic_audit = {
-                "status": "fallback",
-                "match_type": "one_to_one",
-                "orig_topic_ids": raw_tids,
-                "remapped_topic_ids": final_topic_ids,
-                "remapped_topic_names": topic_names,
-                "reason": "dual_mapper_unloaded",
-            }
+            # v2.2.0（2026-12-11 全库体检 R2）：模型未加载时不得用 domain/基石概念伪造 topic_names。
+            # 落 MODEL_UPDATE_REQUIRED 证据队列并保持 staged，等待先补双树映射模型后重跑映射。
+            from core.topic_dual_mapper import (ModelTopicNameError, model_topic_name_evidence,
+                                                  emit_model_update_required)
+            err = ModelTopicNameError("MODEL_UPDATE_REQUIRED", self.subject, "-",
+                                     "dual_mapper_unloaded，须先补模型再重跑映射")
+            emit_model_update_required(self.subject, model_topic_name_evidence(
+                self.subject, err, {"entry": "record_builder", "domain": domain_val,
+                                    "stem": (stem or "")[:200], "orig_topic_ids": raw_tids}))
+            raise ModelTopicNameError(err.code, self.subject, err.cid,
+                                     "topic_names 不得由 domain/基石概念伪造，模型补齐前保持 staged")
 
         # ★ G3 知识点 ID 格式强校验兜底：若存在非标中文考点（如 901 系列的 '综合考点'），强制转为合法概念 ID
         _valid_tid_re = re.compile(r"^(?:C_\d{3}|C_D[0-9A-Fa-f]{8,}|[a-z]{2,4}_(?:[a-z]{2,4}_)?(?:19|20)\d{2}_[a-z0-9_]+|mt_[a-z]{2}_[a-z]{3,4}_[a-z0-9_]+)$")
