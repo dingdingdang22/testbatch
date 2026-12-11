@@ -10,6 +10,16 @@ r"""topic_dual_mapper.py - K12 试题双映射模型 (SubjectMappingModel) 知�
 5. 进程内模型缓存（Lazy Load & Singleton Cache），确保大批量切题时零性能开销。
 
 修复记录：
+- [2026-12-12 v2.2.1] 现象：批次 20261212 物理高一 61 卷、物理高二多卷 make_jsonl rc=1，段产 0 题整段 FAILED；
+  日志均停在同一句 `ModelTopicNameError: MODEL_NAME_TOO_LONG`（如 `C_117` 主名 39 字、`C_124` 27 字），
+  但外置证据队列 `MODEL_UPDATE_REQUIRED.jsonl` 里查不到任何超长概念记录，运维无法据此驱动补模型。
+  根因：`resolve_dual_tree_all` 只在「映射未命中」分支调 `emit_model_update_required`，
+  而 `resolve_topic_names()` 抛出的 `MODEL_NAME_TOO_LONG` / `MODEL_CONCEPT_MISSING` / `MODEL_NAME_INVALID`
+  一律只 raise 不落证据，与 `ModelTopicNameError` 类注释「调用方必须落证据队列」的契约相反。
+  修法：`resolve_topic_names()` 捕获后**先落证据队列再原样抛出**（判定条件、抛错条件、闸门阈值一字未改）；
+  证据写盘失败也不改变原判定（仍抛错保持 staged）。影响面：仅新增外置证据 JSONL 记录；
+  任何题的合格性与入库判定均不变（已用 C_124 实证：仍抛 MODEL_NAME_TOO_LONG、证据新增 1 条；
+  正常概念 C_001 不产生多余证据且返回模型主名 `物理学研究范畴`）。
 - [2026-12-11 v2.2.0] 现象：全库体检 `G3` 13,412 次命中，13,075 次为 `topic_names` 概念名超 16 字（188 个不同长名），
   线上 `topic_names` 被写成概念全称/专题描述/章节标题或 my_exercises_sync 旁路标签。根因：`get_topic_chinese_name()`
   取值链为「模型标准名 → SUBJECT_FALLBACK_CONCEPT_NAMES → COMMON_FALLBACK_CONCEPT_NAMES → 中文标签原样 → domain →
@@ -24,7 +34,7 @@ r"""topic_dual_mapper.py - K12 试题双映射模型 (SubjectMappingModel) 知�
 
 from __future__ import annotations
 
-__version__ = "2.2.0"
+__version__ = "2.2.1"
 
 import copy
 import datetime
@@ -1655,11 +1665,33 @@ class TopicDualMapper:
         stem: str = "",
         domain: str = ""
     ) -> List[str]:
-        """将标准 concept_id 列表解析为规范中文知识点名称列表（v2.2.0：委托模型唯一真源）。"""
+        """将标准 concept_id 列表解析为规范中文知识点名称列表（v2.2.0：委托模型唯一真源）。
+
+        [2026-12-12 v2.2.1] 现象：批次 20261212 物理高一 61 卷 / 物理高二 中，
+        `MODEL_NAME_TOO_LONG` 直接抛出而**未落证据队列**，61 卷全部 make_jsonl rc=1、
+        段产 0 题、整段 FAILED，且 `MODEL_UPDATE_REQUIRED.jsonl` 里查不到任何
+        超长概念记录，运维无法据此驱动补模型。
+        根因：`resolve_dual_tree_all` 只在「映射未命中」分支调 emit_model_update_required，
+        `resolve_topic_names` 的 ModelTopicNameError（NAME_TOO_LONG / CONCEPT_MISSING /
+        NAME_INVALID / UNAVAILABLE）一律只 raise 不落证据。
+        修法：捕获后**先落证据队列再原样抛出**（判定、闸门阈值、抛错条件一字未改），
+        与 `ModelTopicNameError.__doc__`「调用方必须落证据队列」的契约对齐。
+        影响面：仅新增外置证据 JSONL 记录；任何题的合格性与入库判定均不变。
+        """
+        ev_ctx = {"stem": stem[:120], "domain": domain,
+                  "entry": "resolve_topic_names", "topic_ids": list(topic_ids or [])}
         try:
             return resolve_model_topic_names(self.subject, topic_ids, model=self.model,
                                             evidence={"stem": stem[:120], "domain": domain})
         except ModelTopicNameError as e:
+            try:
+                emit_model_update_required(
+                    self.subject,
+                    model_topic_name_evidence(self.subject, e, ev_ctx),
+                )
+            except Exception:
+                # 证据落盘失败绝不改变原判定：仍按模型缺陷抛出，保持 staged。
+                pass
             raise ModelTopicNameError(e.code, self.subject, e.cid,
                                      f"resolve_topic_names: {e.detail}") from e
 
