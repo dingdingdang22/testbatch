@@ -310116,6 +310116,447 @@
         }
       },
       "recorded_at": "2026-12-11 02:55:03"
+    },
+    {
+      "case_id": "CASE_FP_READABILITY_6B190E0028_1797005562",
+      "fingerprint": "FP_READABILITY_6B190E0028",
+      "defect": {
+        "dimension": "READABILITY",
+        "severity": "BLOCKER",
+        "target_field": "content.stem",
+        "evidence": "题干第一空直接印着答案「___钢管___」（源卷填空位未清空），且 answer 只到「钢管；」，第二空（钢管中声速表达式 v₁）答案缺失，与解析最后给出的表达式不对应，学生无法核对。",
+        "root_cause": "STEM_LEAK+ANSWER_INCOMPLETE",
+        "suggested_fix": "review_flags=['OPTIONS_IN_STEM_LEAK']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题"
+      },
+      "question_snapshot": {
+        "question_id": "Q_PHY8_37AC086BAC",
+        "subject": "物理",
+        "grade": "八年级",
+        "domain": "物理学科基础",
+        "chapter_path": "第二章 运动与能量 / 3. 测量物体运动的速度",
+        "textbook_node_id": "T_SEC_94_03",
+        "topic_ids": [
+          "C_DF127532E"
+        ],
+        "topic_names": [
+          ". 测量物体运动的速度"
+        ],
+        "q_type": "fill_blank",
+        "difficulty": "中",
+        "ai_quality_score": 95.0,
+        "content": {
+          "stem": "一根长为L的直钢管，当在其中一端敲击一下时，其同学在另外一端听到了两次响声，并用秒表测量出时间间隔为t；第一次的响声是通过 ___钢管___（选填“空气”或“钢管”）传递过来的，已知声音在空气中传播速度为v₀，则声音在钢管中传播的速度表达式v₁＝__________（用题目中的字符表达）。",
+          "options": [],
+          "svg_diagram": "",
+          "source_chapter": {
+            "schema": "source_chapter/v1",
+            "raw": "第二章《声现象》真题训练（原卷版）",
+            "volume": "八年级上册",
+            "unit_no": "2",
+            "unit_label": "第二章",
+            "unit_title": "《声现象》",
+            "section_no": "",
+            "section_label": "",
+            "section_title": "",
+            "lesson_title": "声现象",
+            "is_comprehensive": false,
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "resolved": null,
+            "atree_query": "第二章 《声现象》",
+            "source_filename": "第二章《声现象》真题训练（原卷版）.docx"
+          }
+        },
+        "solution": {
+          "answer": "钢管；",
+          "explanation": "<img class=\"sol_formula\" src=\"media_sol/image14.png\" alt=\"image14.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n<img class=\"sol_formula\" src=\"media_sol/image15.png\" alt=\"image15.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n【解答】解：声音在钢管中传播的速度大于在空气中传播的速度，所以先听到的那次响声是通过钢管传来的；\n由v＝可得，声音在空气中传播的时间为：t₀＝，声音在钢管中传播的时间为：t₁＝，由于声音在空气中的速度较慢，所以声音在空气中传播的时间较长，则听到两次响声的时间间隔t＝t₀一t₁，t＝﹣，解之可得声音在钢管中传播的速度：v₁＝。\n<img class=\"sol_formula\" src=\"media_sol/image16.png\" alt=\"image16.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n<img class=\"sol_formula\" src=\"media_sol/image17.png\" alt=\"image17.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n<img class=\"sol_formula\" src=\"media_sol/image18.png\" alt=\"image18.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n<img class=\"sol_formula\" src=\"media_sol/image17.png\" alt=\"image17.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n<img class=\"sol_formula\" src=\"media_sol/image18.png\" alt=\"image18.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n<img class=\"sol_formula\" src=\"media_sol/image15.png\" alt=\"image15.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\n故答案为：钢管；。\n<img class=\"sol_formula\" src=\"media_sol/image15.png\" alt=\"image15.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">",
+          "rubric": [
+            {
+              "step": "每空关键词填写正确",
+              "score": 1
+            }
+          ]
+        },
+        "_provenance": {
+          "paper": "P8154",
+          "number": 22,
+          "local_fig": false,
+          "img_src": {},
+          "diff_level": 3,
+          "mapping_source": "dual_mapping",
+          "mapping_score": 1.0,
+          "_topic_mapping": {
+            "status": "matched",
+            "match_type": "one_to_one",
+            "orig_topic_ids": [
+              "C_DF127532E"
+            ],
+            "remapped_topic_ids": [
+              "C_DF127532E"
+            ],
+            "remapped_topic_names": [
+              ". 测量物体运动的速度"
+            ],
+            "reason": "命中规则: C_DF127532E(标准概念直通)",
+            "malformed": false,
+            "malformed_detail": "",
+            "ai_fallback": false,
+            "source_chapter_constrained": false,
+            "remapped_at": "2026-12-11 23:37:16",
+            "source_chapter_aligned": false,
+            "source_chapter_ambiguous": true,
+            "textbook_node_id": "T_SEC_94_03",
+            "chapter_path": "第二章 运动与能量 / 3. 测量物体运动的速度"
+          },
+          "source_chapter": {
+            "raw": "第二章《声现象》真题训练（原卷版）",
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "atree_aligned": false
+          }
+        },
+        "_sampling_info": {
+          "is_sampled": true,
+          "sample_rate": 1.0,
+          "original_index": 19,
+          "sampled_at": "2026-12-12 00:12:34"
+        }
+      },
+      "recorded_at": "2026-12-12 00:12:42"
+    },
+    {
+      "case_id": "CASE_FP_READABILITY_A70D9CF9B3_1797005577",
+      "fingerprint": "FP_READABILITY_A70D9CF9B3",
+      "defect": {
+        "dimension": "READABILITY",
+        "severity": "BLOCKER",
+        "target_field": "content.stem",
+        "evidence": "四个选项正文全为空（仅存 A．/B．/C．/D．），四张候选光路图全部堆在题干末尾，选项与图无唯一对应关系，选择题不可作答。",
+        "root_cause": "OPTIONS_EMPTY",
+        "suggested_fix": "review_flags=['OPTIONS_EMPTY']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题"
+      },
+      "question_snapshot": {
+        "question_id": "Q_PHY8_F6FA962E82",
+        "subject": "物理",
+        "grade": "八年级",
+        "domain": "物理学科基础",
+        "chapter_path": "第四章 光现象 / 第1节 光的直线传播",
+        "textbook_node_id": "T_SEC_05_01",
+        "topic_ids": [
+          "C_017"
+        ],
+        "topic_names": [
+          "光的直线传播条件"
+        ],
+        "q_type": "single_choice",
+        "difficulty": "中",
+        "ai_quality_score": 95.0,
+        "content": {
+          "stem": "标有甲、乙两点的筷子放在空碗中如图1所示，向碗中加水至虚线处，观察到如图2所示场景此时看到筷子上的甲点或乙点，光的传播路径正确的是（   ）\n<img class=\"qfig\" src=\"media/image15.png\" alt=\"题图\">\n<img class=\"qfig\" src=\"media/image16.png\" alt=\"题图\">\n<img class=\"qfig\" src=\"media/image17.png\" alt=\"题图\">\n<img class=\"qfig\" src=\"media/image18.png\" alt=\"题图\">\n<img class=\"qfig\" src=\"media/image19.png\" alt=\"题图\">",
+          "options": [
+            "A．",
+            "B．",
+            "C．",
+            "D．"
+          ],
+          "svg_diagram": "",
+          "source_chapter": {
+            "schema": "source_chapter/v1",
+            "raw": "第四章《光现象》真题训练（原卷版）",
+            "volume": "八年级上册",
+            "unit_no": "4",
+            "unit_label": "第四章",
+            "unit_title": "《光现象》",
+            "section_no": "",
+            "section_label": "",
+            "section_title": "",
+            "lesson_title": "光现象",
+            "is_comprehensive": false,
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "resolved": null,
+            "atree_query": "第四章 《光现象》",
+            "source_filename": "第四章《光现象》真题训练（原卷版）.docx"
+          }
+        },
+        "solution": {
+          "answer": "C",
+          "explanation": "【解答】解：AB、看甲点时，甲点反射的光线进入人的眼睛，属于光的直线传播，故AB错误；\nCD、筷子反射的光从水中斜射入空气时，在水与空气的交界面上发生折射，进入空气中的折射光线远离法线，而我们认为光是沿直线传播的，我们看到的筷子位置在折射光线的反向延长线上，像的位置比实际位置偏高，看起来筷子向上弯折，故C正确，D错误。\n故选：C。",
+          "rubric": [
+            {
+              "step": "概念辨析，选出唯一正确项",
+              "score": 2
+            }
+          ]
+        },
+        "_provenance": {
+          "paper": "P8157",
+          "number": 9,
+          "local_fig": true,
+          "img_src": {
+            "image15.png": "original_extracted",
+            "image16.png": "original_extracted",
+            "image17.png": "original_extracted",
+            "image18.png": "original_extracted",
+            "image19.png": "original_extracted"
+          },
+          "diff_level": 3,
+          "mapping_source": "dual_mapping",
+          "mapping_score": 1.0,
+          "_topic_mapping": {
+            "status": "matched",
+            "match_type": "one_to_one",
+            "orig_topic_ids": [
+              "C_017"
+            ],
+            "remapped_topic_ids": [
+              "C_017"
+            ],
+            "remapped_topic_names": [
+              "光的直线传播条件"
+            ],
+            "reason": "命中规则: C_017(标准概念直通)",
+            "malformed": false,
+            "malformed_detail": "",
+            "ai_fallback": false,
+            "source_chapter_constrained": false,
+            "remapped_at": "2026-12-11 23:38:07",
+            "source_chapter_aligned": false,
+            "source_chapter_ambiguous": true,
+            "textbook_node_id": "T_SEC_05_01",
+            "chapter_path": "第四章 光现象 / 第1节 光的直线传播"
+          },
+          "source_chapter": {
+            "raw": "第四章《光现象》真题训练（原卷版）",
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "atree_aligned": false
+          }
+        },
+        "_sampling_info": {
+          "is_sampled": true,
+          "sample_rate": 1.0,
+          "original_index": 31,
+          "sampled_at": "2026-12-12 00:12:34"
+        }
+      },
+      "recorded_at": "2026-12-12 00:12:57"
+    },
+    {
+      "case_id": "CASE_FP_READABILITY_D4B7C90165_1797005582",
+      "fingerprint": "FP_READABILITY_D4B7C90165",
+      "defect": {
+        "dimension": "READABILITY",
+        "severity": "BLOCKER",
+        "target_field": "content.stem",
+        "evidence": "题干带答题括号（　　）且原卷有 A．只有①③正确 / B．只有①④正确 / C．只有②④正确 / D．只有②③正确 四个选项，本题被标为 experiment_essay 且 options 未提取，学生端无选项可选。",
+        "root_cause": "Q_TYPE_MISCLASSIFIED",
+        "suggested_fix": "review_flags=['OPTIONS_LOST']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题"
+      },
+      "question_snapshot": {
+        "question_id": "Q_PHY8_A401A7F77D",
+        "subject": "物理",
+        "grade": "八年级",
+        "domain": "物理学科基础",
+        "chapter_path": "第六章 质量与密度 / 第2节 密度",
+        "textbook_node_id": "T_SEC_07_02",
+        "topic_ids": [
+          "C_028"
+        ],
+        "topic_names": [
+          "探究同种物质质量"
+        ],
+        "q_type": "experiment_essay",
+        "difficulty": "中",
+        "ai_quality_score": 95.0,
+        "content": {
+          "stem": "小明同学想通过实验测量某种液体的密度，他首先用量杯测量了部分液体的体积V，然后用天平测量了液体和量杯的总质量m，多次实验后，他通过得到的几组数据绘制了如图所示的m﹣V图像，下列说法（　　）\n<img class=\"qfig\" src=\"media/image6.png\" alt=\"题图\">\n①量杯质量为40g____________②该液体密度为1g/cm³\n③该液体密度为1.25g/cm³______④80cm³的该液体质量为80g",
+          "options": [],
+          "svg_diagram": "",
+          "source_chapter": {
+            "schema": "source_chapter/v1",
+            "raw": "第六章《质量与密度》真题训练（原卷版）",
+            "volume": "八年级上册",
+            "unit_no": "6",
+            "unit_label": "第六章",
+            "unit_title": "《质量与密度》",
+            "section_no": "",
+            "section_label": "",
+            "section_title": "",
+            "lesson_title": "质量与密度",
+            "is_comprehensive": false,
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "resolved": null,
+            "atree_query": "第六章 《质量与密度》",
+            "source_filename": "第六章《质量与密度》真题训练（原卷版）.docx"
+          }
+        },
+        "solution": {
+          "answer": "C",
+          "explanation": "【解答】解：由图可知，当液体的体积V₁＝20cm³，对应的液体和量杯的总质量为m总₁＝40g，\n则有：m总₁＝m液₁+m量杯＝ρV₁+m量杯，\n即40g＝ρ×20cm³+m量杯﹣﹣﹣﹣﹣①；\n当液体的体积为V₂＝80cm³，对应的液体和量杯的总质量为m总₂＝100g，\n则有：m总₂＝m液₂+m量杯＝ρV₂+m量杯，\n即100g＝ρ×80cm³+m量杯﹣﹣﹣﹣﹣②；\n联立①②可解得：ρ＝1g/cm³，m量杯＝20g；\n由ρ＝可知，80cm³的液体质量：\n<img class=\"sol_formula\" src=\"media_sol/image11.png\" alt=\"image11.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">\nm′＝ρV′＝1g/cm³×80cm³＝80g，由以上计算可知，只有②④正确。\n故选：C。",
+          "rubric": [
+            {
+              "step": "概念辨析，选出唯一正确项",
+              "score": 2
+            }
+          ]
+        },
+        "_provenance": {
+          "paper": "P8158",
+          "number": 11,
+          "local_fig": true,
+          "img_src": {
+            "image6.png": "original_extracted"
+          },
+          "diff_level": 3,
+          "mapping_source": "dual_mapping",
+          "mapping_score": 1.0,
+          "_topic_mapping": {
+            "status": "matched",
+            "match_type": "one_to_one",
+            "orig_topic_ids": [
+              "C_028"
+            ],
+            "remapped_topic_ids": [
+              "C_028"
+            ],
+            "remapped_topic_names": [
+              "探究同种物质质量"
+            ],
+            "reason": "命中规则: C_028(标准概念直通)",
+            "malformed": false,
+            "malformed_detail": "",
+            "ai_fallback": false,
+            "source_chapter_constrained": false,
+            "remapped_at": "2026-12-11 23:38:43",
+            "source_chapter_aligned": false,
+            "source_chapter_ambiguous": true,
+            "textbook_node_id": "T_SEC_07_02",
+            "chapter_path": "第六章 质量与密度 / 第2节 密度"
+          },
+          "source_chapter": {
+            "raw": "第六章《质量与密度》真题训练（原卷版）",
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "atree_aligned": false
+          }
+        },
+        "_sampling_info": {
+          "is_sampled": true,
+          "sample_rate": 1.0,
+          "original_index": 58,
+          "sampled_at": "2026-12-12 00:12:34"
+        }
+      },
+      "recorded_at": "2026-12-12 00:13:02"
+    },
+    {
+      "case_id": "CASE_FP_READABILITY_6F501A7CDA_1797005587",
+      "fingerprint": "FP_READABILITY_6F501A7CDA",
+      "defect": {
+        "dimension": "READABILITY",
+        "severity": "BLOCKER",
+        "target_field": "content.stem",
+        "evidence": "题干要求「如甲、乙所示是两种声音的波形图，从图形可知：图____是噪声的波形」，但题干未挂任何图，波形图仅作为解析插图（media_sol/image15.png）存在，学生端无图可判。",
+        "root_cause": "MISSING_TABLE_OR_DIAGRAM",
+        "suggested_fix": "review_flags=['MISSING_TABLE_OR_DIAGRAM']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题"
+      },
+      "question_snapshot": {
+        "question_id": "Q_PHY8_E08D3133A5",
+        "subject": "物理",
+        "grade": "八年级",
+        "domain": "物理学科基础",
+        "chapter_path": "第九章 从原子到星系 / 9.2 地球 太阳系 - 月球 太阳",
+        "textbook_node_id": "T_SEC_166_02",
+        "topic_ids": [
+          "C_DE590E745"
+        ],
+        "topic_names": [
+          "地球 太阳系：月球 太阳"
+        ],
+        "q_type": "fill_blank",
+        "difficulty": "中",
+        "ai_quality_score": 95.0,
+        "content": {
+          "stem": "利用声呐系统可测量海水的深度，但不能测量地球和月球之间的距离，这是因为______________；如甲、乙所示是两种声音的波形图，从图形可知：图______是噪声的波形。",
+          "options": [],
+          "svg_diagram": "",
+          "source_chapter": {
+            "schema": "source_chapter/v1",
+            "raw": "人教版 八年级物理上册 第2章 《声现象》",
+            "volume": "八年级上册",
+            "unit_no": "2",
+            "unit_label": "第2章",
+            "unit_title": "《声现象》",
+            "section_no": "",
+            "section_label": "",
+            "section_title": "",
+            "lesson_title": "声现象",
+            "is_comprehensive": false,
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "resolved": null,
+            "atree_query": "第2章 《声现象》",
+            "source_filename": "2.4噪声的危害和控制（同步练习）（原卷版）.docx"
+          }
+        },
+        "solution": {
+          "answer": "声音不能在真空中传播；乙",
+          "explanation": "<img class=\"sol_fig\" src=\"media_sol/image15.png\" alt=\"image15.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n【解析】解：超声波的传播需要介质，因为地球到月亮之间是真空，所以超声波不能传播，不能用超声波测量地月距离；\n从图形上可以看出，甲声音中的振动都是规则的振动，故是乐音；乙声音是无规则振动，故是噪声；\n故答案为：声音不能在真空中传播；乙。",
+          "rubric": [
+            {
+              "step": "每空关键词填写正确",
+              "score": 1
+            }
+          ]
+        },
+        "_provenance": {
+          "paper": "P8242",
+          "number": 21,
+          "local_fig": false,
+          "img_src": {},
+          "diff_level": 3,
+          "mapping_source": "dual_mapping",
+          "mapping_score": 1.0,
+          "_topic_mapping": {
+            "status": "matched",
+            "match_type": "one_to_one",
+            "orig_topic_ids": [
+              "C_DE590E745"
+            ],
+            "remapped_topic_ids": [
+              "C_DE590E745"
+            ],
+            "remapped_topic_names": [
+              "地球 太阳系：月球 太阳"
+            ],
+            "reason": "命中规则: C_DE590E745(标准概念直通)",
+            "malformed": false,
+            "malformed_detail": "",
+            "ai_fallback": false,
+            "source_chapter_constrained": false,
+            "remapped_at": "2026-12-11 23:39:36",
+            "source_chapter_aligned": false,
+            "source_chapter_ambiguous": true,
+            "textbook_node_id": "T_SEC_166_02",
+            "chapter_path": "第九章 从原子到星系 / 9.2 地球 太阳系 - 月球 太阳"
+          },
+          "source_chapter": {
+            "raw": "人教版 八年级物理上册 第2章 《声现象》",
+            "origin": "paper_header",
+            "confidence": 0.9,
+            "atree_aligned": false
+          }
+        },
+        "_sampling_info": {
+          "is_sampled": true,
+          "sample_rate": 1.0,
+          "original_index": 82,
+          "sampled_at": "2026-12-12 00:12:34"
+        }
+      },
+      "recorded_at": "2026-12-12 00:13:07"
     }
   ],
   "clusters": {
@@ -319174,6 +319615,18 @@
     ],
     "FP_READABILITY_E30871BE85": [
       "CASE_FP_READABILITY_E30871BE85_1796928903"
+    ],
+    "FP_READABILITY_6B190E0028": [
+      "CASE_FP_READABILITY_6B190E0028_1797005562"
+    ],
+    "FP_READABILITY_A70D9CF9B3": [
+      "CASE_FP_READABILITY_A70D9CF9B3_1797005577"
+    ],
+    "FP_READABILITY_D4B7C90165": [
+      "CASE_FP_READABILITY_D4B7C90165_1797005582"
+    ],
+    "FP_READABILITY_6F501A7CDA": [
+      "CASE_FP_READABILITY_6F501A7CDA_1797005587"
     ]
   },
   "merged_20261108": "2026-11-08 16:36:59"

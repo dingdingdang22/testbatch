@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "updated_at": "2026-12-11 02:55:03",
+  "updated_at": "2026-12-12 00:13:06",
   "source_of_truth": "skill references（生产期装配读取侧）",
   "merged_20261108": "合并 D:/zy/test/references 的 15 条抽检自愈规则，消除双库分叉",
   "rules": [
@@ -48662,6 +48662,78 @@
       "activation_count": 1,
       "created_at": "2026-12-11 02:55:03",
       "last_seen_at": "2026-12-11 02:55:03"
+    },
+    {
+      "fingerprint": "FP_READABILITY_6B190E0028",
+      "subject": "物理",
+      "q_type": "fill_blank",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 STEM_LEAK+ANSWER_INCOMPLETE 缺陷：review_flags=['OPTIONS_IN_STEM_LEAK']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干第一空直接印着答案「___钢管___」（源卷填空位未清空），且 answer 只到「钢管；」，第二空（钢管中声速表达式 v₁）答案缺失，与解析最后给出的表达式不对应，学生无法核对。",
+      "corrected_snippet": "遵从标准：review_flags=['OPTIONS_IN_STEM_LEAK']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：STEM_LEAK+ANSWER_INCOMPLETE。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "fill_blank",
+        "stem_leak+answer_incomplete"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 00:12:41",
+      "last_seen_at": "2026-12-12 00:12:41"
+    },
+    {
+      "fingerprint": "FP_READABILITY_A70D9CF9B3",
+      "subject": "物理",
+      "q_type": "single_choice",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 OPTIONS_EMPTY 缺陷：review_flags=['OPTIONS_EMPTY']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "四个选项正文全为空（仅存 A．/B．/C．/D．），四张候选光路图全部堆在题干末尾，选项与图无唯一对应关系，选择题不可作答。",
+      "corrected_snippet": "遵从标准：review_flags=['OPTIONS_EMPTY']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：OPTIONS_EMPTY。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "single_choice",
+        "options_empty"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 00:12:57",
+      "last_seen_at": "2026-12-12 00:12:57"
+    },
+    {
+      "fingerprint": "FP_READABILITY_D4B7C90165",
+      "subject": "物理",
+      "q_type": "experiment_essay",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 Q_TYPE_MISCLASSIFIED 缺陷：review_flags=['OPTIONS_LOST']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干带答题括号（　　）且原卷有 A．只有①③正确 / B．只有①④正确 / C．只有②④正确 / D．只有②③正确 四个选项，本题被标为 experiment_essay 且 options 未提取，学生端无选项可选。",
+      "corrected_snippet": "遵从标准：review_flags=['OPTIONS_LOST']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：Q_TYPE_MISCLASSIFIED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "experiment_essay",
+        "q_type_misclassified"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 00:13:01",
+      "last_seen_at": "2026-12-12 00:13:01"
+    },
+    {
+      "fingerprint": "FP_READABILITY_6F501A7CDA",
+      "subject": "物理",
+      "q_type": "fill_blank",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 MISSING_TABLE_OR_DIAGRAM 缺陷：review_flags=['MISSING_TABLE_OR_DIAGRAM']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干要求「如甲、乙所示是两种声音的波形图，从图形可知：图____是噪声的波形」，但题干未挂任何图，波形图仅作为解析插图（media_sol/image15.png）存在，学生端无图可判。",
+      "corrected_snippet": "遵从标准：review_flags=['MISSING_TABLE_OR_DIAGRAM']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：MISSING_TABLE_OR_DIAGRAM。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "fill_blank",
+        "missing_table_or_diagram"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 00:13:06",
+      "last_seen_at": "2026-12-12 00:13:06"
     }
   ],
   "dedup_20261108": "按 (bad_snippet, category) 合并同缺陷重复规则；dry-run 轮次写入的重复项被收敛，来源无法确证的独立规则予以保留并在验收报告标注"
