@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "evaluated_at": "2026-11-08 17:23:51",
+  "elapsed_ms": 580625.94,
+  "verdict": "REJECTED_ROLLBACK",
+  "checks": {
+    "regression_suite": {
+      "passed": true,
+      "pass_rate_percent": 100.0,
+      "details": [
+        {
+          "id": "GOLD_PHY_001",
+          "subject": "物理",
+          "passed": true,
+          "score": 100.0,
+          "defects_count": 0,
+          "verdict": "PASS"
+        },
+        {
+          "id": "GOLD_CHEM_002",
+          "subject": "化学",
+          "passed": true,
+          "score": 100.0,
+          "defects_count": 0,
+          "verdict": "PASS"
+        },
+        {
+          "id": "GOLD_MATH_003",
+          "subject": "数学",
+          "passed": true,
+          "score": 100.0,
+          "defects_count": 0,
+          "verdict": "PASS"
+        },
+        {
+          "id": "GOLD_ENG_004",
+          "subject": "英语",
+          "passed": true,
+          "score": 100.0,
+          "defects_count": 0,
+          "verdict": "PASS"
+        }
+      ]
+    },
+    "mutation_anti_false_green": {
+      "passed": false,
+      "capture_rate_percent": 66.66666666666666,
+      "details": [
+        {
+          "mutation_name": "MUTATION_SCORE_RESIDUAL",
+          "expected_dimension": "TIER1_FORMAT",
+          "caught": true,
+          "verdict": "FAIL",
+          "detected_dimensions": [
+            "TIER1_FORMAT"
+          ]
+        },
+        {
+          "mutation_name": "MUTATION_NEGATION_INVERSION",
+          "expected_dimension": "C2_SelfConsistency",
+          "caught": false,
+          "verdict": "WARN",
+          "detected_dimensions": [
+            "C1_Truthfulness"
+          ]
+        },
+        {
+          "mutation_name": "MUTATION_UNCLOSED_MATH_LATEX",
+          "expected_dimension": "C8_LatexConsistency",
+          "caught": true,
+          "verdict": "FAIL",
+          "detected_dimensions": [
+            "C8_LatexConsistency"
+          ]
+        }
+      ]
+    },
+    "h3_ab_relative_gain": {
+      "passed": false,
+      "gain_percent": -19.1,
+      "meta": {
+        "group_a_scores": [
+          96.0,
+          0.0,
+          96.0,
+          96.0,
+          0.0
+        ],
+        "group_b_scores": [
+          74.0,
+          74.0,
+          74.0,
+          60.0,
+          74.0
+        ],
+        "group_a_mean": 57.6,
+        "group_b_mean": 71.2,
+        "relative_gain_percent": -19.1,
+        "gain_standard_met": false
+      }
+    }
+  }
+}

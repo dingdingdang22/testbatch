@@ -1,0 +1,261 @@
+{
+  "batch": "20261125R",
+  "created_at": "2026-11-25T13:20:55",
+  "updated_at": "2026-11-25T14:00:10",
+  "deadline": "2026-11-25R 09:00",
+  "stages": {
+    "物理": {
+      "status": "DONE",
+      "pids": [
+        "PEX011",
+        "PEX012",
+        "PEX015",
+        "PEX016",
+        "PEX208"
+      ],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "PEX011_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX011] 发现水印图片 (media: 2, media_sol: 2): {'image3.png', 'image5.png'} | [PEX011] 自动清洗第三方广告水印图片 2 张: {'image3.png', 'image5.png'} | PEX011 tokens= 75 orig_imgs= 21 sol_imgs= 21 sol_lines= 136",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX011_build_papers.log"
+        },
+        {
+          "name": "PEX011_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX011 questions= 12 -> D:\\zy\\project\\testbatch\\work_phys9_scan\\papers\\PEX011\\PEX011.html",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX011_make_html.log"
+        },
+        {
+          "name": "PEX011_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX011/3F497F#L5 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（4 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX011_make_jsonl.log"
+        },
+        {
+          "name": "PEX011_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=9 removed=3 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX011_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX012_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX012] 发现水印图片 (media: 1, media_sol: 1): {'image3.png'} | [PEX012] 自动清洗第三方广告水印图片 1 张: {'image3.png'} | PEX012 tokens= 48 orig_imgs= 16 sol_imgs= 35 sol_lines= 120",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX012_build_papers.log"
+        },
+        {
+          "name": "PEX012_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX012 questions= 14 -> D:\\zy\\project\\testbatch\\work_phys9_scan\\papers\\PEX012\\PEX012.html",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX012_make_html.log"
+        },
+        {
+          "name": "PEX012_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX012/B2FC82#L12 → 题干含显式看图提法 '电路图' 但无任何配图（非自画作图题，判为丢图） | ❌ 质检未通过（3 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX012_make_jsonl.log"
+        },
+        {
+          "name": "PEX012_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=11 removed=3 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX012_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX015_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX015] 发现水印图片 (media: 1, media_sol: 1): {'image5.png'} | [PEX015] 自动清洗第三方广告水印图片 1 张: {'image5.png'} | PEX015 tokens= 150 orig_imgs= 27 sol_imgs= 32 sol_lines= 196",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX015_build_papers.log"
+        },
+        {
+          "name": "PEX015_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX015 questions= 13 -> D:\\zy\\project\\testbatch\\work_phys9_scan\\papers\\PEX015\\PEX015.html",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX015_make_html.log"
+        },
+        {
+          "name": "PEX015_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX015/09411B#L1 → 答案为空或占位语 '见解析' | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX015_make_jsonl.log"
+        },
+        {
+          "name": "PEX015_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=12 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 2.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX015_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX016_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX016] 发现水印图片 (media: 0, media_sol: 11): {'image66.wmf', 'image67.wmf', 'image71.wmf', 'image58.wmf', 'image32.wmf', 'image38.wmf', 'image46.wmf', 'image64.wmf', 'image39.wmf', 'image65.wmf', 'image34.wmf'} | [PEX016] 自动清洗第三方广告水印图片 11 张: {'image66.wmf', 'image67.wmf', 'image71.wmf', 'image58.wmf', 'image32.wmf', 'image38.wmf', 'image46.wmf', 'image64.wmf', 'image39.wmf', 'image65.wmf', 'image34.",
+          "blocked": false,
+          "secs": 2.8,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX016_build_papers.log"
+        },
+        {
+          "name": "PEX016_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX016 questions= 17 -> D:\\zy\\project\\testbatch\\work_phys9_scan\\papers\\PEX016\\PEX016.html",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX016_make_html.log"
+        },
+        {
+          "name": "PEX016_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX016/CF6D0F#L6 → 答案字段为题干回灌（分号重排型）：'（1）在第7 min时，温控开关处于________状态．加热电阻R₁的电阻为_' | ❌ 质检未通过（4 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.1,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX016_make_jsonl.log"
+        },
+        {
+          "name": "PEX016_quarantine",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=13 removed=4 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX016_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX208_build_papers",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX208] 发现水印图片 (media: 1, media_sol: 1): {'image7.png', 'image10.png'} | [PEX208] 自动清洗第三方广告水印图片 2 张: {'image7.png', 'image10.png'} | PEX208 tokens= 41 orig_imgs= 6 sol_imgs= 12 sol_lines= 90",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX208_build_papers.log"
+        },
+        {
+          "name": "PEX208_make_html",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX208 questions= 5 -> D:\\zy\\project\\testbatch\\work_phys9_scan\\papers\\PEX208\\PEX208.html",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX208_make_html.log"
+        },
+        {
+          "name": "PEX208_make_jsonl",
+          "cwd": "D:\\zy\\project\\testbatch\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX208] ✅ PASS  rows=5 | ✅ 质检全通过，允许入库 Turso / R2 | Sync complete: 281 completed items marked in todo_data.json and 物理9年级_题库生成任务清单.md",
+          "blocked": false,
+          "secs": 3.3,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__PEX208_make_jsonl.log"
+        },
+        {
+          "name": "qc",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "闭环: 题目 Q_PHY9_23C09F6127 查出硬伤(FAIL)，已注入 0 条负样本规则并启动全库排查（台账 D:\\zy\\project\\testbatch\\_tmp_qc_guard\\closed_loop_C09F6 | 报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\物理\\latest.json | 总判定: PASS | 耗时 349.2s",
+          "blocked": false,
+          "secs": 349.4,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__qc.log"
+        },
+        {
+          "name": "collect",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "🎉 归集结果: 成功 5/5 套试卷 | 累计归集试题: 32 题 | 配图: 104 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\物理 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 物理 --execute",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__collect.log"
+        },
+        {
+          "name": "push",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "- 试卷 PEX016 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\物理\\papers\\PEX016 | - 试卷 PEX208 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\物理\\papers\\PEX208 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261125_135946.log",
+          "blocked": false,
+          "secs": 16.7,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__push.log"
+        },
+        {
+          "name": "gate",
+          "cwd": "D:\\zy\\project\\testbatch",
+          "rc": 0,
+          "ok": true,
+          "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 物理 AI 全量质检闸门: ✅ 物理 100% AI质检 PASS：50/50 题 | PASS 30 WARN 2 FIXED 19 QUAR 18 FAIL 0 | 闸门 0 | 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）",
+          "blocked": false,
+          "secs": 24.0,
+          "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261125R\\物理__gate.log"
+        }
+      ],
+      "started_at": "2026-11-25T13:53:06",
+      "target_papers": 5,
+      "partial": false,
+      "note": "self-contained: generate→qc→collect→push→gate（无跨段依赖）",
+      "finished_at": "2026-11-25T14:00:10",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261125R_物理_preview.html"
+    }
+  }
+}

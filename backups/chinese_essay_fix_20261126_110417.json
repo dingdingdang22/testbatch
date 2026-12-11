@@ -1,0 +1,115 @@
+{
+  "timestamp": "20261126_110417",
+  "changes": [
+    {
+      "id": "smartedu:efeb9845-2f25-485a-bf23-de3e7adb4b6d",
+      "grade": "九年级",
+      "old_q_type": "essay",
+      "new_q_type": "short_answer",
+      "old_domain": "基础积累与运用",
+      "new_domain": "基础积累与运用",
+      "reason": "选择问句缺可拆选项安全归简答",
+      "stem_preview": "下列句子中加点词语有通假字的一项是（ ） A滕子京谪守巴陵郡 B朝晖夕阴，气象万千 C属予作文以记之 D宠辱偕忘"
+    },
+    {
+      "id": "smartedu:a6fa9172-584d-4424-9c2c-a5e830415700",
+      "grade": "九年级",
+      "old_q_type": "essay",
+      "new_q_type": "reading_comprehension",
+      "old_domain": "基础积累与运用",
+      "new_domain": "现代文阅读",
+      "reason": "阅读问答归reading_comprehension",
+      "stem_preview": "阅读《祖国啊，我亲爱的祖国》节选，回答相关问题。 我是你的十亿分之一， 是你九百六十万平方的总和； 你以伤痕累累的乳房 喂养了 迷惘的我、深思的我、沸腾的我； 那就从我的血肉之躯上"
+    },
+    {
+      "id": "smartedu:a1b26e5e-1d73-430d-af44-179ea005d0db",
+      "grade": "九年级",
+      "old_q_type": "essay",
+      "new_q_type": "short_answer",
+      "old_domain": "基础积累与运用",
+      "new_domain": "基础积累与运用",
+      "reason": "无明确大作文特征归简答",
+      "stem_preview": "结合书下注释，解释下列词语的含义 余（ ）伤病 二十馀（ ）日 虑不得（ ）脱 得（ ）诗三首留衣底 旋（ ）围解 旧部（ ）"
+    },
+    {
+      "id": "smartedu:02f550db-8464-4352-a449-4cfb08e5a066",
+      "grade": "九年级",
+      "old_q_type": "essay",
+      "new_q_type": "reading_comprehension",
+      "old_domain": "第一单元 活动·探究 > 任务一 学习鉴赏：4 乡愁",
+      "new_domain": "第一单元 活动·探究 > 任务一 学习鉴赏：4 乡愁",
+      "reason": "阅读问答保留原阅读域",
+      "stem_preview": "3.阅读《乡愁》全诗，回答相关问题 乡愁 余光中 小时候 乡愁是一枚小小的邮票 我在这头 母亲在那头 长大后 乡愁是一张窄窄的船票 我在这头 新娘在那头 后来啊 乡愁是一方矮矮的坟"
+    },
+    {
+      "id": "smartedu:616d7604-eff4-4a4e-b57a-0d5a47b14fc0",
+      "grade": "七年级",
+      "old_q_type": "essay",
+      "new_q_type": "short_answer",
+      "old_domain": "第六单元 > 阅读：小圣施威降大圣",
+      "new_domain": "基础积累与运用",
+      "reason": "选择问句缺可拆选项安全归简答",
+      "stem_preview": "下列各组词语中加点字注音全对的一项是（ ） A掣棒（zhì） 吆喝（yāo） 金箍棒（gū） B钉住（dìng） 寻觅（mì） 淬入水内（cuì） C鲂鱼（fáng） 花鸨（bǎo"
+    },
+    {
+      "id": "smartedu:4f56927c-7fba-4b53-a261-a42bd05984e3",
+      "grade": "七年级",
+      "old_q_type": "essay",
+      "new_q_type": "short_answer",
+      "old_domain": "智慧平台题库",
+      "new_domain": "基础积累与运用",
+      "reason": "无明确大作文特征归简答",
+      "stem_preview": "结合书下注释，根据所给的意思写出相应的词语 长满蓼草的小洲： 1 弄玄虚，耍花招：2 挥动，摇晃：3"
+    }
+  ],
+  "original_rows": [
+    {
+      "id": "smartedu:efeb9845-2f25-485a-bf23-de3e7adb4b6d",
+      "subject": "语文",
+      "grade": "九年级",
+      "domain": "基础积累与运用",
+      "q_type": "essay",
+      "content": "{\"stem\": \"下列句子中加点词语有通假字的一项是（   ）\\nA滕子京谪守巴陵郡\\nB朝晖夕阴，气象万千\\nC属予作文以记之\\nD宠辱偕忘\", \"options\": [], \"svg_diagram\": \"\", \"stem_html\": \"<div><p style=\\\"text-align: justify;\\\"><span>下列句子中加点词语有通假字的一项是（ &nbsp; &nbsp;）</span></p><p style=\\\"text-align: justify;\\\"><span>A滕子京</span><span class=\\\"dot\\\">谪守</span><span>巴陵郡</span></p><p style=\\\"text-align: justify;\\\"><span>B朝</span><span class=\\\"dot\\\">晖</span><span>夕阴，气象万千</span></p><p style=\\\"text-align: justify;\\\"><span>C</span><span class=\\\"dot\\\">属</span><span>予作文以记之</span></p><p style=\\\"text-align: justify;\\\"><span>D宠辱</span><span class=\\\"dot\\\">偕</span><span>忘</span></p></div>\", \"images\": [], \"images_dropped\": [], \"raw_smartedu_marks\": [\"综合考点\"], \"source\": \"smartedu\", \"source_url\": \"https://basic.smartedu.cn/myPaper?_maf_show_navigationbar=false&mode=2&subject=chi&tagIds=e7bbce2c-0590-11ed-9c79-92fc3b3249d5&tagIds=6a749654-0772-11ed-ac74-092ab92074e6&tagIds=44bee8bc-54e6-11ed-9c34-850ba61fa9f4&tagIds=44bec0c6-54e6-11ed-9c34-850ba61fa9f4&tagIds=ff8080814371757b014390f883db0453&tagIds=5136342960\", \"alignment_meta\": {\"status\": \"aligned\", \"source\": \"ai_semantic_map\", \"confidence\": 0.8, \"matchedSectionId\": \"T_SEC_15_01\", \"matchedSectionTitle\": \"阅读：《岳阳楼记》中的景之异\", \"matchedConceptIds\": [\"C_035\"], \"matchedConceptNames\": [\"游记散文景物描写\"], \"evidence\": \"题干选项均出自《岳阳楼记》，考查文言通假字\"}}"
+    },
+    {
+      "id": "smartedu:a6fa9172-584d-4424-9c2c-a5e830415700",
+      "subject": "语文",
+      "grade": "九年级",
+      "domain": "基础积累与运用",
+      "q_type": "essay",
+      "content": "{\"stem\":\"阅读《祖国啊，我亲爱的祖国》节选，回答相关问题。\\n我是你的十亿分之一，\\n是你九百六十万平方的总和；\\n你以伤痕累累的乳房\\n喂养了\\n迷惘的我、深思的我、沸腾的我；\\n那就从我的血肉之躯上\\n去取得\\n你的富饶、你的荣光、你的自由；\\n——祖国啊，\\n我亲爱的祖国！\",\"options\":[],\"svg_diagram\":\"\",\"stem_html\":\"<div><p style=\\\"text-align: justify;\\\"><span>阅读《祖国啊，我亲爱的祖国》节选，回答相关问题。</span></p><p style=\\\"text-align: justify;\\\"><span>&#160;&#160; &#160; &#160; &#160;我是你的十亿分之一，</span></p><p style=\\\"text-align: justify;\\\"><span>是你九百六十万平方的总和；</span></p><p style=\\\"text-align: justify;\\\"><span>你以伤痕累累的乳房</span></p><p style=\\\"text-align: justify;\\\"><span>喂养了</span></p><p style=\\\"text-align: justify;\\\"><span>迷惘的我、深思的我、沸腾的我；</span></p><p style=\\\"text-align: justify;\\\"><span>那就从我的血肉之躯上</span></p><p style=\\\"text-align: justify;\\\"><span>去取得</span></p><p style=\\\"text-align: justify;\\\"><span>你的富饶、你的荣光、你的自由；</span></p><p style=\\\"text-align: justify;\\\"><span>&mdash;&mdash;祖国啊，</span></p><p style=\\\"text-align: justify;\\\"><span>我亲爱的祖国！</span></p></div>\",\"images\":[],\"images_dropped\":[],\"raw_smartedu_marks\":[\"综合考点\"],\"alignment_meta\":{\"status\":\"fallback\",\"source\":\"fallback\",\"confidence\":0.3},\"source\":\"smartedu\",\"source_url\":\"https://basic.smartedu.cn/myPaper?mode=2\"}"
+    },
+    {
+      "id": "smartedu:a1b26e5e-1d73-430d-af44-179ea005d0db",
+      "subject": "语文",
+      "grade": "九年级",
+      "domain": "基础积累与运用",
+      "q_type": "essay",
+      "content": "{\"stem\": \"结合书下注释，解释下列词语的含义\\n余（   ）伤病 二十馀（   ）日 \\n虑不得（   ）脱 得（   ）诗三首留衣底\\n旋（   ）围解 旧部（   ）\", \"options\": [], \"svg_diagram\": \"\", \"stem_html\": \"<div>\\n<p style=\\\"text-align: justify;\\\"><span>结合书下注释，解释下列词语的含义</span></p>\\n\\n<p style=\\\"text-align: justify;\\\"><span>余（ &nbsp; &nbsp;）伤病&nbsp; &nbsp; &nbsp; &nbsp; 二十馀（ &nbsp; &nbsp;）日 &nbsp; &nbsp;</span></p>\\n\\n<p style=\\\"text-align: justify;\\\"><span>虑不得（ &nbsp; &nbsp;）脱&nbsp; &nbsp; &nbsp;得（ &nbsp; &nbsp;）诗三首留衣底</span></p>\\n\\n<p style=\\\"text-align: justify;\\\"><span>旋（ &nbsp; &nbsp;）围解&nbsp; &nbsp; &nbsp; &nbsp; 旧部（ &nbsp; &nbsp;）</span></p>\\n</div>\\n\", \"images\": [], \"images_dropped\": [], \"raw_smartedu_marks\": [\"文言词语\"], \"alignment_meta\": {\"status\": \"fallback\", \"source\": \"fallback\", \"confidence\": 0.3}, \"source\": \"smartedu\", \"source_url\": \"https://basic.smartedu.cn/myPaper?mode=2\"}"
+    },
+    {
+      "id": "smartedu:02f550db-8464-4352-a449-4cfb08e5a066",
+      "subject": "语文",
+      "grade": "九年级",
+      "domain": "第一单元 活动·探究 > 任务一 学习鉴赏：4 乡愁",
+      "q_type": "essay",
+      "content": "{\"stem\":\"3.阅读《乡愁》全诗，回答相关问题\\n乡愁\\n余光中\\n小时候\\n乡愁是一枚小小的邮票\\n我在这头\\n母亲在那头\\n长大后\\n乡愁是一张窄窄的船票\\n我在这头\\n新娘在那头\\n后来啊\\n乡愁是一方矮矮的坟墓\\n我在外头\\n母亲在里头\\n而现在\\n乡愁是一湾浅浅的海峡\\n我在这头\\n大陆在那头\",\"options\":[],\"svg_diagram\":\"\",\"stem_html\":\"<p>3.阅读《乡愁》全诗，回答相关问题</p>\\n\\n<p>                                                                                             乡愁</p>\\n\\n<p align=\\\"center\\\">余光中</p>\\n\\n<p>                                                                                       小时候</p>\\n\\n<p>                                                                                       乡愁是一枚小小的邮票</p>\\n\\n<p>                                                                                       我在这头</p>\\n\\n<p>                                                                                       母亲在那头</p>\\n\\n<p> </p>\\n\\n<p>                                                                                        长大后</p>\\n\\n<p>                                                                                       乡愁是一张窄窄的船票</p>\\n\\n<p>                                                                                        我在这头</p>\\n\\n<p>                                                                                        新娘在那头</p>\\n\\n<p> </p>\\n\\n<p>                                                                                         后来啊</p>\\n\\n<p>                                                                                        乡愁是一方矮矮的坟墓</p>\\n\\n<p>                                                                                         我在外头</p>\\n\\n<p>                                                                                         母亲在里头</p>\\n\\n<p> </p>\\n\\n<p>                                                                                         而现在</p>\\n\\n<p>                                                                                        乡愁是一湾浅浅的海峡</p>\\n\\n<p>                                                                                         我在这头</p>\\n\\n<p>                                                                                         大陆在那头</p>\\n\",\"images\":[],\"images_dropped\":[],\"raw_smartedu_marks\":[\"综合考点\"],\"source\":\"smartedu\",\"source_url\":\"https://basic.smartedu.cn/myPaper?_maf_show_navigationbar=false&mode=2&subject=chi&tagIds=e7bbce2c-0590-11ed-9c79-92fc3b3249d5&tagIds=6a749654-0772-11ed-ac74-092ab92074e6&tagIds=44bee8bc-54e6-11ed-9c34-850ba61fa9f4&tagIds=44bec0c6-54e6-11ed-9c34-850ba61fa9f4&tagIds=ff8080814371757b014390f883db0453&tagIds=5136342960\",\"alignment_meta\":{\"status\":\"aligned\",\"source\":\"stem_lesson_scan\",\"confidence\":0.85,\"matchedSectionId\":\"T_SEC_39_04\",\"matchedSectionTitle\":\"任务一 学习鉴赏：4 乡愁\",\"matchedConceptIds\":[\"C_032\"],\"matchedConceptNames\":[\"写景抒情散文赏析\"]},\"rescue\":{\"lesson\":\"乡愁\",\"candidates\":2,\"ambiguous_edition\":true,\"picked_book\":\"新教材-初中语文统编版九年级上册\",\"section\":\"T_SEC_39_04\"}}"
+    },
+    {
+      "id": "smartedu:616d7604-eff4-4a4e-b57a-0d5a47b14fc0",
+      "subject": "语文",
+      "grade": "七年级",
+      "domain": "第六单元 > 阅读：小圣施威降大圣",
+      "q_type": "essay",
+      "content": "{\"stem\": \"下列各组词语中加点字注音全对的一项是（   ）\\nA掣棒（zhì） 吆喝（yāo） 金箍棒（gū） \\nB钉住（dìng） 寻觅（mì） 淬入水内（cuì） \\nC鲂鱼（fáng） 花鸨（bǎo） 幌一幌（huàng） \\nD高擎（qíng） 青鹞（yào） 大鹚老（zī）\", \"options\": [], \"svg_diagram\": \"\", \"stem_html\": \"<div>\\n<p style=\\\"margin-left: 0.19in;text-align: justify;\\\"><span>下列各组词语中加点字注音全对的一项是（　　）</span></p>\\n\\n<p class=\\\"_qti-title-text-indent\\\" style=\\\"text-align: left; text-indent: 30px;\\\"><span>A</span><span class=\\\"dot\\\">掣</span><span>棒（zhì） &nbsp; &nbsp;&nbsp;</span><span class=\\\"dot\\\">吆</span><span>喝（yāo） &nbsp; &nbsp; &nbsp;金</span><span class=\\\"dot\\\">箍</span><span>棒（gū）</span><span>&nbsp;&nbsp;</span></p>\\n\\n<p class=\\\"_qti-title-text-indent\\\" style=\\\"text-align: left; text-indent: 30px;\\\"><span>B</span><span class=\\\"dot\\\">钉</span><span>住（dìng） &nbsp; &nbsp;寻</span><span class=\\\"dot\\\">觅</span><span>（mì） &nbsp; &nbsp; &nbsp;&nbsp;</span><span class=\\\"dot\\\">淬</span><span>入水内（cuì）</span><span>&nbsp;&nbsp;</span></p>\\n\\n<p class=\\\"_qti-title-text-indent\\\" style=\\\"text-align: left; text-indent: 30px;\\\"><span>C</span><span class=\\\"dot\\\">鲂</span><span>鱼（fáng） &nbsp; &nbsp;花</span><span class=\\\"dot\\\">鸨</span><span>（bǎo） &nbsp; &nbsp; &nbsp;&nbsp;</span><span class=\\\"dot\\\">幌</span><span>一幌（huàng）</span><span>&nbsp;&nbsp;</span></p>\\n\\n<p class=\\\"_qti-title-text-indent\\\" style=\\\"text-align: justify; text-indent: 30px;\\\"><span>D高</span><span class=\\\"dot\\\">擎</span><span>（qíng） &nbsp; &nbsp;青</span><span class=\\\"dot\\\">鹞</span><span>（yào） &nbsp; &nbsp; &nbsp;大</span><span class=\\\"dot\\\">鹚</span><span>老（zī）</span></p>\\n</div>\\n\", \"images\": [], \"images_dropped\": [], \"raw_smartedu_marks\": [\"综合考点\"], \"source\": \"smartedu\", \"source_url\": \"https://basic.smartedu.cn/myPaper?_maf_show_navigationbar=false&mode=2&subject=mat&tagIds=e7bbce2c-0590-11ed-9c79-92fc3b3249d5&tagIds=ff8080814371757b01437c363a187b0a&tagIds=44bec0c6-54e6-11ed-9c34-850ba61fa9f4&tagIds=ff8080814371757b014390fcdce504bd&tagIds=5136342961\", \"alignment_meta\": {\"status\": \"aligned\", \"source\": \"ai_semantic_map\", \"confidence\": 0.95, \"matchedSectionId\": \"T_SEC_45_01\", \"matchedSectionTitle\": \"阅读：小圣施威降大圣\", \"matchedConceptIds\": [\"C_060\"], \"matchedConceptNames\": [\"童话寓言与神话幻想（安徒生《皇帝的新装》夸张讽刺、吴承恩《西游记》神魔斗法、袁珂《女娲造人》与中外寓言四则）\"], \"evidence\": \"题干词语“掣棒、金箍棒、青鹞”均出自《西游记》选段。\"}}"
+    },
+    {
+      "id": "smartedu:4f56927c-7fba-4b53-a261-a42bd05984e3",
+      "subject": "语文",
+      "grade": "七年级",
+      "domain": "智慧平台题库",
+      "q_type": "essay",
+      "content": "{\"stem\":\"结合书下注释，根据所给的意思写出相应的词语\\n长满蓼草的小洲： 1\\n弄玄虚，耍花招：2\\n挥动，摇晃：3\",\"options\":[],\"svg_diagram\":\"\",\"stem_html\":\"<div>\\n<p style=\\\"text-align: justify;\\\"><span>结合书下注释，根据所给的意思写出相应的词语</span></p>\\n\\n<p style=\\\"text-align: left;\\\"><span>长满蓼草的小洲：&nbsp; <u>1<span>​</span></u>​</span><span><span>​</span>​</span><span><span>​​</span>​</span></p>\\n\\n<p style=\\\"text-align: left;\\\"><span>弄玄虚，耍花招：<u>2</u></span></p>\\n\\n<p style=\\\"text-align: justify;\\\"><span>挥动，摇晃：<u>3</u></span></p>\\n</div>\\n\",\"images\":[],\"images_dropped\":[],\"raw_smartedu_marks\":[\"综合考点\"],\"source\":\"smartedu\",\"source_url\":\"https://basic.smartedu.cn/myPaper?_maf_show_navigationbar=false&mode=2&subject=mat&tagIds=e7bbce2c-0590-11ed-9c79-92fc3b3249d5&tagIds=ff8080814371757b01437c363a187b0a&tagIds=44bec0c6-54e6-11ed-9c34-850ba61fa9f4&tagIds=ff8080814371757b014390fcdce504bd&tagIds=5136342961\",\"alignment_meta\":{\"status\":\"fallback\",\"source\":\"fallback\",\"confidence\":0.3}}"
+    }
+  ]
+}

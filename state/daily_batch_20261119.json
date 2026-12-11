@@ -1,0 +1,575 @@
+{
+  "batch": "20261119",
+  "created_at": "2026-11-18T23:01:29",
+  "updated_at": "2026-11-18T23:05:54",
+  "deadline": "2026-11-19 09:00",
+  "stages": {
+    "物理": {
+      "status": "DONE",
+      "pids": [
+        "PEX090",
+        "PEX092",
+        "PEX082",
+        "PEX080",
+        "PEX111"
+      ],
+      "rejected": [
+        "PEX088",
+        "PEX274",
+        "PEX263",
+        "PEX273",
+        "PEX207",
+        "PEX015",
+        "PEX089",
+        "PEX083"
+      ],
+      "steps": [
+        {
+          "name": "replenish",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-11-18 23:01:30] [INFO   ] [语文7] ======== 开始执行试题源状态检查与自动补充 ======== | [2026-11-18 23:01:30] [INFO   ] [语文7] 当前待办状态: 总量=200 份, 已完成=0 份, 待处理=200 份 (触发阈值=0) | [2026-11-18 23:01:30] [INFO   ] [语文7] 待办队列充足（剩余待办 200 > 阈值 0），未耗尽，无需触发自动补充。",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__replenish.log"
+        },
+        {
+          "name": "PEX090_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX090] trimmed 6 media images (black border) | [PEX090] auto-converted 87 WMF/EMF images to PNG | PEX090 tokens= 337 orig_imgs= 46 sol_imgs= 51 sol_lines= 600",
+          "blocked": false,
+          "secs": 5.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX090_build_papers.log"
+        },
+        {
+          "name": "PEX090_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX090 questions= 83 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX090\\PEX090.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX090_make_html.log"
+        },
+        {
+          "name": "PEX090_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX090/3FA0B1#L3 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（44 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX090_make_jsonl.log"
+        },
+        {
+          "name": "PEX090_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=46 removed=37 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX090_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX088_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX088] trimmed 2 media images (black border) | [PEX088] auto-converted 14 WMF/EMF images to PNG | PEX088 tokens= 679 orig_imgs= 63 sol_imgs= 70 sol_lines= 1086",
+          "blocked": false,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX088_build_papers.log"
+        },
+        {
+          "name": "PEX088_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX088 questions= 16 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX088\\PEX088.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX088_make_html.log"
+        },
+        {
+          "name": "PEX088_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX088/8E178A#L7 → 小题编号出现跳跃中断（从 Q5 突变为 Q7，缺失题号 Q6），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（10 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX088_make_jsonl.log"
+        },
+        {
+          "name": "PEX088_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX088_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "PEX274_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX274] auto-converted 9 WMF/EMF images to PNG | PEX274 tokens= 366 orig_imgs= 21 sol_imgs= 21 sol_lines= 762",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX274_build_papers.log"
+        },
+        {
+          "name": "PEX274_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX274 questions= 0 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX274\\PEX274.html",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX274_make_html.log"
+        },
+        {
+          "name": "PEX274_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX274] ✅ PASS  rows=0 | ✅ 质检全通过，允许入库 Turso / R2 | Sync complete: 244 completed items marked in todo_data.json and 物理9年级_题库生成任务清单.md",
+          "blocked": false,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX274_make_jsonl.log"
+        },
+        {
+          "name": "PEX263_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX263] auto-converted 88 WMF/EMF images to PNG | PEX263 tokens= 197 orig_imgs= 26 sol_imgs= 44 sol_lines= 479",
+          "blocked": false,
+          "secs": 5.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX263_build_papers.log"
+        },
+        {
+          "name": "PEX263_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX263 questions= 0 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX263\\PEX263.html",
+          "blocked": false,
+          "secs": 0.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX263_make_html.log"
+        },
+        {
+          "name": "PEX263_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX263] ✅ PASS  rows=0 | ✅ 质检全通过，允许入库 Turso / R2 | Sync complete: 244 completed items marked in todo_data.json and 物理9年级_题库生成任务清单.md",
+          "blocked": false,
+          "secs": 2.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX263_make_jsonl.log"
+        },
+        {
+          "name": "PEX092_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX092] trimmed 2 media images (black border) | [PEX092] auto-converted 4 WMF/EMF images to PNG | PEX092 tokens= 541 orig_imgs= 55 sol_imgs= 58 sol_lines= 827",
+          "blocked": false,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX092_build_papers.log"
+        },
+        {
+          "name": "PEX092_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX092 questions= 41 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX092\\PEX092.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX092_make_html.log"
+        },
+        {
+          "name": "PEX092_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX092/ABC05A#L4 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（33 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX092_make_jsonl.log"
+        },
+        {
+          "name": "PEX092_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=18 removed=23 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX092_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX082_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX082] trimmed 11 media images (black border) | [PEX082] auto-converted 64 WMF/EMF images to PNG | PEX082 tokens= 282 orig_imgs= 58 sol_imgs= 70 sol_lines= 486",
+          "blocked": false,
+          "secs": 4.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX082_build_papers.log"
+        },
+        {
+          "name": "PEX082_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX082 questions= 43 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX082\\PEX082.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX082_make_html.log"
+        },
+        {
+          "name": "PEX082_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX082/70D953#L2 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（59 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX082_make_jsonl.log"
+        },
+        {
+          "name": "PEX082_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=14 removed=29 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX082_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX080_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX080] trimmed 2 media images (black border) | [PEX080] auto-converted 2 WMF/EMF images to PNG | PEX080 tokens= 333 orig_imgs= 91 sol_imgs= 96 sol_lines= 543",
+          "blocked": false,
+          "secs": 3.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX080_build_papers.log"
+        },
+        {
+          "name": "PEX080_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX080 questions= 22 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX080\\PEX080.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX080_make_html.log"
+        },
+        {
+          "name": "PEX080_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX080/0C2E5F#L2 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（15 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX080_make_jsonl.log"
+        },
+        {
+          "name": "PEX080_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=10 removed=12 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX080_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "PEX273_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX273] auto-converted 9 WMF/EMF images to PNG | PEX273 tokens= 288 orig_imgs= 21 sol_imgs= 21 sol_lines= 546",
+          "blocked": false,
+          "secs": 1.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX273_build_papers.log"
+        },
+        {
+          "name": "PEX273_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX273 questions= 0 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX273\\PEX273.html",
+          "blocked": false,
+          "secs": 0.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX273_make_html.log"
+        },
+        {
+          "name": "PEX273_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX273] ✅ PASS  rows=0 | ✅ 质检全通过，允许入库 Turso / R2 | Sync complete: 247 completed items marked in todo_data.json and 物理9年级_题库生成任务清单.md",
+          "blocked": false,
+          "secs": 2.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX273_make_jsonl.log"
+        },
+        {
+          "name": "PEX207_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX207 tokens= 90 orig_imgs= 24 sol_imgs= 27 sol_lines= 203",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX207_build_papers.log"
+        },
+        {
+          "name": "PEX207_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX207 questions= 22 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX207\\PEX207.html",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX207_make_html.log"
+        },
+        {
+          "name": "PEX207_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX207/D476F8#L5 → 小题编号出现跳跃中断（从 Q3 突变为 Q5，缺失题号 Q4），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX207_make_jsonl.log"
+        },
+        {
+          "name": "PEX207_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=仅命中卷级 G8/G9，无法靠逐题剔除修复",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX207_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "PEX015_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX015] trimmed 6 media images (black border) | PEX015 tokens= 153 orig_imgs= 27 sol_imgs= 32 sol_lines= 199",
+          "blocked": false,
+          "secs": 4.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX015_build_papers.log"
+        },
+        {
+          "name": "PEX015_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX015 questions= 0 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX015\\PEX015.html",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX015_make_html.log"
+        },
+        {
+          "name": "PEX015_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX015] ✅ PASS  rows=0 | ✅ 质检全通过，允许入库 Turso / R2 | Sync complete: 247 completed items marked in todo_data.json and 物理9年级_题库生成任务清单.md",
+          "blocked": false,
+          "secs": 2.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX015_make_jsonl.log"
+        },
+        {
+          "name": "PEX089_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX089] trimmed 10 media images (black border) | PEX089 tokens= 200 orig_imgs= 26 sol_imgs= 29 sol_lines= 464",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX089_build_papers.log"
+        },
+        {
+          "name": "PEX089_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX089 questions= 28 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX089\\PEX089.html",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX089_make_html.log"
+        },
+        {
+          "name": "PEX089_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX089/5D7909#L27 → 小题编号出现跳跃中断（从 Q25 突变为 Q27，缺失题号 Q26），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（12 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX089_make_jsonl.log"
+        },
+        {
+          "name": "PEX089_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX089_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "PEX083_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX083] trimmed 25 media images (black border) | PEX083 tokens= 234 orig_imgs= 30 sol_imgs= 99 sol_lines= 617",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX083_build_papers.log"
+        },
+        {
+          "name": "PEX083_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX083 questions= 23 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX083\\PEX083.html",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX083_make_html.log"
+        },
+        {
+          "name": "PEX083_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX083/6EE2D0#L19 → 小题编号出现跳跃中断（从 Q16 突变为 Q19，缺失题号 Q17），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（6 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX083_make_jsonl.log"
+        },
+        {
+          "name": "PEX083_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 2,
+          "ok": false,
+          "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX083_quarantine.log",
+          "rescued": false
+        },
+        {
+          "name": "PEX111_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX111] auto-converted 14 WMF/EMF images to PNG | PEX111 tokens= 242 orig_imgs= 31 sol_imgs= 36 sol_lines= 597",
+          "blocked": false,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX111_build_papers.log"
+        },
+        {
+          "name": "PEX111_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX111 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX111\\PEX111.html",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX111_make_html.log"
+        },
+        {
+          "name": "PEX111_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX111/0E1EBA#L29 → image46.png：浅灰水印带占比 12.3%（白底 86.9%，灰度众数 0.11，纹理 0.145，彩色 0.1%），高置信网站斜向水印（须先清洗再入库） | ❌ 质检未通过（5 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX111_make_jsonl.log"
+        },
+        {
+          "name": "PEX111_quarantine",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "QUARANTINE_OK kept=25 removed=4 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__PEX111_quarantine.log",
+          "rescued": true
+        },
+        {
+          "name": "qc",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "闭环: 题目 Q_PHY9_452D7B79D2 查出硬伤，已注入 5 条负样本规则并启动全库排查（台账 D:\\zy\\test\\_tmp_qc_guard\\closed_loop_2D7B79D2_20261118_230447 | 报告 -> D:\\zy\\test\\_tmp_qc_guard\\物理\\latest.json | 总判定: PASS | 耗时 92.0s",
+          "blocked": false,
+          "secs": 92.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__qc.log"
+        },
+        {
+          "name": "collect",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "🎉 归集结果: 成功 5/5 套试卷 | 累计归集试题: 105 题 | 配图: 225 张 | 所有待发布数据包已在: D:\\zy\\test2\\incoming\\物理 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 物理 --execute",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__collect.log"
+        },
+        {
+          "name": "push",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "- 试卷 PEX092 归档至: D:\\zy\\test2\\repository\\物理\\papers\\PEX092 | - 试卷 PEX111 归档至: D:\\zy\\test2\\repository\\物理\\papers\\PEX111 | 📄 审计日志已生成: D:\\zy\\test2\\logs\\deploy_20261118_230546.log",
+          "blocked": false,
+          "secs": 57.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__push.log"
+        },
+        {
+          "name": "gate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 物理 AI 抽检闸门: ✅ 物理 抽检 PASS：11 题 / PASS 3 WARN 0 FAIL 0 / 闸门 0 / 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）",
+          "blocked": false,
+          "secs": 7.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261119\\物理__gate.log"
+        }
+      ],
+      "started_at": "2026-11-18T23:01:29",
+      "target_papers": 5,
+      "partial": false,
+      "note": "self-contained: generate→qc→collect→push→gate（无跨段依赖）",
+      "finished_at": "2026-11-18T23:05:54",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261119_物理_preview.html"
+    }
+  }
+}

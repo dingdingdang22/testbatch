@@ -1,0 +1,1586 @@
+{
+ "batch": "20261127",
+ "created_at": "2026-11-27T01:01:49",
+ "updated_at": "2026-11-27T02:13:56",
+ "deadline": "2026-11-27 09:00",
+ "stages": {
+  "语文9": {
+   "status": "DONE",
+   "pids": [
+    "CH201",
+    "CH286",
+    "CH250",
+    "CH277",
+    "CH290"
+   ],
+   "rejected": [
+    "CH214",
+    "CH197",
+    "CH193"
+   ],
+   "steps": [
+    {
+     "name": "CH201_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "[CH201] ❌ Gate failed with 1 blockers: | · ('语文9年级_CH201.jsonl', 'G8', 'CH201/C6C256#L4 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格）') | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 4.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH201_generate.log"
+    },
+    {
+     "name": "CH201_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=7 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH201_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "CH214_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "· ('语文9年级_CH214.jsonl', 'G4.2', \"CH214/F203B0#L7 → 题干含显式看图提法 '下图' 但无任何配图（非自画作图题，判为丢图）\") | · ('语文9年级_CH214.jsonl', 'G8', 'CH214/C48AB1#L8 → 小题编号出现跳跃中断（从 Q4 突变为 Q8，缺失题号 Q5），判定为源卷漏排题号导致题目被吞并粘连') | ❌ 质检未通过（2 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 5.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH214_generate.log"
+    },
+    {
+     "name": "CH214_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH214_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH197_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "[CH197] ❌ Gate failed with 1 blockers: | · ('语文9年级_CH197.jsonl', 'G8', 'CH197/9105A8#L9 → 小题编号出现跳跃中断（从 Q6 突变为 Q9，缺失题号 Q7），判定为源卷漏排题号导致题目被吞并粘连') | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 3.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH197_generate.log"
+    },
+    {
+     "name": "CH197_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH197_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH286_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH286] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn9_scan\\papers\\CH286 | [CH286] Wrote 10 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH286.jsonl | [CH286] ✅ Gate 100% PASS (total=10)",
+     "blocked": false,
+     "secs": 4.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH286_generate.log"
+    },
+    {
+     "name": "CH193_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 1,
+     "ok": false,
+     "tail": "File \"C:\\Users\\zy\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\zipfile\\__init__.py\", line 1572, in _RealGetContents | raise BadZipFile(\"File is not a zip file\") | zipfile.BadZipFile: File is not a zip file",
+     "blocked": false,
+     "secs": 2.2,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH193_generate.log"
+    },
+    {
+     "name": "CH250_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "[CH250] ❌ Gate failed with 1 blockers: | · ('语文9年级_CH250.jsonl', 'G3', \"CH250/136633#L9 → 知识点 ID 命名异常 'unmapped_no_match'\") | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 4.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH250_generate.log"
+    },
+    {
+     "name": "CH250_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=8 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH250_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "CH277_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH277] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn9_scan\\papers\\CH277 | [CH277] Wrote 12 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH277.jsonl | [CH277] ✅ Gate 100% PASS (total=12)",
+     "blocked": false,
+     "secs": 4.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH277_generate.log"
+    },
+    {
+     "name": "CH290_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH290] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn9_scan\\papers\\CH290 | [CH290] Wrote 14 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH290.jsonl | [CH290] ✅ Gate 100% PASS (total=14)",
+     "blocked": false,
+     "secs": 5.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__CH290_generate.log"
+    },
+    {
+     "name": "qc_export",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 10,
+     "ok": false,
+     "tail": "QC_VERDICTS_FILE=D:\\zy\\project\\scheduled-outputs\\question-bank\\qc_session\\20261127_语文9\\verdicts.json | QC_CHUNKS=4 (51 题待当前会话 Agent 评审) | 待评审包已就绪（退出码 10），请当前 Automation 会话 Agent 评审后执行 --mode agent-apply。",
+     "blocked": false,
+     "secs": 1.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__qc_export.log"
+    },
+    {
+     "name": "qc_apply",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文9\\latest.json | 总判定: PASS | 耗时 6.7s | 语文聚合报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文\\latest.json",
+     "blocked": false,
+     "secs": 6.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__qc_apply.log"
+    },
+    {
+     "name": "collect",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "🎉 归集结果: 成功 5/5 套试卷 | 累计归集试题: 49 题 | 配图: 1 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\语文 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 语文 --execute",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__collect.log"
+    },
+    {
+     "name": "push",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "- 试卷 CH286 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH286 | - 试卷 CH290 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH290 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261127_012807.log",
+     "blocked": false,
+     "secs": 6.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__push.log"
+    },
+    {
+     "name": "gate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "✅ 水印抽测全绿：8 张 CDN 配图无浅灰水印 | [8/8] 语文 AI 全量质检闸门: ✅ 语文 100% AI质检 PASS：51/51 题 | PASS 48 WARN 1 FIXED 3 QUAR 2 FAIL 0 | 闸门 0 | 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）",
+     "blocked": false,
+     "secs": 9.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文9__gate.log"
+    }
+   ],
+   "started_at": "2026-11-27T01:26:04",
+   "target_papers": 5,
+   "partial": false,
+   "updated_at": "2026-11-27T01:26:41",
+   "note": "self-contained: generate→qc→collect→push→gate（无跨段依赖）",
+   "finished_at": "2026-11-27T01:28:17",
+   "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261127_语文9_preview.html"
+  },
+  "语文8": {
+   "status": "DONE",
+   "pids": [
+    "CH053",
+    "CH160",
+    "CH172",
+    "CH159",
+    "CH170"
+   ],
+   "rejected": [
+    "CH062",
+    "CH048",
+    "CH055",
+    "CH102"
+   ],
+   "steps": [
+    {
+     "name": "CH062_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "· ('语文8年级_CH062.jsonl', 'G4.2', \"CH062/DD5261#L2 → 题干含显式看图提法 '如图' 但无任何配图（非自画作图题，判为丢图）\") | · ('语文8年级_CH062.jsonl', 'G8', 'CH062/1C99C6#L14 → 小题编号出现跳跃中断（从 Q12 突变为 Q14，缺失题号 Q13），判定为源卷漏排题号导致题目被吞并粘连') | ❌ 质检未通过（2 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 5.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH062_generate.log"
+    },
+    {
+     "name": "CH062_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH062_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH048_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "[CH048] ❌ Gate failed with 1 blockers: | · ('语文8年级_CH048.jsonl', 'G8', 'CH048/F1FB16#L6 → 小题编号出现跳跃中断（从 Q4 突变为 Q6，缺失题号 Q5），判定为源卷漏排题号导致题目被吞并粘连') | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 5.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH048_generate.log"
+    },
+    {
+     "name": "CH048_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH048_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH055_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "· ('语文8年级_CH055.jsonl', 'G8', 'CH055/7CCC9E#L6 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格）') | · ('语文8年级_CH055.jsonl', 'G8', 'CH055/B292F7#L7 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格）') | ❌ 质检未通过（12 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 6.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH055_generate.log"
+    },
+    {
+     "name": "CH055_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH055_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH102_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "· ('语文8年级_CH102.jsonl', 'G8', 'CH102/B724B7#L5 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格）') | · ('语文8年级_CH102.jsonl', 'G3', \"CH102/C914A5#L6 → 知识点 ID 命名异常 'unmapped_no_match'\") | ❌ 质检未通过（15 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 4.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH102_generate.log"
+    },
+    {
+     "name": "CH102_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH102_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH053_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "[CH053] ❌ Gate failed with 1 blockers: | · ('语文8年级_CH053.jsonl', 'G8', 'CH053/AFFDAB#L4 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格）') | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 4.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH053_generate.log"
+    },
+    {
+     "name": "CH053_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=8 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH053_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "CH160_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "· ('语文8年级_CH160.jsonl', 'G8', 'CH160/233DCC#L3 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格）') | · ('语文8年级_CH160.jsonl', 'G8', \"CH160/8E2DDD#L1 → 填空题题干横线内嵌下划线答案，严重剧透题解（'______'）\") | ❌ 质检未通过（2 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 5.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH160_generate.log"
+    },
+    {
+     "name": "CH160_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=10 removed=2 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH160_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "CH172_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "[CH172] ❌ Gate failed with 1 blockers: | · ('语文8年级_CH172.jsonl', 'G8.12', \"CH172/E4B762#L1 → 语文单题引用外部诗文/选文但既无 material 也无正文：'下列对文章的理解和分析，不正确的一项是（______）。'\") | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 4.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH172_generate.log"
+    },
+    {
+     "name": "CH172_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=11 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH172_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "CH159_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH159] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn8_scan\\papers\\CH159 | [CH159] Wrote 13 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn8_scan\\papers\\question_bank\\语文8年级_CH159.jsonl | [CH159] ✅ Gate 100% PASS (total=13)",
+     "blocked": false,
+     "secs": 4.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH159_generate.log"
+    },
+    {
+     "name": "CH170_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "[CH170] ❌ Gate failed with 1 blockers: | · ('语文8年级_CH170.jsonl', 'G8', 'CH170/8B1E90#L6 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格）') | ❌ 质检未通过（1 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 6.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH170_generate.log"
+    },
+    {
+     "name": "CH170_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=19 removed=1 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 0.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__CH170_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "qc_export",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 10,
+     "ok": false,
+     "tail": "QC_VERDICTS_FILE=D:\\zy\\project\\scheduled-outputs\\question-bank\\qc_session\\20261127_语文8\\verdicts.json | QC_CHUNKS=5 (61 题待当前会话 Agent 评审) | 待评审包已就绪（退出码 10），请当前 Automation 会话 Agent 评审后执行 --mode agent-apply。",
+     "blocked": false,
+     "secs": 1.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__qc_export.log"
+    },
+    {
+     "name": "qc_apply",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文8\\latest.json | 总判定: PASS | 耗时 56.6s | 语文聚合报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文\\latest.json",
+     "blocked": false,
+     "secs": 56.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__qc_apply.log"
+    },
+    {
+     "name": "collect",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "🎉 归集结果: 成功 5/5 套试卷 | 累计归集试题: 41 题 | 配图: 7 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\语文 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 语文 --execute",
+     "blocked": false,
+     "secs": 0.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__collect.log"
+    },
+    {
+     "name": "push",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "- 试卷 CH170 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH170 | - 试卷 CH172 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH172 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261127_013218.log",
+     "blocked": false,
+     "secs": 6.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__push.log"
+    },
+    {
+     "name": "gate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 语文 AI 全量质检闸门: ✅ 语文 100% AI质检 PASS：61/61 题 | PASS 41 WARN 0 FIXED 0 QUAR 20 FAIL 0 | 闸门 0 | 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）",
+     "blocked": false,
+     "secs": 10.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文8__gate.log"
+    }
+   ],
+   "started_at": "2026-11-27T01:22:06",
+   "target_papers": 5,
+   "partial": false,
+   "updated_at": "2026-11-27T01:22:57",
+   "note": "self-contained: generate→qc→collect→push→gate（无跨段依赖）",
+   "finished_at": "2026-11-27T01:32:28",
+   "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261127_语文8_preview.html"
+  },
+  "语文7": {
+   "status": "DONE",
+   "pids": [
+    "CH182",
+    "CH184",
+    "CH180",
+    "CH134",
+    "CH171"
+   ],
+   "rejected": [
+    "CH108",
+    "CH107"
+   ],
+   "steps": [
+    {
+     "name": "CH108_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "· ('语文7年级_CH108.jsonl', 'G8.12', \"CH108/DA2252#L13 → 语文单题引用外部诗文/选文但既无 material 也无正文：'过松源晨炊漆公店（其五）\\\\n\\\\n南宋·杨万里\\\\n\\\\n莫言下岭便无难，赚得行人错喜欢。政入万山围子里'\") | · ('语文7年级_CH108.jsonl', 'G8.12', \"CH108/395496#L18 → 语文单题引用外部诗文/选文但既无 material 也无正文：'过松源晨炊漆公店（其五）\\\\n\\\\n南宋·杨万里\\\\n\\\\n莫言下岭便无难，赚得行人错喜欢。政入万山围子里'\") | ❌ 质检未通过（5 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 18.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH108_generate.log"
+    },
+    {
+     "name": "CH108_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 2 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH108_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH107_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "· ('语文7年级_CH107.jsonl', 'G8', 'CH107/872171#L17 → 小题编号出现跳跃中断（从 Q15 突变为 Q17，缺失题号 Q16），判定为源卷漏排题号导致题目被吞并粘连') | · ('语文7年级_CH107.jsonl', 'G4.2', \"CH107/BE4820#L40 → 题干含显式看图提法 '下图' 但无任何配图（非自画作图题，判为丢图）\") | ❌ 质检未通过（4 项阻断），已中止。逐题检疫请由编排器 quarantine_gate.py 处置。",
+     "blocked": true,
+     "secs": 14.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH107_generate.log"
+    },
+    {
+     "name": "CH107_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后复检仍有 1 项阻断，已回滚",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH107_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "CH182_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH182] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\CH182 | [CH182] Wrote 11 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH182.jsonl | [CH182] ✅ Gate 100% PASS (total=11)",
+     "blocked": false,
+     "secs": 6.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH182_generate.log"
+    },
+    {
+     "name": "CH184_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH184] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\CH184 | [CH184] Wrote 10 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH184.jsonl | [CH184] ✅ Gate 100% PASS (total=10)",
+     "blocked": false,
+     "secs": 6.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH184_generate.log"
+    },
+    {
+     "name": "CH180_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH180] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\CH180 | [CH180] Wrote 20 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH180.jsonl | [CH180] ✅ Gate 100% PASS (total=20)",
+     "blocked": false,
+     "secs": 8.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH180_generate.log"
+    },
+    {
+     "name": "CH134_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH134] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\CH134 | [CH134] Wrote 7 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH134.jsonl | [CH134] ✅ Gate 100% PASS (total=7)",
+     "blocked": false,
+     "secs": 4.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH134_generate.log"
+    },
+    {
+     "name": "CH171_generate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "[CH171] Paper extracted and preprocessed in D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\CH171 | [CH171] Wrote 11 records (compounds + regulars) -> D:\\zy\\project\\testbatch\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH171.jsonl | [CH171] ✅ Gate 100% PASS (total=11)",
+     "blocked": false,
+     "secs": 5.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__CH171_generate.log"
+    },
+    {
+     "name": "qc_export",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 10,
+     "ok": false,
+     "tail": "QC_VERDICTS_FILE=D:\\zy\\project\\scheduled-outputs\\question-bank\\qc_session\\20261127_语文7\\verdicts.json | QC_CHUNKS=4 (59 题待当前会话 Agent 评审) | 待评审包已就绪（退出码 10），请当前 Automation 会话 Agent 评审后执行 --mode agent-apply。",
+     "blocked": false,
+     "secs": 1.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__qc_export.log"
+    },
+    {
+     "name": "qc_apply",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文7\\latest.json | 总判定: PASS | 耗时 13.0s | 语文聚合报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\语文\\latest.json",
+     "blocked": false,
+     "secs": 13.2,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__qc_apply.log"
+    },
+    {
+     "name": "collect",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "🎉 归集结果: 成功 5/5 套试卷 | 累计归集试题: 57 题 | 配图: 3 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\语文 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 语文 --execute",
+     "blocked": false,
+     "secs": 0.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__collect.log"
+    },
+    {
+     "name": "push",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "- 试卷 CH182 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH182 | - 试卷 CH184 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\语文\\papers\\CH184 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261127_015231.log",
+     "blocked": false,
+     "secs": 8.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__push.log"
+    },
+    {
+     "name": "gate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 语文 AI 全量质检闸门: ✅ 语文 100% AI质检 PASS：59/59 题 | PASS 57 WARN 0 FIXED 11 QUAR 2 FAIL 0 | 闸门 0 | 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）",
+     "blocked": false,
+     "secs": 9.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\语文7__gate.log"
+    }
+   ],
+   "started_at": "2026-11-27T01:32:41",
+   "target_papers": 5,
+   "partial": false,
+   "updated_at": "2026-11-27T01:33:48",
+   "note": "self-contained: generate→qc→collect→push→gate（无跨段依赖）",
+   "finished_at": "2026-11-27T01:52:41",
+   "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261127_语文7_preview.html"
+  },
+  "数学": {
+   "status": "DONE",
+   "pids": [
+    "M327",
+    "M269",
+    "M273",
+    "M286"
+   ],
+   "rejected": [
+    "M347",
+    "M346",
+    "M276",
+    "M335",
+    "M266",
+    "M303",
+    "M333",
+    "M274",
+    "M268",
+    "M264",
+    "M307",
+    "M271",
+    "M277",
+    "M298",
+    "M265",
+    "M300",
+    "M272",
+    "M278",
+    "M279"
+   ],
+   "steps": [
+    {
+     "name": "M347_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M347] trimmed 1 media images (black border) | [M347] Extracted: 41 tokens in orig, 68 lines in sol, 3 media files saved, 1 images trimmed black borders.",
+     "blocked": false,
+     "secs": 0.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M347_build_papers.log"
+    },
+    {
+     "name": "M347_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M347] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M347\\M347.html (16 questions)",
+     "blocked": false,
+     "secs": 2.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M347_make_html.log"
+    },
+    {
+     "name": "M347_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M347/DE90B5#L6 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（31 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 4.2,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M347_make_jsonl.log"
+    },
+    {
+     "name": "M347_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 4 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M347_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M346_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M346] trimmed 1 media images (black border) | [M346] auto-converted 1 WMF/EMF images to PNG | [M346] Extracted: 69 tokens in orig, 31 lines in sol, 4 media files saved, 1 images trimmed black borders.",
+     "blocked": false,
+     "secs": 0.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M346_build_papers.log"
+    },
+    {
+     "name": "M346_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M346] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M346\\M346.html (22 questions)",
+     "blocked": false,
+     "secs": 0.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M346_make_html.log"
+    },
+    {
+     "name": "M346_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M346/C859EA#L3 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（58 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 5.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M346_make_jsonl.log"
+    },
+    {
+     "name": "M346_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M346_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M276_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M276] auto-converted 3 WMF/EMF images to PNG | [M276] Extracted: 63 tokens in orig, 0 lines in sol, 7 media files saved.",
+     "blocked": false,
+     "secs": 0.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M276_build_papers.log"
+    },
+    {
+     "name": "M276_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M276] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M276\\M276.html (10 questions)",
+     "blocked": false,
+     "secs": 0.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M276_make_html.log"
+    },
+    {
+     "name": "M276_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M276/904032#L13 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（12 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 3.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M276_make_jsonl.log"
+    },
+    {
+     "name": "M276_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M276_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M327_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M327] trimmed 1 media images (black border) | [M327] auto-converted 11 WMF/EMF images to PNG | [M327] Extracted: 162 tokens in orig, 168 lines in sol, 29 media files saved, 1 images trimmed black borders.",
+     "blocked": false,
+     "secs": 1.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M327_build_papers.log"
+    },
+    {
+     "name": "M327_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "INFO: HTML Cleaner: Intercepted Ad image -> media/image5.png | INFO: HTML Cleaner: Intercepted Ad image -> media/image9.png | [M327] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M327\\M327.html (32 questions, 8 ads removed)",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M327_make_html.log"
+    },
+    {
+     "name": "M327_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M327/9DE12C#L9 → 小题编号出现跳跃中断（从 Q7 突变为 Q9，缺失题号 Q8），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（32 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 8.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M327_make_jsonl.log"
+    },
+    {
+     "name": "M327_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=9 removed=23 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 1.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M327_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "M335_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M335] trimmed 1 media images (black border) | [M335] auto-converted 11 WMF/EMF images to PNG | [M335] Extracted: 69 tokens in orig, 42 lines in sol, 25 media files saved, 1 images trimmed black borders.",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M335_build_papers.log"
+    },
+    {
+     "name": "M335_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "INFO: HTML Cleaner: Intercepted Ad image -> media/image16.png | INFO: HTML Cleaner: Intercepted Ad image -> media/image21.png | [M335] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M335\\M335.html (17 questions, 2 ads removed)",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M335_make_html.log"
+    },
+    {
+     "name": "M335_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M335/CF4D69#L3 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（30 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 5.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M335_make_jsonl.log"
+    },
+    {
+     "name": "M335_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 3 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M335_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M266_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M266] auto-converted 12 WMF/EMF images to PNG | [M266] Extracted: 57 tokens in orig, 0 lines in sol, 17 media files saved.",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M266_build_papers.log"
+    },
+    {
+     "name": "M266_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M266] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M266\\M266.html (22 questions)",
+     "blocked": false,
+     "secs": 0.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M266_make_html.log"
+    },
+    {
+     "name": "M266_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M266/E8F052#L15 → 题干混入解答/解析正文：'解：∵A(－3，2m+1)关于原点对称的点在第四象限,∴A(－3，2m+' | ❌ 质检未通过（33 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 5.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M266_make_jsonl.log"
+    },
+    {
+     "name": "M266_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M266_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M303_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M303] trimmed 2 media images (black border) | [M303] auto-converted 12 WMF/EMF images to PNG | [M303] Extracted: 59 tokens in orig, 0 lines in sol, 17 media files saved, 2 images trimmed black borders.",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M303_build_papers.log"
+    },
+    {
+     "name": "M303_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M303] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M303\\M303.html (22 questions)",
+     "blocked": false,
+     "secs": 0.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M303_make_html.log"
+    },
+    {
+     "name": "M303_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M303/79AFB8#L15 → 题干混入解答/解析正文：'解：∵A(－3，2m+1)关于原点对称的点在第四象限,∴A(－3，2m+' | ❌ 质检未通过（33 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 3.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M303_make_jsonl.log"
+    },
+    {
+     "name": "M303_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M303_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M333_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M333] trimmed 1 media images (black border) | [M333] auto-converted 12 WMF/EMF images to PNG | [M333] Extracted: 63 tokens in orig, 57 lines in sol, 27 media files saved, 1 images trimmed black borders.",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M333_build_papers.log"
+    },
+    {
+     "name": "M333_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "INFO: HTML Cleaner: Intercepted Ad image -> media/image15.png | INFO: HTML Cleaner: Intercepted Ad image -> media/image23.png | [M333] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M333\\M333.html (16 questions, 3 ads removed)",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M333_make_html.log"
+    },
+    {
+     "name": "M333_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M333/0B61A8#L2 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（22 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 5.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M333_make_jsonl.log"
+    },
+    {
+     "name": "M333_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 3 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M333_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M269_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M269] auto-converted 14 WMF/EMF images to PNG | [M269] Extracted: 124 tokens in orig, 33 lines in sol, 37 media files saved.",
+     "blocked": false,
+     "secs": 4.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M269_build_papers.log"
+    },
+    {
+     "name": "M269_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M269] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M269\\M269.html (48 questions)",
+     "blocked": false,
+     "secs": 0.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M269_make_html.log"
+    },
+    {
+     "name": "M269_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M269/5DBDC4#L3 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（77 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 11.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M269_make_jsonl.log"
+    },
+    {
+     "name": "M269_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=5 removed=43 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 2.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M269_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "M274_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M274] auto-converted 15 WMF/EMF images to PNG | [M274] Extracted: 121 tokens in orig, 28 lines in sol, 32 media files saved.",
+     "blocked": false,
+     "secs": 2.2,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M274_build_papers.log"
+    },
+    {
+     "name": "M274_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M274] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M274\\M274.html (36 questions)",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M274_make_html.log"
+    },
+    {
+     "name": "M274_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M274/9C6432#L5 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（75 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 8.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M274_make_jsonl.log"
+    },
+    {
+     "name": "M274_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 1 题 < 下限 5",
+     "blocked": false,
+     "secs": 1.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M274_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M268_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M268] auto-converted 28 WMF/EMF images to PNG | [M268] Extracted: 93 tokens in orig, 19 lines in sol, 37 media files saved.",
+     "blocked": false,
+     "secs": 18.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M268_build_papers.log"
+    },
+    {
+     "name": "M268_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M268] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M268\\M268.html (32 questions)",
+     "blocked": false,
+     "secs": 3.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M268_make_html.log"
+    },
+    {
+     "name": "M268_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M268/BDE18A#L3 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（66 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 20.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M268_make_jsonl.log"
+    },
+    {
+     "name": "M268_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 10.2,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M268_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M273_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M273] 无标题答案区：第 141 段起按解答区切分（题号重新计数 + 解答型段落密集） | [M273] auto-converted 21 WMF/EMF images to PNG | [M273] Extracted: 69 tokens in orig, 82 lines in sol, 43 media files saved.",
+     "blocked": false,
+     "secs": 1.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M273_build_papers.log"
+    },
+    {
+     "name": "M273_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M273] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M273\\M273.html (25 questions)",
+     "blocked": false,
+     "secs": 0.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M273_make_html.log"
+    },
+    {
+     "name": "M273_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M273/71AF44#L10 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（17 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 5.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M273_make_jsonl.log"
+    },
+    {
+     "name": "M273_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=11 removed=14 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M273_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "M264_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M264] auto-converted 25 WMF/EMF images to PNG | [M264] Extracted: 79 tokens in orig, 9 lines in sol, 40 media files saved.",
+     "blocked": false,
+     "secs": 1.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M264_build_papers.log"
+    },
+    {
+     "name": "M264_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "INFO: HTML Cleaner: Intercepted Ad image -> media/image9.png | [M264] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M264\\M264.html (27 questions, 1 ads removed)",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M264_make_html.log"
+    },
+    {
+     "name": "M264_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M264/3B57CF#L16 → 题干混入解答/解析正文：'解：（1）在△ABC中，∵，，．∴，解得．（2）①若AC为斜边，则，即，' | ❌ 质检未通过（61 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 7.2,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M264_make_jsonl.log"
+    },
+    {
+     "name": "M264_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M264_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M307_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M307] auto-converted 26 WMF/EMF images to PNG | [M307] Extracted: 56 tokens in orig, 43 lines in sol, 41 media files saved.",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M307_build_papers.log"
+    },
+    {
+     "name": "M307_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M307] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M307\\M307.html (20 questions)",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M307_make_html.log"
+    },
+    {
+     "name": "M307_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M307/87C188#L3 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（45 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 3.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M307_make_jsonl.log"
+    },
+    {
+     "name": "M307_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M307_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M271_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 1,
+     "ok": false,
+     "tail": "File \"D:\\zy\\project\\testbatch\\work_math9_scan\\build_papers.py\", line 181, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷\") | RuntimeError: M271: 1 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷",
+     "blocked": false,
+     "secs": 1.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M271_build_papers.log"
+    },
+    {
+     "name": "M299_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M299] trimmed 1 media images (black border) | [M299] auto-converted 30 WMF/EMF images to PNG | [M299] Extracted: 62 tokens in orig, 16 lines in sol, 51 media files saved, 1 images trimmed black borders.",
+     "blocked": false,
+     "secs": 1.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M299_build_papers.log"
+    },
+    {
+     "name": "M299_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M299] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M299\\M299.html (23 questions)",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M299_make_html.log"
+    },
+    {
+     "name": "M299_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M299/EC6C82#L5 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（38 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 4.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M299_make_jsonl.log"
+    },
+    {
+     "name": "M299_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=5 removed=18 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 1.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M299_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "M277_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M277] auto-converted 32 WMF/EMF images to PNG | [M277] Extracted: 55 tokens in orig, 0 lines in sol, 36 media files saved.",
+     "blocked": false,
+     "secs": 1.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M277_build_papers.log"
+    },
+    {
+     "name": "M277_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M277] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M277\\M277.html (26 questions)",
+     "blocked": false,
+     "secs": 0.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M277_make_html.log"
+    },
+    {
+     "name": "M277_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M277/EC1B25#L11 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（45 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 3.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M277_make_jsonl.log"
+    },
+    {
+     "name": "M277_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M277_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M298_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 1,
+     "ok": false,
+     "tail": "File \"D:\\zy\\project\\testbatch\\work_math9_scan\\build_papers.py\", line 181, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷\") | RuntimeError: M298: 1 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷",
+     "blocked": false,
+     "secs": 1.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M298_build_papers.log"
+    },
+    {
+     "name": "M265_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M265] auto-converted 42 WMF/EMF images to PNG | [M265] Extracted: 87 tokens in orig, 0 lines in sol, 54 media files saved.",
+     "blocked": false,
+     "secs": 1.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M265_build_papers.log"
+    },
+    {
+     "name": "M265_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M265] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M265\\M265.html (24 questions)",
+     "blocked": false,
+     "secs": 1.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M265_make_html.log"
+    },
+    {
+     "name": "M265_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M265/4CF72D#L16 → 题干混入解答/解析正文：'解：（1）在△ABC中，∵，，．∴，解得．（2）①若AC为斜边，则，即，' | ❌ 质检未通过（55 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 7.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M265_make_jsonl.log"
+    },
+    {
+     "name": "M265_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 1.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M265_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M300_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M300] trimmed 4 media images (black border) | [M300] auto-converted 42 WMF/EMF images to PNG | [M300] Extracted: 87 tokens in orig, 0 lines in sol, 56 media files saved, 4 images trimmed black borders.",
+     "blocked": false,
+     "secs": 1.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M300_build_papers.log"
+    },
+    {
+     "name": "M300_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M300] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M300\\M300.html (24 questions)",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M300_make_html.log"
+    },
+    {
+     "name": "M300_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M300/A876AA#L16 → 题干混入解答/解析正文：'解：（1）在△ABC中，∵，，．∴，解得．（2）①若AC为斜边，则，即，' | ❌ 质检未通过（54 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 3.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M300_make_jsonl.log"
+    },
+    {
+     "name": "M300_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 0.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M300_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M272_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M272] auto-converted 45 WMF/EMF images to PNG | [M272] Extracted: 132 tokens in orig, 0 lines in sol, 63 media files saved.",
+     "blocked": false,
+     "secs": 2.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M272_build_papers.log"
+    },
+    {
+     "name": "M272_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M272] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M272\\M272.html (47 questions)",
+     "blocked": false,
+     "secs": 1.2,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M272_make_html.log"
+    },
+    {
+     "name": "M272_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M272/414D6D#L19 → 题干混入解答/解析正文：'解：（1）AB=AC（或∠B=∠C或AO平分∠BAC或AO⊥BC）．（2' | ❌ 质检未通过（92 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 4.4,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M272_make_jsonl.log"
+    },
+    {
+     "name": "M272_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 2,
+     "ok": false,
+     "tail": "QUARANTINE_FAIL reason=隔离后剩余 0 题 < 下限 5",
+     "blocked": false,
+     "secs": 1.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M272_quarantine.log",
+     "rescued": false
+    },
+    {
+     "name": "M278_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 1,
+     "ok": false,
+     "tail": "File \"D:\\zy\\project\\testbatch\\work_math9_scan\\build_papers.py\", line 181, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷\") | RuntimeError: M278: 1 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷",
+     "blocked": false,
+     "secs": 1.7,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M278_build_papers.log"
+    },
+    {
+     "name": "M279_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 1,
+     "ok": false,
+     "tail": "File \"D:\\zy\\project\\testbatch\\work_math9_scan\\build_papers.py\", line 181, in convert_paper_wmfs | raise RuntimeError(f\"{pid}: {len(failed)} 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷\") | RuntimeError: M279: 2 张 WMF/EMF 转码失败，拒绝产出引用断裂的卷",
+     "blocked": false,
+     "secs": 1.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M279_build_papers.log"
+    },
+    {
+     "name": "M286_build_papers",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M286] auto-converted 61 WMF/EMF images to PNG | [M286] Extracted: 46 tokens in orig, 35 lines in sol, 63 media files saved.",
+     "blocked": false,
+     "secs": 1.1,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M286_build_papers.log"
+    },
+    {
+     "name": "M286_make_html",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 0,
+     "ok": true,
+     "tail": "[M286] Rendered Math HTML -> D:\\zy\\project\\testbatch\\work_math9_scan\\papers\\M286\\M286.html (15 questions)",
+     "blocked": false,
+     "secs": 1.3,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M286_make_html.log"
+    },
+    {
+     "name": "M286_make_jsonl",
+     "cwd": "D:\\zy\\project\\testbatch\\work_math9_scan",
+     "rc": 2,
+     "ok": false,
+     "tail": "· M286/3075FB#L2 → 题干包含未渲染为下划线的连续空格填空位（[ ]{4,} 或全角空格） | ❌ 质检未通过（28 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+     "blocked": true,
+     "secs": 4.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M286_make_jsonl.log"
+    },
+    {
+     "name": "M286_quarantine",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "QUARANTINE_OK kept=6 removed=9 changed=True reason=逐题隔离成功，剩余题静态闸门全绿",
+     "blocked": false,
+     "secs": 1.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__M286_quarantine.log",
+     "rescued": true
+    },
+    {
+     "name": "qc_export",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 10,
+     "ok": false,
+     "tail": "QC_VERDICTS_FILE=D:\\zy\\project\\scheduled-outputs\\question-bank\\qc_session\\20261127_数学\\verdicts.json | QC_CHUNKS=3 (36 题待当前会话 Agent 评审) | 待评审包已就绪（退出码 10），请当前 Automation 会话 Agent 评审后执行 --mode agent-apply。",
+     "blocked": false,
+     "secs": 1.8,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__qc_export.log"
+    },
+    {
+     "name": "qc_apply",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 4,
+     "ok": false,
+     "tail": "========================================================================== | [数学] ❌ {'subject': '数学', 'error': '会话评审未覆盖 1 题（示例: Q_MATH9_6B692F9942）'} | 总判定: FAIL(4) | 耗时 0.8s",
+     "blocked": false,
+     "secs": 0.9,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__qc_apply.log"
+    },
+    {
+     "name": "qc_apply",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "闭环: 题目 Q_MATH9_AFE72DCEF4 查出硬伤(BOUNDARY_MIXING,ANSWER_MISALIGNED)，已注入 1 条负样本规则并启动全库排查（台账 D:\\zy\\project\\testbatch\\_ | 报告 -> D:\\zy\\project\\testbatch\\_tmp_qc_guard\\数学\\latest.json | 总判定: PASS | 耗时 62.9s",
+     "blocked": false,
+     "secs": 63.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__qc_apply.log"
+    },
+    {
+     "name": "collect",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "🎉 归集结果: 成功 4/4 套试卷 | 累计归集试题: 14 题 | 配图: 31 张 | 所有待发布数据包已在: D:\\zy\\project\\testbatch\\hub\\incoming\\数学 严密待命！ | 请接着执行统一上传入口: python scripts/push_turso_hub.py --subject 数学 --execute",
+     "blocked": false,
+     "secs": 0.5,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__collect.log"
+    },
+    {
+     "name": "push",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "- 试卷 M286 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\数学\\papers\\M286 | - 试卷 M327 归档至: D:\\zy\\project\\testbatch\\hub\\repository\\数学\\papers\\M327 | 📄 审计日志已生成: D:\\zy\\project\\testbatch\\hub\\logs\\deploy_20261127_021347.log",
+     "blocked": false,
+     "secs": 6.6,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__push.log"
+    },
+    {
+     "name": "gate",
+     "cwd": "D:\\zy\\project\\testbatch",
+     "rc": 0,
+     "ok": true,
+     "tail": "✅ 水印抽测全绿：10 张 CDN 配图无浅灰水印 | [8/8] 数学 AI 全量质检闸门: ✅ 数学 100% AI质检 PASS：36/36 题 | PASS 14 WARN 0 FIXED 0 QUAR 22 FAIL 0 | 闸门 0 | 0.0h 内 | 🎉 门禁判定：PASS（数据一致性、图片可达性与双树映射 100% 达标）",
+     "blocked": false,
+     "secs": 8.0,
+     "log": "D:\\zy\\project\\testbatch\\state\\logs\\20261127\\数学__gate.log"
+    }
+   ],
+   "started_at": "2026-11-27T02:00:45",
+   "note": "章级启发式默认 META（按源卷章号），精细度待人工复核 | self-contained: generate→qc→collect→push→gate（无跨段依赖）",
+   "target_papers": 5,
+   "partial": false,
+   "updated_at": "2026-11-27T02:04:35",
+   "finished_at": "2026-11-27T02:13:55",
+   "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261127_数学_preview.html",
+   "retired_pids": [
+    "M299"
+   ]
+  }
+ }
+}

@@ -1,0 +1,4197 @@
+{
+  "batch": "20261116",
+  "created_at": "2026-11-15T23:51:46",
+  "updated_at": "2026-11-18T02:14:54",
+  "deadline": "2026-11-16 09:00",
+  "stages": {
+    "化学": {
+      "status": "FAILED",
+      "pids": [],
+      "rejected": [
+        "C219",
+        "C215",
+        "C217",
+        "C218",
+        "C223",
+        "C222"
+      ],
+      "steps": [
+        {
+          "name": "C219_build_papers",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C219] 364 tokens, 372 sol lines, orig-media 7, sol-media 7",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C219_build_papers.log"
+        },
+        {
+          "name": "C219_make_html",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C219] Rendered Chem HTML -> D:\\zy\\test\\work_chem9_scan\\papers\\C219\\C219.html (23 questions)",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C219_make_html.log"
+        },
+        {
+          "name": "C219_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· C219/C57C4B#L20 → 题干含显式看图提法 '图所示' 但无任何配图（非自画作图题，判为丢图） | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C219_make_jsonl.log"
+        },
+        {
+          "name": "C215_build_papers",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C215] 135 tokens, 144 sol lines, orig-media 10, sol-media 10",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C215_build_papers.log"
+        },
+        {
+          "name": "C215_make_html",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C215] Rendered Chem HTML -> D:\\zy\\test\\work_chem9_scan\\papers\\C215\\C215.html (30 questions)",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C215_make_html.log"
+        },
+        {
+          "name": "C215_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· C215/431B83#L56 → 题干退化（仅 2 字符：'98'） | ❌ 质检未通过（7 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C215_make_jsonl.log"
+        },
+        {
+          "name": "C217_build_papers",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C217] 131 tokens, 134 sol lines, orig-media 9, sol-media 9",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C217_build_papers.log"
+        },
+        {
+          "name": "C217_make_html",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C217] Rendered Chem HTML -> D:\\zy\\test\\work_chem9_scan\\papers\\C217\\C217.html (32 questions)",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C217_make_html.log"
+        },
+        {
+          "name": "C217_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· C217/86A19A#L56 → 小题编号出现跳跃中断（从 Q54 突变为 Q56，缺失题号 Q55），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（6 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C217_make_jsonl.log"
+        },
+        {
+          "name": "C218_build_papers",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C218] 158 tokens, 162 sol lines, orig-media 10, sol-media 10",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C218_build_papers.log"
+        },
+        {
+          "name": "C218_make_html",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C218] Rendered Chem HTML -> D:\\zy\\test\\work_chem9_scan\\papers\\C218\\C218.html (36 questions)",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C218_make_html.log"
+        },
+        {
+          "name": "C218_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· C218/363DFD#L65 → 小题编号出现跳跃中断（从 Q24 突变为 Q65，缺失题号 Q25），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（12 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C218_make_jsonl.log"
+        },
+        {
+          "name": "C223_build_papers",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C223] 133 tokens, 144 sol lines, orig-media 9, sol-media 9",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C223_build_papers.log"
+        },
+        {
+          "name": "C223_make_html",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C223] Rendered Chem HTML -> D:\\zy\\test\\work_chem9_scan\\papers\\C223\\C223.html (26 questions)",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C223_make_html.log"
+        },
+        {
+          "name": "C223_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· C223/366CCD#L98 → 小题编号出现跳跃中断（从 Q23 突变为 Q98，缺失题号 Q24），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（3 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C223_make_jsonl.log"
+        },
+        {
+          "name": "C222_build_papers",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C222] 152 tokens, 159 sol lines, orig-media 13, sol-media 13",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C222_build_papers.log"
+        },
+        {
+          "name": "C222_make_html",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[C222] Rendered Chem HTML -> D:\\zy\\test\\work_chem9_scan\\papers\\C222\\C222.html (28 questions)",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C222_make_html.log"
+        },
+        {
+          "name": "C222_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_chem9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· C222/32C20B#L36 → 小题编号出现跳跃中断（从 Q3 突变为 Q36，缺失题号 Q4），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（8 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\化学__C222_make_jsonl.log"
+        }
+      ],
+      "started_at": "2026-11-16T04:00:02",
+      "error": "only 0/5 papers passed generation gate",
+      "finished_at": "2026-11-16T04:00:38",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261116_化学_preview.html"
+    },
+    "语文9": {
+      "status": "BLOCKED_QC",
+      "pids": [
+        "CH189",
+        "CH186",
+        "CH188",
+        "CH190",
+        "CH309"
+      ],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "CH189_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH189] Paper extracted and preprocessed in D:\\zy\\test\\work_chn9_scan\\papers\\CH189 | [CH189] Wrote 7 records (compounds + regulars) -> D:\\zy\\test\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH189.jsonl | [CH189] ✅ Gate 100% PASS (total=7)",
+          "blocked": false,
+          "secs": 2.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文9__CH189_generate.log"
+        },
+        {
+          "name": "CH186_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH186] Paper extracted and preprocessed in D:\\zy\\test\\work_chn9_scan\\papers\\CH186 | [CH186] Wrote 7 records (compounds + regulars) -> D:\\zy\\test\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH186.jsonl | [CH186] ✅ Gate 100% PASS (total=7)",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文9__CH186_generate.log"
+        },
+        {
+          "name": "CH188_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH188] Paper extracted and preprocessed in D:\\zy\\test\\work_chn9_scan\\papers\\CH188 | [CH188] Wrote 6 records (compounds + regulars) -> D:\\zy\\test\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH188.jsonl | [CH188] ✅ Gate 100% PASS (total=6)",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文9__CH188_generate.log"
+        },
+        {
+          "name": "CH190_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH190] Paper extracted and preprocessed in D:\\zy\\test\\work_chn9_scan\\papers\\CH190 | [CH190] Wrote 7 records (compounds + regulars) -> D:\\zy\\test\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH190.jsonl | [CH190] ✅ Gate 100% PASS (total=7)",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文9__CH190_generate.log"
+        },
+        {
+          "name": "CH309_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH309] Paper extracted and preprocessed in D:\\zy\\test\\work_chn9_scan\\papers\\CH309 | [CH309] Wrote 16 records (compounds + regulars) -> D:\\zy\\test\\work_chn9_scan\\papers\\question_bank\\语文9年级_CH309.jsonl | [CH309] ✅ Gate 100% PASS (total=16)",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文9__CH309_generate.log"
+        },
+        {
+          "name": "qc",
+          "cwd": "D:\\zy\\test",
+          "rc": 3,
+          "ok": false,
+          "tail": "报告 -> D:\\zy\\test\\_tmp_qc_guard\\语文9\\latest.json | 总判定: FAIL(3) | 耗时 57.4s | 语文聚合报告 -> D:\\zy\\test\\_tmp_qc_guard\\语文\\latest.json",
+          "blocked": false,
+          "secs": 57.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文9__qc.log"
+        }
+      ],
+      "started_at": "2026-11-16T04:20:27",
+      "error": "qc_guard failed; subject frozen, no collect/push",
+      "finished_at": "2026-11-16T04:21:36",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261116_语文9_preview.html"
+    },
+    "语文8": {
+      "status": "BLOCKED_QC",
+      "pids": [
+        "CH151",
+        "CH081",
+        "CH054",
+        "CH061",
+        "CH079"
+      ],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "CH151_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH151] Paper extracted and preprocessed in D:\\zy\\test\\work_chn8_scan\\papers\\CH151 | [CH151] Wrote 14 records (compounds + regulars) -> D:\\zy\\test\\work_chn8_scan\\papers\\question_bank\\语文8年级_CH151.jsonl | [CH151] ✅ Gate 100% PASS (total=14)",
+          "blocked": false,
+          "secs": 2.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文8__CH151_generate.log"
+        },
+        {
+          "name": "CH081_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH081] Paper extracted and preprocessed in D:\\zy\\test\\work_chn8_scan\\papers\\CH081 | [CH081] Wrote 9 records (compounds + regulars) -> D:\\zy\\test\\work_chn8_scan\\papers\\question_bank\\语文8年级_CH081.jsonl | [CH081] ✅ Gate 100% PASS (total=9)",
+          "blocked": false,
+          "secs": 2.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文8__CH081_generate.log"
+        },
+        {
+          "name": "CH054_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "· ('语文8年级_CH054.jsonl', 'G4.11', \"CH054/C40406#L20 → 答案字段为题干前缀且无独立结论（LCP 30/30）：'请把下面句子翻译成现代汉语。两壁对耸，上入霄汉，其平如削成。'\") | · ('语文8年级_CH054.jsonl', 'G4.14', \"CH054/C40406#L20 → 答案字段为题干回灌（分号重排型）：'请把下面句子翻译成现代汉语。\\\\n两壁对耸，上入霄汉，其平如削成。'\") | · ('语文8年级_CH054.jsonl', 'G4.11', \"CH054/204D66#L21 → 答案字段为题干前缀且无独立结论（LCP 25/25）：'参考下面关键词，分析甲、乙诗文表现水流之快的异同。'\")",
+          "blocked": false,
+          "secs": 2.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文8__CH054_generate.log"
+        },
+        {
+          "name": "CH061_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH061] Paper extracted and preprocessed in D:\\zy\\test\\work_chn8_scan\\papers\\CH061 | [CH061] Wrote 11 records (compounds + regulars) -> D:\\zy\\test\\work_chn8_scan\\papers\\question_bank\\语文8年级_CH061.jsonl | [CH061] ✅ Gate 100% PASS (total=11)",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文8__CH061_generate.log"
+        },
+        {
+          "name": "CH079_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH079] Paper extracted and preprocessed in D:\\zy\\test\\work_chn8_scan\\papers\\CH079 | [CH079] Wrote 13 records (compounds + regulars) -> D:\\zy\\test\\work_chn8_scan\\papers\\question_bank\\语文8年级_CH079.jsonl | [CH079] ✅ Gate 100% PASS (total=13)",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文8__CH079_generate.log"
+        },
+        {
+          "name": "qc",
+          "cwd": "D:\\zy\\test",
+          "rc": 2,
+          "ok": false,
+          "tail": "报告 -> D:\\zy\\test\\_tmp_qc_guard\\语文8\\latest.json | 总判定: FAIL(2) | 耗时 62.4s | 语文聚合报告 -> D:\\zy\\test\\_tmp_qc_guard\\语文\\latest.json",
+          "blocked": false,
+          "secs": 62.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文8__qc.log"
+        }
+      ],
+      "started_at": "2026-11-16T04:21:38",
+      "error": "qc_guard failed; subject frozen, no collect/push",
+      "finished_at": "2026-11-16T04:22:51",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261116_语文8_preview.html"
+    },
+    "语文7": {
+      "status": "BLOCKED_QC",
+      "pids": [
+        "CH108",
+        "CH094",
+        "CH177",
+        "CH090",
+        "CH099"
+      ],
+      "rejected": [],
+      "steps": [
+        {
+          "name": "CH108_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "· ('语文7年级_CH108.jsonl', 'G8', 'CH108/290472#L13 → 小题编号出现跳跃中断（从 Q11 突变为 Q13，缺失题号 Q12），判定为源卷漏排题号导致题目被吞并粘连') | · ('语文7年级_CH108.jsonl', 'G8', 'CH108/D541FA#L17 → 小题编号出现跳跃中断（从 Q15 突变为 Q17，缺失题号 Q16），判定为源卷漏排题号导致题目被吞并粘连') | · ('语文7年级_CH108.jsonl', 'G8', 'CH108/219800#L5 → 小题编号出现跳跃中断（从 Q2 突变为 Q5，缺失题号 Q3），判定为源卷漏排题号导致题目被吞并粘连')",
+          "blocked": false,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文7__CH108_generate.log"
+        },
+        {
+          "name": "CH094_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH094] Wrote 56 records (compounds + regulars) -> D:\\zy\\test\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH094.jsonl | [CH094] ❌ Gate failed with 1 blockers: | · ('语文7年级_CH094.jsonl', 'G8', 'CH094/0C7DF3#L55 → 小题编号出现跳跃中断（从 Q53 突变为 Q55，缺失题号 Q54），判定为源卷漏排题号导致题目被吞并粘连')",
+          "blocked": false,
+          "secs": 2.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文7__CH094_generate.log"
+        },
+        {
+          "name": "CH177_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH177] Wrote 49 records (compounds + regulars) -> D:\\zy\\test\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH177.jsonl | [CH177] ❌ Gate failed with 1 blockers: | · ('语文7年级_CH177.jsonl', 'G4.9', 'CH177/0F43D5#L34 → image7.png：浅灰水印带占比 65.6%（白底 43.9%，灰度众数 0.13，纹理 0.055，彩色 0.0%），高置信网站斜向水印（须先清洗再入库）')",
+          "blocked": false,
+          "secs": 2.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文7__CH177_generate.log"
+        },
+        {
+          "name": "CH090_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "· ('语文7年级_CH090.jsonl', 'G4.14', \"CH090/62F5D9#L10 → 答案字段为题干回灌（分号重排型）：'把下面的句子翻译成现代汉语。\\\\n（1）莲之爱，同予者何人?\\\\n（2）中通外直，不蔓不'\") | · ('语文7年级_CH090.jsonl', 'G4.11', \"CH090/D26483#L11 → 答案字段为题干前缀且无独立结论（LCP 70/70）：'本文描写莲花的美好的形象，赋予莲花美好的品格。用文中原句填写内容并说明赋予莲花什'\") | · ('语文7年级_CH090.jsonl', 'G4.14', \"CH090/D26483#L11 → 答案字段为题干回灌（分号重排型）：'本文描写莲花的美好的形象，赋予莲花美好的品格。用文中原句填写内容并说明赋予莲花什'\")",
+          "blocked": false,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文7__CH090_generate.log"
+        },
+        {
+          "name": "CH099_generate",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[CH099] Paper extracted and preprocessed in D:\\zy\\test\\work_chn7_scan\\papers\\CH099 | [CH099] Wrote 40 records (compounds + regulars) -> D:\\zy\\test\\work_chn7_scan\\papers\\question_bank\\语文7年级_CH099.jsonl | [CH099] ✅ Gate 100% PASS (total=40)",
+          "blocked": false,
+          "secs": 2.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文7__CH099_generate.log"
+        },
+        {
+          "name": "qc",
+          "cwd": "D:\\zy\\test",
+          "rc": 2,
+          "ok": false,
+          "tail": "报告 -> D:\\zy\\test\\_tmp_qc_guard\\语文7\\latest.json | 总判定: FAIL(2) | 耗时 169.4s | 语文聚合报告 -> D:\\zy\\test\\_tmp_qc_guard\\语文\\latest.json",
+          "blocked": false,
+          "secs": 169.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\语文7__qc.log"
+        }
+      ],
+      "started_at": "2026-11-16T04:22:53",
+      "error": "qc_guard failed; subject frozen, no collect/push",
+      "finished_at": "2026-11-16T04:25:55",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261116_语文7_preview.html"
+    },
+    "物理": {
+      "status": "FAILED",
+      "pids": [
+        "PEX041"
+      ],
+      "rejected": [
+        "PEX090",
+        "PEX088",
+        "PEX274",
+        "PEX263",
+        "PEX092",
+        "PEX082",
+        "PEX080",
+        "PEX273",
+        "PEX207",
+        "PEX015",
+        "PEX115",
+        "PEX089",
+        "PEX083",
+        "PEX111",
+        "PEX048",
+        "PEX054",
+        "PEX055",
+        "PEX084",
+        "PEX086",
+        "PEX113",
+        "PEX091",
+        "PEX093",
+        "PEX118",
+        "PEX120",
+        "PEX087",
+        "PEX204",
+        "PEX049",
+        "PEX121",
+        "PEX259",
+        "PEX047",
+        "PEX051",
+        "PEX206",
+        "PEX229",
+        "PEX050",
+        "PEX052",
+        "PEX065",
+        "PEX056",
+        "PEX062",
+        "PEX063",
+        "PEX114",
+        "PEX208",
+        "PEX053",
+        "PEX064",
+        "PEX070",
+        "PEX106",
+        "PEX112",
+        "PEX213",
+        "PEX262",
+        "PEX057",
+        "PEX110",
+        "PEX255",
+        "PEX117",
+        "PEX119",
+        "PEX222",
+        "PEX244",
+        "PEX068",
+        "PEX094",
+        "PEX107",
+        "PEX116"
+      ],
+      "steps": [
+        {
+          "name": "replenish",
+          "cwd": "D:\\zy\\test",
+          "rc": 0,
+          "ok": true,
+          "tail": "[2026-11-16 03:54:47] [INFO   ] [语文7] ======== 开始执行试题源状态检查与自动补充 ======== | [2026-11-16 03:54:47] [INFO   ] [语文7] 当前待办状态: 总量=200 份, 已完成=0 份, 待处理=200 份 (触发阈值=0) | [2026-11-16 03:54:47] [INFO   ] [语文7] 待办队列充足（剩余待办 200 > 阈值 0），未耗尽，无需触发自动补充。",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__replenish.log"
+        },
+        {
+          "name": "PEX090_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX090] trimmed 6 media images (black border) | [PEX090] auto-converted 87 WMF/EMF images to PNG | PEX090 tokens= 337 orig_imgs= 46 sol_imgs= 51 sol_lines= 600",
+          "blocked": false,
+          "secs": 3.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX090_build_papers.log"
+        },
+        {
+          "name": "PEX090_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX088, PEX274, PEX263, PEX092, PEX082, PEX080, PEX273, PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX090_gen_meta_new.log"
+        },
+        {
+          "name": "PEX088_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX088] trimmed 2 media images (black border) | [PEX088] auto-converted 14 WMF/EMF images to PNG | PEX088 tokens= 679 orig_imgs= 63 sol_imgs= 70 sol_lines= 1086",
+          "blocked": false,
+          "secs": 1.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX088_build_papers.log"
+        },
+        {
+          "name": "PEX088_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX274, PEX263, PEX092, PEX082, PEX080, PEX273, PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX088_gen_meta_new.log"
+        },
+        {
+          "name": "PEX274_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX274] auto-converted 9 WMF/EMF images to PNG | PEX274 tokens= 366 orig_imgs= 21 sol_imgs= 21 sol_lines= 762",
+          "blocked": false,
+          "secs": 1.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX274_build_papers.log"
+        },
+        {
+          "name": "PEX274_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX263, PEX092, PEX082, PEX080, PEX273, PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX274_gen_meta_new.log"
+        },
+        {
+          "name": "PEX263_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX263] auto-converted 88 WMF/EMF images to PNG | PEX263 tokens= 197 orig_imgs= 26 sol_imgs= 44 sol_lines= 479",
+          "blocked": false,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX263_build_papers.log"
+        },
+        {
+          "name": "PEX263_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX092, PEX082, PEX080, PEX273, PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX263_gen_meta_new.log"
+        },
+        {
+          "name": "PEX092_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX092] trimmed 2 media images (black border) | [PEX092] auto-converted 4 WMF/EMF images to PNG | PEX092 tokens= 541 orig_imgs= 55 sol_imgs= 58 sol_lines= 827",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX092_build_papers.log"
+        },
+        {
+          "name": "PEX092_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX082, PEX080, PEX273, PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX092_gen_meta_new.log"
+        },
+        {
+          "name": "PEX082_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX082] trimmed 11 media images (black border) | [PEX082] auto-converted 64 WMF/EMF images to PNG | PEX082 tokens= 282 orig_imgs= 58 sol_imgs= 70 sol_lines= 486",
+          "blocked": false,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX082_build_papers.log"
+        },
+        {
+          "name": "PEX082_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX080, PEX273, PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX082_gen_meta_new.log"
+        },
+        {
+          "name": "PEX080_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX080] trimmed 2 media images (black border) | [PEX080] auto-converted 2 WMF/EMF images to PNG | PEX080 tokens= 333 orig_imgs= 91 sol_imgs= 96 sol_lines= 543",
+          "blocked": false,
+          "secs": 3.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX080_build_papers.log"
+        },
+        {
+          "name": "PEX080_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX273, PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX080_gen_meta_new.log"
+        },
+        {
+          "name": "PEX273_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX273] auto-converted 9 WMF/EMF images to PNG | PEX273 tokens= 288 orig_imgs= 21 sol_imgs= 21 sol_lines= 546",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX273_build_papers.log"
+        },
+        {
+          "name": "PEX273_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX207, PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX273_gen_meta_new.log"
+        },
+        {
+          "name": "PEX207_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX207 tokens= 90 orig_imgs= 24 sol_imgs= 27 sol_lines= 203",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX207_build_papers.log"
+        },
+        {
+          "name": "PEX207_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX015, PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX207_gen_meta_new.log"
+        },
+        {
+          "name": "PEX015_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX015] trimmed 6 media images (black border) | PEX015 tokens= 153 orig_imgs= 27 sol_imgs= 32 sol_lines= 199",
+          "blocked": false,
+          "secs": 1.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX015_build_papers.log"
+        },
+        {
+          "name": "PEX015_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX115, PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX015_gen_meta_new.log"
+        },
+        {
+          "name": "PEX041_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX041 tokens= 252 orig_imgs= 88 sol_imgs= 91 sol_lines= 510",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX041_build_papers.log"
+        },
+        {
+          "name": "PEX041_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX041 questions= 44 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX041\\PEX041.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX041_make_html.log"
+        },
+        {
+          "name": "PEX041_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX041] ✅ PASS  rows=44 | ✅ 质检全通过，允许入库 Turso / R2 | Sync complete: 237 completed items marked in todo_data.json and 物理9年级_题库生成任务清单.md",
+          "blocked": false,
+          "secs": 6.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX041_make_jsonl.log"
+        },
+        {
+          "name": "PEX115_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX115] auto-converted 62 WMF/EMF images to PNG | PEX115 tokens= 131 orig_imgs= 28 sol_imgs= 35 sol_lines= 336",
+          "blocked": false,
+          "secs": 4.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX115_build_papers.log"
+        },
+        {
+          "name": "PEX115_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX089, PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX115_gen_meta_new.log"
+        },
+        {
+          "name": "PEX089_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX089] trimmed 10 media images (black border) | PEX089 tokens= 200 orig_imgs= 26 sol_imgs= 29 sol_lines= 464",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX089_build_papers.log"
+        },
+        {
+          "name": "PEX089_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX083, PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX089_gen_meta_new.log"
+        },
+        {
+          "name": "PEX083_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX083] trimmed 25 media images (black border) | PEX083 tokens= 234 orig_imgs= 30 sol_imgs= 99 sol_lines= 617",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX083_build_papers.log"
+        },
+        {
+          "name": "PEX083_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX111, PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX083_gen_meta_new.log"
+        },
+        {
+          "name": "PEX111_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX111] auto-converted 14 WMF/EMF images to PNG | PEX111 tokens= 242 orig_imgs= 31 sol_imgs= 36 sol_lines= 597",
+          "blocked": false,
+          "secs": 2.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX111_build_papers.log"
+        },
+        {
+          "name": "PEX111_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX048, PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX111_gen_meta_new.log"
+        },
+        {
+          "name": "PEX048_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX048 tokens= 135 orig_imgs= 33 sol_imgs= 147 sol_lines= 565",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX048_build_papers.log"
+        },
+        {
+          "name": "PEX048_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX054, PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX048_gen_meta_new.log"
+        },
+        {
+          "name": "PEX054_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX054] trimmed 2 media images (black border) | PEX054 tokens= 139 orig_imgs= 41 sol_imgs= 56 sol_lines= 306",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX054_build_papers.log"
+        },
+        {
+          "name": "PEX054_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX055, PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX054_gen_meta_new.log"
+        },
+        {
+          "name": "PEX055_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX055 tokens= 144 orig_imgs= 38 sol_imgs= 38 sol_lines= 299",
+          "blocked": false,
+          "secs": 1.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX055_build_papers.log"
+        },
+        {
+          "name": "PEX055_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX084, PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX055_gen_meta_new.log"
+        },
+        {
+          "name": "PEX084_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX084] trimmed 12 media images (black border) | [PEX084] auto-converted 15 WMF/EMF images to PNG | PEX084 tokens= 405 orig_imgs= 15 sol_imgs= 25 sol_lines= 669",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX084_build_papers.log"
+        },
+        {
+          "name": "PEX084_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "缺失 meta 文件: PEX086",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX084_gen_meta_new.log"
+        },
+        {
+          "name": "PEX086_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX086] trimmed 2 media images (black border) | [PEX086] auto-converted 2 WMF/EMF images to PNG | PEX086 tokens= 222 orig_imgs= 54 sol_imgs= 56 sol_lines= 366",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX086_build_papers.log"
+        },
+        {
+          "name": "PEX086_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX055 : 29 题 | 第十六章 电压 电阻（选拔卷） | PEX084 : 0 题 | 第十三章  内能—（人教版） | PEX086 : 0 题 | 第十九章   生活用电—（人教版）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX086_gen_meta_new.log"
+        },
+        {
+          "name": "PEX086_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX086_make_html.log"
+        },
+        {
+          "name": "PEX113_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX113] auto-converted 26 WMF/EMF images to PNG | PEX113 tokens= 241 orig_imgs= 34 sol_imgs= 40 sol_lines= 581",
+          "blocked": false,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX113_build_papers.log"
+        },
+        {
+          "name": "PEX113_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX084 : 0 题 | 第十三章  内能—（人教版） | PEX086 : 0 题 | 第十九章   生活用电—（人教版） | PEX113 : 28 题 | 第16章 电压  电阻单元测试卷（B卷·提升能力）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX113_gen_meta_new.log"
+        },
+        {
+          "name": "PEX113_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX113 questions= 28 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX113\\PEX113.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX113_make_html.log"
+        },
+        {
+          "name": "PEX113_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX113/617A49#L26 → 单选题答案非法：'半导体    变小    B'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（3 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX113_make_jsonl.log"
+        },
+        {
+          "name": "PEX091_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX091] auto-converted 6 WMF/EMF images to PNG | PEX091 tokens= 118 orig_imgs= 22 sol_imgs= 52 sol_lines= 308",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX091_build_papers.log"
+        },
+        {
+          "name": "PEX091_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX086 : 0 题 | 第十九章   生活用电—（人教版） | PEX113 : 28 题 | 第16章 电压  电阻单元测试卷（B卷·提升能力） | PEX091 : 23 题 | 第十八章  电功率【章节提升检测】—（人教版）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX091_gen_meta_new.log"
+        },
+        {
+          "name": "PEX091_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX091 questions= 23 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX091\\PEX091.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX091_make_html.log"
+        },
+        {
+          "name": "PEX091_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX091/0DD1AC#L9 → 选择题仅 0 个选项（应 ≥ 2，通常为 4） | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX091_make_jsonl.log"
+        },
+        {
+          "name": "PEX093_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX093] trimmed 24 media images (black border) | PEX093 tokens= 215 orig_imgs= 27 sol_imgs= 32 sol_lines= 470",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX093_build_papers.log"
+        },
+        {
+          "name": "PEX093_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX113 : 28 题 | 第16章 电压  电阻单元测试卷（B卷·提升能力） | PEX091 : 23 题 | 第十八章  电功率【章节提升检测】—（人教版） | PEX093 : 27 题 | 第十六章  电压电阻【章节提升检测】—（人教版）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX093_gen_meta_new.log"
+        },
+        {
+          "name": "PEX093_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX093 questions= 27 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX093\\PEX093.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX093_make_html.log"
+        },
+        {
+          "name": "PEX093_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX093/4603DD#L24 → 单选题答案非法：'（1）材料；（2）a、c；（3）长度；（4）B；D'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（12 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX093_make_jsonl.log"
+        },
+        {
+          "name": "PEX118_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX118] trimmed 2 media images (black border) | [PEX118] auto-converted 26 WMF/EMF images to PNG | PEX118 tokens= 123 orig_imgs= 26 sol_imgs= 34 sol_lines= 313",
+          "blocked": false,
+          "secs": 2.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX118_build_papers.log"
+        },
+        {
+          "name": "PEX118_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX091 : 23 题 | 第十八章  电功率【章节提升检测】—（人教版） | PEX093 : 27 题 | 第十六章  电压电阻【章节提升检测】—（人教版） | PEX118 : 27 题 | 第19章 生活用电 单元测试卷（A卷基础篇）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX118_gen_meta_new.log"
+        },
+        {
+          "name": "PEX118_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX118 questions= 27 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX118\\PEX118.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX118_make_html.log"
+        },
+        {
+          "name": "PEX118_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX118/280465#L23 → 答案为空或占位语 '见解析' | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX118_make_jsonl.log"
+        },
+        {
+          "name": "PEX120_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX120] auto-converted 24 WMF/EMF images to PNG | PEX120 tokens= 149 orig_imgs= 45 sol_imgs= 51 sol_lines= 345",
+          "blocked": false,
+          "secs": 3.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX120_build_papers.log"
+        },
+        {
+          "name": "PEX120_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX093 : 27 题 | 第十六章  电压电阻【章节提升检测】—（人教版） | PEX118 : 27 题 | 第19章 生活用电 单元测试卷（A卷基础篇） | PEX120 : 29 题 | 第20章 电与磁 单元测试卷（A卷基础篇）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX120_gen_meta_new.log"
+        },
+        {
+          "name": "PEX120_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX120 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX120\\PEX120.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX120_make_html.log"
+        },
+        {
+          "name": "PEX120_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX120/2CA7A4#L22 → 单选题答案非法：'未闭合开关    运动方向    B'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（7 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX120_make_jsonl.log"
+        },
+        {
+          "name": "PEX087_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX087 tokens= 129 orig_imgs= 24 sol_imgs= 48 sol_lines= 343",
+          "blocked": false,
+          "secs": 1.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX087_build_papers.log"
+        },
+        {
+          "name": "PEX087_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX118 : 27 题 | 第19章 生活用电 单元测试卷（A卷基础篇） | PEX120 : 29 题 | 第20章 电与磁 单元测试卷（A卷基础篇） | PEX087 : 28 题 | 第十九章  生活用电【章节提升检测】—（人教版）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX087_gen_meta_new.log"
+        },
+        {
+          "name": "PEX087_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX087 questions= 28 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX087\\PEX087.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX087_make_html.log"
+        },
+        {
+          "name": "PEX087_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX087/9BBD58#L26 → 单选题答案非法：'(2)发光\\u3000 有\\u3000(3)A\\u3000 很大\\u3000相同\\u3000正\\u3000热'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（7 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX087_make_jsonl.log"
+        },
+        {
+          "name": "PEX204_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX204] trimmed 4 media images (black border) | PEX204 tokens= 37 orig_imgs= 5 sol_imgs= 5 sol_lines= 88",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX204_build_papers.log"
+        },
+        {
+          "name": "PEX204_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX120 : 29 题 | 第20章 电与磁 单元测试卷（A卷基础篇） | PEX087 : 28 题 | 第十九章  生活用电【章节提升检测】—（人教版） | PEX204 : 5 题 | 16.3 电阻",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX204_gen_meta_new.log"
+        },
+        {
+          "name": "PEX204_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX204 questions= 13 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX204\\PEX204.html",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX204_make_html.log"
+        },
+        {
+          "name": "PEX204_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX204/0A6929#L3 → 单选题答案非法：'横截面积。用扩散现象证实一切物质的分子都在不停的做无规则的运'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（15 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX204_make_jsonl.log"
+        },
+        {
+          "name": "PEX049_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX049 tokens= 143 orig_imgs= 32 sol_imgs= 168 sol_lines= 583",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX049_build_papers.log"
+        },
+        {
+          "name": "PEX049_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX087 : 28 题 | 第十九章  生活用电【章节提升检测】—（人教版） | PEX204 : 5 题 | 16.3 电阻 | PEX049 : 28 题 | 第十七章 欧姆定律（选拔卷）（考试版）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX049_gen_meta_new.log"
+        },
+        {
+          "name": "PEX049_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "main_t, rel_t, diff = mapping[n] | ~~~~~~~^^^ | KeyError: 20",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX049_make_html.log"
+        },
+        {
+          "name": "PEX121_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "warnings.warn( | [PEX121] auto-converted 47 WMF/EMF images to PNG | PEX121 tokens= 143 orig_imgs= 44 sol_imgs= 50 sol_lines= 351",
+          "blocked": false,
+          "secs": 3.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX121_build_papers.log"
+        },
+        {
+          "name": "PEX121_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX204 : 5 题 | 16.3 电阻 | PEX049 : 28 题 | 第十七章 欧姆定律（选拔卷）（考试版） | PEX121 : 27 题 | 第20章电与磁 单元测试卷（B卷提升篇）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX121_gen_meta_new.log"
+        },
+        {
+          "name": "PEX121_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX121 questions= 27 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX121\\PEX121.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX121_make_html.log"
+        },
+        {
+          "name": "PEX121_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX121/164CA5#L23 → 答案为空或占位语 '见解析' | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX121_make_jsonl.log"
+        },
+        {
+          "name": "PEX259_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX259] trimmed 2 media images (black border) | [PEX259] auto-converted 18 WMF/EMF images to PNG | PEX259 tokens= 167 orig_imgs= 32 sol_imgs= 35 sol_lines= 266",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX259_build_papers.log"
+        },
+        {
+          "name": "PEX259_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX049 : 28 题 | 第十七章 欧姆定律（选拔卷）（考试版） | PEX121 : 27 题 | 第20章电与磁 单元测试卷（B卷提升篇） | PEX259 : 0 题 | 17.3   电阻的测量",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX259_gen_meta_new.log"
+        },
+        {
+          "name": "PEX259_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX259_make_html.log"
+        },
+        {
+          "name": "PEX047_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX047 tokens= 180 orig_imgs= 24 sol_imgs= 65 sol_lines= 494",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX047_build_papers.log"
+        },
+        {
+          "name": "PEX047_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX121 : 27 题 | 第20章电与磁 单元测试卷（B卷提升篇） | PEX259 : 0 题 | 17.3   电阻的测量 | PEX047 : 34 题 | 第十四章 内能的利用【B卷 专项卷】（易错训练34题6大考点",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX047_gen_meta_new.log"
+        },
+        {
+          "name": "PEX047_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX047 questions= 34 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX047\\PEX047.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX047_make_html.log"
+        },
+        {
+          "name": "PEX047_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX047/F10DC4#L33 → 答案为空或占位语 '见解析' | ❌ 质检未通过（2 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX047_make_jsonl.log"
+        },
+        {
+          "name": "PEX051_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX051 tokens= 143 orig_imgs= 27 sol_imgs= 40 sol_lines= 328",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX051_build_papers.log"
+        },
+        {
+          "name": "PEX051_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX259 : 0 题 | 17.3   电阻的测量 | PEX047 : 34 题 | 第十四章 内能的利用【B卷 专项卷】（易错训练34题6大考点 | PEX051 : 29 题 | 第十三章 内能（选拔卷）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX051_gen_meta_new.log"
+        },
+        {
+          "name": "PEX051_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX051 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX051\\PEX051.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX051_make_html.log"
+        },
+        {
+          "name": "PEX051_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX051/E0FD1B#L3 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（44 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX051_make_jsonl.log"
+        },
+        {
+          "name": "PEX206_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX206] auto-converted 5 WMF/EMF images to PNG | PEX206 tokens= 54 orig_imgs= 9 sol_imgs= 9 sol_lines= 82",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX206_build_papers.log"
+        },
+        {
+          "name": "PEX206_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX047 : 34 题 | 第十四章 内能的利用【B卷 专项卷】（易错训练34题6大考点 | PEX051 : 29 题 | 第十三章 内能（选拔卷） | PEX206 : 0 题 | 16.5 《电压和电阻》单元复习方案",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX206_gen_meta_new.log"
+        },
+        {
+          "name": "PEX206_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX206_make_html.log"
+        },
+        {
+          "name": "PEX229_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX229] trimmed 2 media images (black border) | PEX229 tokens= 155 orig_imgs= 46 sol_imgs= 74 sol_lines= 331",
+          "blocked": false,
+          "secs": 1.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX229_build_papers.log"
+        },
+        {
+          "name": "PEX229_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX051 : 29 题 | 第十三章 内能（选拔卷） | PEX206 : 0 题 | 16.5 《电压和电阻》单元复习方案 | PEX229 : 11 题 | 20.7 《电与磁》单元考试达标检测试题",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX229_gen_meta_new.log"
+        },
+        {
+          "name": "PEX229_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX229 questions= 33 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX229\\PEX229.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX229_make_html.log"
+        },
+        {
+          "name": "PEX229_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX229/306131#L5 → 小题编号出现跳跃中断（从 Q3 突变为 Q5，缺失题号 Q4），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（42 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX229_make_jsonl.log"
+        },
+        {
+          "name": "PEX050_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX050 tokens= 135 orig_imgs= 18 sol_imgs= 36 sol_lines= 298",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX050_build_papers.log"
+        },
+        {
+          "name": "PEX050_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX206 : 0 题 | 16.5 《电压和电阻》单元复习方案 | PEX229 : 11 题 | 20.7 《电与磁》单元考试达标检测试题 | PEX050 : 29 题 | 第十三章 内能（提分小卷）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX050_gen_meta_new.log"
+        },
+        {
+          "name": "PEX050_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX050 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX050\\PEX050.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX050_make_html.log"
+        },
+        {
+          "name": "PEX050_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX050/97F338#L3 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（43 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX050_make_jsonl.log"
+        },
+        {
+          "name": "PEX052_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX052] trimmed 2 media images (black border) | PEX052 tokens= 132 orig_imgs= 35 sol_imgs= 39 sol_lines= 274",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX052_build_papers.log"
+        },
+        {
+          "name": "PEX052_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX229 : 11 题 | 20.7 《电与磁》单元考试达标检测试题 | PEX050 : 29 题 | 第十三章 内能（提分小卷） | PEX052 : 29 题 | 第十五章 电流和电路（提分小卷）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX052_gen_meta_new.log"
+        },
+        {
+          "name": "PEX052_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX052 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX052\\PEX052.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX052_make_html.log"
+        },
+        {
+          "name": "PEX052_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX052/A801B4#L3 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（43 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX052_make_jsonl.log"
+        },
+        {
+          "name": "PEX065_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX065] auto-converted 34 WMF/EMF images to PNG | PEX065 tokens= 97 orig_imgs= 21 sol_imgs= 22 sol_lines= 240",
+          "blocked": false,
+          "secs": 3.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX065_build_papers.log"
+        },
+        {
+          "name": "PEX065_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX050 : 29 题 | 第十三章 内能（提分小卷） | PEX052 : 29 题 | 第十五章 电流和电路（提分小卷） | PEX065 : 23 题 | 第16章 电压 电阻（B卷·能力提升）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX065_gen_meta_new.log"
+        },
+        {
+          "name": "PEX065_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX065 questions= 23 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX065\\PEX065.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX065_make_html.log"
+        },
+        {
+          "name": "PEX065_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX065/4F480A#L10 → 4个选项内容完全同质化（内容完全相同：'、、'），判定为切题或公式丢失故障 | ❌ 质检未通过（8 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX065_make_jsonl.log"
+        },
+        {
+          "name": "PEX056_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX056 tokens= 117 orig_imgs= 22 sol_imgs= 33 sol_lines= 254",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX056_build_papers.log"
+        },
+        {
+          "name": "PEX056_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX052 : 29 题 | 第十五章 电流和电路（提分小卷） | PEX065 : 23 题 | 第16章 电压 电阻（B卷·能力提升） | PEX056 : 26 题 | 第十四章 内能的利用（提分小卷）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX056_gen_meta_new.log"
+        },
+        {
+          "name": "PEX056_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "main_t, rel_t, diff = mapping[n] | ~~~~~~~^^^ | KeyError: 18",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX056_make_html.log"
+        },
+        {
+          "name": "PEX062_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX062] auto-converted 7 WMF/EMF images to PNG | PEX062 tokens= 100 orig_imgs= 17 sol_imgs= 17 sol_lines= 224",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX062_build_papers.log"
+        },
+        {
+          "name": "PEX062_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX065 : 23 题 | 第16章 电压 电阻（B卷·能力提升） | PEX056 : 26 题 | 第十四章 内能的利用（提分小卷） | PEX062 : 23 题 | 第15章 电流和电路（A卷·夯实基础）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX062_gen_meta_new.log"
+        },
+        {
+          "name": "PEX062_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX062 questions= 23 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX062\\PEX062.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX062_make_html.log"
+        },
+        {
+          "name": "PEX062_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX062/3A4EE6#L13 → 题干残留排版图注 '第13题图'（上下文：…中的______。   第13题图…） | ❌ 质检未通过（3 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX062_make_jsonl.log"
+        },
+        {
+          "name": "PEX063_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX063] auto-converted 25 WMF/EMF images to PNG | PEX063 tokens= 105 orig_imgs= 24 sol_imgs= 23 sol_lines= 227",
+          "blocked": false,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX063_build_papers.log"
+        },
+        {
+          "name": "PEX063_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX056 : 26 题 | 第十四章 内能的利用（提分小卷） | PEX062 : 23 题 | 第15章 电流和电路（A卷·夯实基础） | PEX063 : 23 题 | 第15章 电流和电路（B卷·能力提升）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX063_gen_meta_new.log"
+        },
+        {
+          "name": "PEX063_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX063 questions= 23 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX063\\PEX063.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX063_make_html.log"
+        },
+        {
+          "name": "PEX063_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX063/E52D0B#L22 → 题干含显式看图提法 '图所示' 但无任何配图（非自画作图题，判为丢图） | ❌ 质检未通过（7 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX063_make_jsonl.log"
+        },
+        {
+          "name": "PEX114_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX114] trimmed 2 media images (black border) | [PEX114] auto-converted 58 WMF/EMF images to PNG | PEX114 tokens= 120 orig_imgs= 27 sol_imgs= 30 sol_lines= 345",
+          "blocked": false,
+          "secs": 3.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX114_build_papers.log"
+        },
+        {
+          "name": "PEX114_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX062 : 23 题 | 第15章 电流和电路（A卷·夯实基础） | PEX063 : 23 题 | 第15章 电流和电路（B卷·能力提升） | PEX114 : 27 题 | 第17章 欧姆定律单元测试卷（A卷基础篇）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX114_gen_meta_new.log"
+        },
+        {
+          "name": "PEX114_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX114 questions= 27 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX114\\PEX114.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX114_make_html.log"
+        },
+        {
+          "name": "PEX114_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX114/FF0820#L20 → 单选题答案非法：'断开    断路    右    6    B    在电压'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（4 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX114_make_jsonl.log"
+        },
+        {
+          "name": "PEX208_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX208] trimmed 4 media images (black border) | PEX208 tokens= 42 orig_imgs= 7 sol_imgs= 13 sol_lines= 91",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX208_build_papers.log"
+        },
+        {
+          "name": "PEX208_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX063 : 23 题 | 第15章 电流和电路（B卷·能力提升） | PEX114 : 27 题 | 第17章 欧姆定律单元测试卷（A卷基础篇） | PEX208 : 0 题 | 17.1 电流与电压和电阻的关系",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX208_gen_meta_new.log"
+        },
+        {
+          "name": "PEX208_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX208_make_html.log"
+        },
+        {
+          "name": "PEX053_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX053] trimmed 4 media images (black border) | PEX053 tokens= 154 orig_imgs= 49 sol_imgs= 58 sol_lines= 331",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX053_build_papers.log"
+        },
+        {
+          "name": "PEX053_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX114 : 27 题 | 第17章 欧姆定律单元测试卷（A卷基础篇） | PEX208 : 0 题 | 17.1 电流与电压和电阻的关系 | PEX053 : 29 题 | 第十五章 电流和电路（选拔卷）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX053_gen_meta_new.log"
+        },
+        {
+          "name": "PEX053_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX053 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX053\\PEX053.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX053_make_html.log"
+        },
+        {
+          "name": "PEX053_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX053/EAC72B#L3 → 单选题答案非法：'见解析'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（44 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX053_make_jsonl.log"
+        },
+        {
+          "name": "PEX064_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX064] auto-converted 15 WMF/EMF images to PNG | PEX064 tokens= 97 orig_imgs= 20 sol_imgs= 21 sol_lines= 207",
+          "blocked": false,
+          "secs": 1.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX064_build_papers.log"
+        },
+        {
+          "name": "PEX064_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX208 : 0 题 | 17.1 电流与电压和电阻的关系 | PEX053 : 29 题 | 第十五章 电流和电路（选拔卷） | PEX064 : 23 题 | 第16章 电压 电阻（A卷·夯实基础）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX064_gen_meta_new.log"
+        },
+        {
+          "name": "PEX064_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX064 questions= 23 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX064\\PEX064.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX064_make_html.log"
+        },
+        {
+          "name": "PEX064_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX064/42FF58#L14 → sol_q14_image11.png：浅灰水印带占比 12.1%（白底 45.7%，灰度众数 0.06，纹理 0.057，彩色 3.8%），高置信网站斜向水印（须先清洗再入库） | ❌ 质检未通过（8 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX064_make_jsonl.log"
+        },
+        {
+          "name": "PEX070_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX070] auto-converted 22 WMF/EMF images to PNG | PEX070 tokens= 78 orig_imgs= 13 sol_imgs= 15 sol_lines= 215",
+          "blocked": false,
+          "secs": 2.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX070_build_papers.log"
+        },
+        {
+          "name": "PEX070_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX053 : 29 题 | 第十五章 电流和电路（选拔卷） | PEX064 : 23 题 | 第16章 电压 电阻（A卷·夯实基础） | PEX070 : 22 题 | 第19章 生活用电（A卷·夯实基础）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX070_gen_meta_new.log"
+        },
+        {
+          "name": "PEX070_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX070 questions= 22 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX070\\PEX070.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX070_make_html.log"
+        },
+        {
+          "name": "PEX070_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX070/BFC49E#L1 → 题干残留排版图注 '第1题图'（上下文：…障可能是（　　）    第1题图…） | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX070_make_jsonl.log"
+        },
+        {
+          "name": "PEX106_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX106] auto-converted 23 WMF/EMF images to PNG | PEX106 tokens= 222 orig_imgs= 14 sol_imgs= 14 sol_lines= 567",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX106_build_papers.log"
+        },
+        {
+          "name": "PEX106_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX064 : 23 题 | 第16章 电压 电阻（A卷·夯实基础） | PEX070 : 22 题 | 第19章 生活用电（A卷·夯实基础） | PEX106 : 28 题 | 第13章 内能单元测试卷（A卷·夯实基础）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX106_gen_meta_new.log"
+        },
+        {
+          "name": "PEX106_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX106 questions= 28 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX106\\PEX106.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX106_make_html.log"
+        },
+        {
+          "name": "PEX106_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX106/FB65F3#L25 → 单选题答案非法：'反射    145    B    5.5×10⁴    制'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（1 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX106_make_jsonl.log"
+        },
+        {
+          "name": "PEX112_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX112] trimmed 3 media images (black border) | [PEX112] auto-converted 48 WMF/EMF images to PNG | PEX112 tokens= 256 orig_imgs= 30 sol_imgs= 36 sol_lines= 678",
+          "blocked": false,
+          "secs": 3.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX112_build_papers.log"
+        },
+        {
+          "name": "PEX112_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX070 : 22 题 | 第19章 生活用电（A卷·夯实基础） | PEX106 : 28 题 | 第13章 内能单元测试卷（A卷·夯实基础） | PEX112 : 29 题 | 第16章 电压  电阻单元测试卷（A卷·夯实基础）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX112_gen_meta_new.log"
+        },
+        {
+          "name": "PEX112_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX112 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX112\\PEX112.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX112_make_html.log"
+        },
+        {
+          "name": "PEX112_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX112/01BA82#L6 → 选项高度同质化（4选项仅有 2 种内容：['接线柱、', '接线柱A、']），判定为公式丢失残桩 | ❌ 质检未通过（4 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX112_make_jsonl.log"
+        },
+        {
+          "name": "PEX213_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX213] trimmed 20 media images (black border) | [PEX213] auto-converted 19 WMF/EMF images to PNG | PEX213 tokens= 107 orig_imgs= 31 sol_imgs= 66 sol_lines= 284",
+          "blocked": false,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX213_build_papers.log"
+        },
+        {
+          "name": "PEX213_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX106 : 28 题 | 第13章 内能单元测试卷（A卷·夯实基础） | PEX112 : 29 题 | 第16章 电压  电阻单元测试卷（A卷·夯实基础） | PEX213 : 8 题 | 17.6 《欧姆定律》单元考试达标检测试题",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX213_gen_meta_new.log"
+        },
+        {
+          "name": "PEX213_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX213 questions= 21 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX213\\PEX213.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX213_make_html.log"
+        },
+        {
+          "name": "PEX213_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX213/3F6C0B#L2 → 单选题答案非法：'（1）8V'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（9 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX213_make_jsonl.log"
+        },
+        {
+          "name": "PEX262_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX262] trimmed 2 media images (black border) | [PEX262] auto-converted 85 WMF/EMF images to PNG | PEX262 tokens= 298 orig_imgs= 33 sol_imgs= 33 sol_lines= 629",
+          "blocked": false,
+          "secs": 5.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX262_build_papers.log"
+        },
+        {
+          "name": "PEX262_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX112 : 29 题 | 第16章 电压  电阻单元测试卷（A卷·夯实基础） | PEX213 : 8 题 | 17.6 《欧姆定律》单元考试达标检测试题 | PEX262 : 0 题 | 18.2 电功率",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX262_gen_meta_new.log"
+        },
+        {
+          "name": "PEX262_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX262_make_html.log"
+        },
+        {
+          "name": "PEX057_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX057 tokens= 128 orig_imgs= 18 sol_imgs= 41 sol_lines= 323",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX057_build_papers.log"
+        },
+        {
+          "name": "PEX057_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX213 : 8 题 | 17.6 《欧姆定律》单元考试达标检测试题 | PEX262 : 0 题 | 18.2 电功率 | PEX057 : 28 题 | 第十四章 内能的利用（选拔卷）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX057_gen_meta_new.log"
+        },
+        {
+          "name": "PEX057_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "main_t, rel_t, diff = mapping[n] | ~~~~~~~^^^ | KeyError: 17",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX057_make_html.log"
+        },
+        {
+          "name": "PEX110_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX110] auto-converted 12 WMF/EMF images to PNG | PEX110 tokens= 251 orig_imgs= 34 sol_imgs= 39 sol_lines= 574",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX110_build_papers.log"
+        },
+        {
+          "name": "PEX110_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX262 : 0 题 | 18.2 电功率 | PEX057 : 28 题 | 第十四章 内能的利用（选拔卷） | PEX110 : 27 题 | 第15章 电流和电路单元测试卷（A卷·夯实基础）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX110_gen_meta_new.log"
+        },
+        {
+          "name": "PEX110_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX110 questions= 27 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX110\\PEX110.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX110_make_html.log"
+        },
+        {
+          "name": "PEX110_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX110/CD2A72#L22 → 单选题答案非法：'让它能够自由转动    不同    不同    两    A'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（6 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX110_make_jsonl.log"
+        },
+        {
+          "name": "PEX255_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX255 tokens= 135 orig_imgs= 14 sol_imgs= 14 sol_lines= 246",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX255_build_papers.log"
+        },
+        {
+          "name": "PEX255_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX057 : 28 题 | 第十四章 内能的利用（选拔卷） | PEX110 : 27 题 | 第15章 电流和电路单元测试卷（A卷·夯实基础） | PEX255 : 0 题 | 16.3+电阻",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX255_gen_meta_new.log"
+        },
+        {
+          "name": "PEX255_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX255_make_html.log"
+        },
+        {
+          "name": "PEX117_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX117] auto-converted 139 WMF/EMF images to PNG | PEX117 tokens= 128 orig_imgs= 30 sol_imgs= 33 sol_lines= 414",
+          "blocked": false,
+          "secs": 7.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX117_build_papers.log"
+        },
+        {
+          "name": "PEX117_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX110 : 27 题 | 第15章 电流和电路单元测试卷（A卷·夯实基础） | PEX255 : 0 题 | 16.3+电阻 | PEX117 : 27 题 | 第18章电功率单元测试卷（B卷提升篇）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX117_gen_meta_new.log"
+        },
+        {
+          "name": "PEX117_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX117 questions= 27 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX117\\PEX117.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX117_make_html.log"
+        },
+        {
+          "name": "PEX117_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX117/3F3D4A#L20 → 答案为空或占位语 '见解析' | ❌ 质检未通过（2 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX117_make_jsonl.log"
+        },
+        {
+          "name": "PEX119_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX119] auto-converted 42 WMF/EMF images to PNG | PEX119 tokens= 123 orig_imgs= 33 sol_imgs= 41 sol_lines= 327",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX119_build_papers.log"
+        },
+        {
+          "name": "PEX119_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX255 : 0 题 | 16.3+电阻 | PEX117 : 27 题 | 第18章电功率单元测试卷（B卷提升篇） | PEX119 : 28 题 | 第19章生活用电单元测试卷（B卷提升篇）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX119_gen_meta_new.log"
+        },
+        {
+          "name": "PEX119_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX119 questions= 28 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX119\\PEX119.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX119_make_html.log"
+        },
+        {
+          "name": "PEX119_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX119/9BCC16#L23 → 答案为空或占位语 '见解析' | ❌ 质检未通过（2 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX119_make_jsonl.log"
+        },
+        {
+          "name": "PEX222_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX222] trimmed 9 media images (black border) | [PEX222] auto-converted 4 WMF/EMF images to PNG | PEX222 tokens= 123 orig_imgs= 20 sol_imgs= 24 sol_lines= 279",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX222_build_papers.log"
+        },
+        {
+          "name": "PEX222_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX117 : 27 题 | 第18章电功率单元测试卷（B卷提升篇） | PEX119 : 28 题 | 第19章生活用电单元测试卷（B卷提升篇） | PEX222 : 11 题 | 19.5 《生活用电》单元考试达标检测试题",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX222_gen_meta_new.log"
+        },
+        {
+          "name": "PEX222_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX222 questions= 29 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX222\\PEX222.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX222_make_html.log"
+        },
+        {
+          "name": "PEX222_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX222/0E45CB#L3 → 单选题答案非法：'（1）220（2）36（3）右 （4）零'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（27 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX222_make_jsonl.log"
+        },
+        {
+          "name": "PEX244_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX244 tokens= 394 orig_imgs= 14 sol_imgs= 14 sol_lines= 611",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX244_build_papers.log"
+        },
+        {
+          "name": "PEX244_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX119 : 28 题 | 第19章生活用电单元测试卷（B卷提升篇） | PEX222 : 11 题 | 19.5 《生活用电》单元考试达标检测试题 | PEX244 : 0 题 | 13.3   比热容",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX244_gen_meta_new.log"
+        },
+        {
+          "name": "PEX244_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX244_make_html.log"
+        },
+        {
+          "name": "PEX068_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX068] auto-converted 60 WMF/EMF images to PNG | PEX068 tokens= 109 orig_imgs= 20 sol_imgs= 20 sol_lines= 256",
+          "blocked": false,
+          "secs": 3.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX068_build_papers.log"
+        },
+        {
+          "name": "PEX068_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX222 : 11 题 | 19.5 《生活用电》单元考试达标检测试题 | PEX244 : 0 题 | 13.3   比热容 | PEX068 : 23 题 | 第18章 电功率（A卷·夯实基础）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX068_gen_meta_new.log"
+        },
+        {
+          "name": "PEX068_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX068 questions= 23 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX068\\PEX068.html",
+          "blocked": false,
+          "secs": 0.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX068_make_html.log"
+        },
+        {
+          "name": "PEX068_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX068/3DD36B#L6 → 题干含显式看图提法 '图中' 但无任何配图（非自画作图题，判为丢图） | ❌ 质检未通过（5 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX068_make_jsonl.log"
+        },
+        {
+          "name": "PEX094_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX094] trimmed 2 media images (black border) | [PEX094] auto-converted 71 WMF/EMF images to PNG | PEX094 tokens= 341 orig_imgs= 25 sol_imgs= 26 sol_lines= 579",
+          "blocked": false,
+          "secs": 4.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX094_build_papers.log"
+        },
+        {
+          "name": "PEX094_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX244 : 0 题 | 13.3   比热容 | PEX068 : 23 题 | 第18章 电功率（A卷·夯实基础） | PEX094 : 0 题 | 第十四章  内能的利用—（人教版）",
+          "blocked": false,
+          "secs": 0.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX094_gen_meta_new.log"
+        },
+        {
+          "name": "PEX094_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "chap_str = f\"第{chaps[0]}~{chaps[-1]}章\" if len(chaps) > 1 else f\"第{chaps[0]}章\" | ~~~~~^^^ | IndexError: list index out of range",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX094_make_html.log"
+        },
+        {
+          "name": "PEX107_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX107] auto-converted 31 WMF/EMF images to PNG | PEX107 tokens= 218 orig_imgs= 21 sol_imgs= 21 sol_lines= 560",
+          "blocked": false,
+          "secs": 3.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX107_build_papers.log"
+        },
+        {
+          "name": "PEX107_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX068 : 23 题 | 第18章 电功率（A卷·夯实基础） | PEX094 : 0 题 | 第十四章  内能的利用—（人教版） | PEX107 : 28 题 | 第13章 内能单元测试卷（B卷·提升能力）",
+          "blocked": false,
+          "secs": 0.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX107_gen_meta_new.log"
+        },
+        {
+          "name": "PEX107_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX107 questions= 28 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX107\\PEX107.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX107_make_html.log"
+        },
+        {
+          "name": "PEX107_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX107/244BAA#L26 → image31.jpeg：浅灰水印带占比 17.7%（白底 74.4%，灰度众数 0.10，纹理 0.228，彩色 0.0%），高置信网站斜向水印（须先清洗再入库） | ❌ 质检未通过（5 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX107_make_jsonl.log"
+        },
+        {
+          "name": "PEX116_build_papers",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[PEX116] trimmed 4 media images (black border) | [PEX116] auto-converted 103 WMF/EMF images to PNG | PEX116 tokens= 141 orig_imgs= 33 sol_imgs= 38 sol_lines= 416",
+          "blocked": false,
+          "secs": 7.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX116_build_papers.log"
+        },
+        {
+          "name": "PEX116_gen_meta_new",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX094 : 0 题 | 第十四章  内能的利用—（人教版） | PEX107 : 28 题 | 第13章 内能单元测试卷（B卷·提升能力） | PEX116 : 28 题 | 第18章 电功率单元测试卷（A卷基础篇）",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX116_gen_meta_new.log"
+        },
+        {
+          "name": "PEX116_make_html",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "PEX116 questions= 28 -> D:\\zy\\test\\work_phys9_scan\\papers\\PEX116\\PEX116.html",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX116_make_html.log"
+        },
+        {
+          "name": "PEX116_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_phys9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· PEX116/FF8588#L26 → 单选题答案非法：'力的作用是相互的    D    串联    4∶1'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（4 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（逐条写 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\物理__PEX116_make_jsonl.log"
+        }
+      ],
+      "started_at": "2026-11-16T03:54:47",
+      "error": "only 1/5 papers passed generation gate",
+      "finished_at": "2026-11-16T04:00:01",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261116_物理_preview.html"
+    },
+    "数学": {
+      "status": "FAILED",
+      "pids": [],
+      "rejected": [
+        "M317",
+        "M069",
+        "M074",
+        "M321",
+        "M319",
+        "M320",
+        "M318",
+        "M347",
+        "M316",
+        "M343",
+        "M346",
+        "M341",
+        "M338",
+        "M336",
+        "M340",
+        "M276",
+        "M351",
+        "M322",
+        "M324",
+        "M342",
+        "M326",
+        "M345",
+        "M267",
+        "M349",
+        "M339",
+        "M334",
+        "M328",
+        "M325",
+        "M337",
+        "M302",
+        "M353",
+        "M354",
+        "M327",
+        "M335",
+        "M266",
+        "M303",
+        "M333",
+        "M269",
+        "M263",
+        "M310",
+        "M311",
+        "M274",
+        "M268",
+        "M308",
+        "M270",
+        "M273",
+        "M306",
+        "M264",
+        "M307",
+        "M271",
+        "M299",
+        "M277",
+        "M298",
+        "M265",
+        "M300",
+        "M272",
+        "M278",
+        "M279",
+        "M284",
+        "M286"
+      ],
+      "steps": [
+        {
+          "name": "M317_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M317] trimmed 1 media images (black border) | [M317] Extracted: 202 tokens in orig, 0 lines in sol, 6 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M317_build_papers.log"
+        },
+        {
+          "name": "M317_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M317] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M317\\M317.html (33 questions)",
+          "blocked": false,
+          "secs": 1.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M317_make_html.log"
+        },
+        {
+          "name": "M317_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M317/7B1B24#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（12 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M317_make_jsonl.log"
+        },
+        {
+          "name": "M069_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M069] Extracted: 81 tokens in orig, 0 lines in sol, 22 media files saved.",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M069_build_papers.log"
+        },
+        {
+          "name": "M069_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M069] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M069\\M069.html (26 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M069_make_html.log"
+        },
+        {
+          "name": "M069_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M069/EB7EE5#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（18 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M069_make_jsonl.log"
+        },
+        {
+          "name": "M074_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M074] Extracted: 80 tokens in orig, 0 lines in sol, 5 media files saved.",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M074_build_papers.log"
+        },
+        {
+          "name": "M074_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M074] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M074\\M074.html (26 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M074_make_html.log"
+        },
+        {
+          "name": "M074_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M074/DD57E1#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（12 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M074_make_jsonl.log"
+        },
+        {
+          "name": "M321_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M321] trimmed 1 media images (black border) | [M321] Extracted: 174 tokens in orig, 0 lines in sol, 12 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M321_build_papers.log"
+        },
+        {
+          "name": "M321_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M321] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M321\\M321.html (25 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M321_make_html.log"
+        },
+        {
+          "name": "M321_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M321/DC4467#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（9 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M321_make_jsonl.log"
+        },
+        {
+          "name": "M319_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M319] trimmed 1 media images (black border) | [M319] Extracted: 129 tokens in orig, 0 lines in sol, 6 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M319_build_papers.log"
+        },
+        {
+          "name": "M319_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M319] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M319\\M319.html (18 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M319_make_html.log"
+        },
+        {
+          "name": "M319_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M319/EC0EA8#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（5 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M319_make_jsonl.log"
+        },
+        {
+          "name": "M320_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M320] trimmed 1 media images (black border) | [M320] Extracted: 87 tokens in orig, 0 lines in sol, 6 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M320_build_papers.log"
+        },
+        {
+          "name": "M320_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M320] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M320\\M320.html (18 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M320_make_html.log"
+        },
+        {
+          "name": "M320_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M320/F537FD#L4 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（9 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M320_make_jsonl.log"
+        },
+        {
+          "name": "M318_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M318] trimmed 1 media images (black border) | [M318] Extracted: 105 tokens in orig, 0 lines in sol, 6 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M318_build_papers.log"
+        },
+        {
+          "name": "M318_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M318] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M318\\M318.html (16 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M318_make_html.log"
+        },
+        {
+          "name": "M318_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M318/D3906C#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（4 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 2.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M318_make_jsonl.log"
+        },
+        {
+          "name": "M347_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M347] trimmed 1 media images (black border) | [M347] Extracted: 109 tokens in orig, 0 lines in sol, 3 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 0.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M347_build_papers.log"
+        },
+        {
+          "name": "M347_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M347] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M347\\M347.html (16 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M347_make_html.log"
+        },
+        {
+          "name": "M347_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M347/EA6948#L10 → 小题编号出现跳跃中断（从 Q8 突变为 Q10，缺失题号 Q9），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（22 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M347_make_jsonl.log"
+        },
+        {
+          "name": "M316_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M316] trimmed 1 media images (black border) | [M316] Extracted: 82 tokens in orig, 0 lines in sol, 9 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M316_build_papers.log"
+        },
+        {
+          "name": "M316_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M316] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M316\\M316.html (15 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M316_make_html.log"
+        },
+        {
+          "name": "M316_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M316/B68C79#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（7 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M316_make_jsonl.log"
+        },
+        {
+          "name": "M343_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M343] trimmed 1 media images (black border) | [M343] Extracted: 152 tokens in orig, 0 lines in sol, 10 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M343_build_papers.log"
+        },
+        {
+          "name": "M343_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M343] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M343\\M343.html (24 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M343_make_html.log"
+        },
+        {
+          "name": "M343_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M343），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M343_make_jsonl.log"
+        },
+        {
+          "name": "M346_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M346] trimmed 1 media images (black border) | [M346] auto-converted 1 WMF/EMF images to PNG | [M346] Extracted: 100 tokens in orig, 0 lines in sol, 4 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 5.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M346_build_papers.log"
+        },
+        {
+          "name": "M346_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M346] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M346\\M346.html (22 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M346_make_html.log"
+        },
+        {
+          "name": "M346_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M346/C859EA#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（33 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M346_make_jsonl.log"
+        },
+        {
+          "name": "M341_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M341] trimmed 1 media images (black border) | [M341] Extracted: 79 tokens in orig, 0 lines in sol, 9 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 9.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M341_build_papers.log"
+        },
+        {
+          "name": "M341_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M341] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M341\\M341.html (17 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M341_make_html.log"
+        },
+        {
+          "name": "M341_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M341），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 3.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M341_make_jsonl.log"
+        },
+        {
+          "name": "M338_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M338] trimmed 1 media images (black border) | [M338] Extracted: 121 tokens in orig, 0 lines in sol, 21 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 8.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M338_build_papers.log"
+        },
+        {
+          "name": "M338_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M338] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M338\\M338.html (16 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M338_make_html.log"
+        },
+        {
+          "name": "M338_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M338），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M338_make_jsonl.log"
+        },
+        {
+          "name": "M336_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M336] trimmed 1 media images (black border) | [M336] Extracted: 114 tokens in orig, 0 lines in sol, 16 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 13.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M336_build_papers.log"
+        },
+        {
+          "name": "M336_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M336] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M336\\M336.html (18 questions)",
+          "blocked": false,
+          "secs": 1.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M336_make_html.log"
+        },
+        {
+          "name": "M336_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M336），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M336_make_jsonl.log"
+        },
+        {
+          "name": "M340_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M340] trimmed 1 media images (black border) | [M340] auto-converted 2 WMF/EMF images to PNG | [M340] Extracted: 171 tokens in orig, 0 lines in sol, 12 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 11.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M340_build_papers.log"
+        },
+        {
+          "name": "M340_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M340] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M340\\M340.html (29 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M340_make_html.log"
+        },
+        {
+          "name": "M340_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M340），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M340_make_jsonl.log"
+        },
+        {
+          "name": "M276_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M276] auto-converted 3 WMF/EMF images to PNG | [M276] Extracted: 63 tokens in orig, 0 lines in sol, 7 media files saved.",
+          "blocked": false,
+          "secs": 1.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M276_build_papers.log"
+        },
+        {
+          "name": "M276_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M276] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M276\\M276.html (21 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M276_make_html.log"
+        },
+        {
+          "name": "M276_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M276/A0820F#L25 → 小题编号出现跳跃中断（从 Q15 突变为 Q25，缺失题号 Q16），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（7 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M276_make_jsonl.log"
+        },
+        {
+          "name": "M351_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M351] trimmed 1 media images (black border) | [M351] Extracted: 161 tokens in orig, 0 lines in sol, 15 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 23.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M351_build_papers.log"
+        },
+        {
+          "name": "M351_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M351] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M351\\M351.html (23 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M351_make_html.log"
+        },
+        {
+          "name": "M351_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M351），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M351_make_jsonl.log"
+        },
+        {
+          "name": "M322_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M322] trimmed 1 media images (black border) | [M322] Extracted: 103 tokens in orig, 0 lines in sol, 13 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 25.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M322_build_papers.log"
+        },
+        {
+          "name": "M322_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M322] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M322\\M322.html (19 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M322_make_html.log"
+        },
+        {
+          "name": "M322_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M322），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M322_make_jsonl.log"
+        },
+        {
+          "name": "M324_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M324] trimmed 1 media images (black border) | [M324] auto-converted 1 WMF/EMF images to PNG | [M324] Extracted: 345 tokens in orig, 0 lines in sol, 23 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 34.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M324_build_papers.log"
+        },
+        {
+          "name": "M324_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "C:\\Users\\zy\\.workbuddy\\binaries\\python\\envs\\default\\Lib\\site-packages\\PIL\\Image.py:3578: DecompressionBombWarning: Image size (95386234 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack. | warnings.warn( | [M324] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M324\\M324.html (47 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M324_make_html.log"
+        },
+        {
+          "name": "M324_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M324），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M324_make_jsonl.log"
+        },
+        {
+          "name": "M342_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M342] trimmed 1 media images (black border) | [M342] auto-converted 1 WMF/EMF images to PNG | [M342] Extracted: 132 tokens in orig, 0 lines in sol, 16 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 27.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M342_build_papers.log"
+        },
+        {
+          "name": "M342_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M342] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M342\\M342.html (26 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M342_make_html.log"
+        },
+        {
+          "name": "M342_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M342），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 2.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M342_make_jsonl.log"
+        },
+        {
+          "name": "M326_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M326] trimmed 1 media images (black border) | [M326] Extracted: 143 tokens in orig, 0 lines in sol, 16 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 30.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M326_build_papers.log"
+        },
+        {
+          "name": "M326_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M326] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M326\\M326.html (17 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M326_make_html.log"
+        },
+        {
+          "name": "M326_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M326），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 5.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M326_make_jsonl.log"
+        },
+        {
+          "name": "M345_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M345] trimmed 1 media images (black border) | [M345] auto-converted 1 WMF/EMF images to PNG | [M345] Extracted: 144 tokens in orig, 0 lines in sol, 19 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 31.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M345_build_papers.log"
+        },
+        {
+          "name": "M345_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M345] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M345\\M345.html (17 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M345_make_html.log"
+        },
+        {
+          "name": "M345_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M345），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 5.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M345_make_jsonl.log"
+        },
+        {
+          "name": "M267_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M267] auto-converted 10 WMF/EMF images to PNG | [M267] Extracted: 60 tokens in orig, 0 lines in sol, 16 media files saved.",
+          "blocked": false,
+          "secs": 10.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M267_build_papers.log"
+        },
+        {
+          "name": "M267_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M267] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M267\\M267.html (25 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M267_make_html.log"
+        },
+        {
+          "name": "M267_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M267），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 6.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M267_make_jsonl.log"
+        },
+        {
+          "name": "M349_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M349] trimmed 1 media images (black border) | [M349] Extracted: 138 tokens in orig, 0 lines in sol, 25 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 38.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M349_build_papers.log"
+        },
+        {
+          "name": "M349_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M349] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M349\\M349.html (22 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M349_make_html.log"
+        },
+        {
+          "name": "M349_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M349），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 5.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M349_make_jsonl.log"
+        },
+        {
+          "name": "M339_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M339] trimmed 1 media images (black border) | [M339] Extracted: 113 tokens in orig, 0 lines in sol, 21 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 38.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M339_build_papers.log"
+        },
+        {
+          "name": "M339_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M339] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M339\\M339.html (17 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M339_make_html.log"
+        },
+        {
+          "name": "M339_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M339），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 5.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M339_make_jsonl.log"
+        },
+        {
+          "name": "M334_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M334] trimmed 1 media images (black border) | [M334] Extracted: 113 tokens in orig, 0 lines in sol, 24 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 43.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M334_build_papers.log"
+        },
+        {
+          "name": "M334_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M334] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M334\\M334.html (16 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M334_make_html.log"
+        },
+        {
+          "name": "M334_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M334），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 4.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M334_make_jsonl.log"
+        },
+        {
+          "name": "M328_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M328] trimmed 1 media images (black border) | [M328] Extracted: 186 tokens in orig, 0 lines in sol, 37 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 48.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M328_build_papers.log"
+        },
+        {
+          "name": "M328_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M328] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M328\\M328.html (27 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M328_make_html.log"
+        },
+        {
+          "name": "M328_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M328），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 6.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M328_make_jsonl.log"
+        },
+        {
+          "name": "M325_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M325] trimmed 1 media images (black border) | [M325] Extracted: 266 tokens in orig, 0 lines in sol, 18 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 54.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M325_build_papers.log"
+        },
+        {
+          "name": "M325_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M325] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M325\\M325.html (34 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M325_make_html.log"
+        },
+        {
+          "name": "M325_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M325），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 7.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M325_make_jsonl.log"
+        },
+        {
+          "name": "M337_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M337] trimmed 1 media images (black border) | [M337] Extracted: 239 tokens in orig, 0 lines in sol, 38 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 49.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M337_build_papers.log"
+        },
+        {
+          "name": "M337_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M337] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M337\\M337.html (32 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M337_make_html.log"
+        },
+        {
+          "name": "M337_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M337），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 7.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M337_make_jsonl.log"
+        },
+        {
+          "name": "M302_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M302] trimmed 2 media images (black border) | [M302] auto-converted 9 WMF/EMF images to PNG | [M302] Extracted: 41 tokens in orig, 54 lines in sol, 26 media files saved, 2 images trimmed black borders.",
+          "blocked": false,
+          "secs": 1.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M302_build_papers.log"
+        },
+        {
+          "name": "M302_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M302] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M302\\M302.html (16 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M302_make_html.log"
+        },
+        {
+          "name": "M302_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M302/377C6C#L4 → 知识点来自兜底占位，未完成真实映射：orig=['unmapped_no_match'] / 题干高置信度召回: C_063 | A树按源卷章节纠偏 | ❌ 质检未通过（3 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 3.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M302_make_jsonl.log"
+        },
+        {
+          "name": "M353_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M353] trimmed 1 media images (black border) | [M353] auto-converted 3 WMF/EMF images to PNG | [M353] Extracted: 123 tokens in orig, 0 lines in sol, 16 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 28.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M353_build_papers.log"
+        },
+        {
+          "name": "M353_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M353] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M353\\M353.html (22 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M353_make_html.log"
+        },
+        {
+          "name": "M353_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M353），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 6.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M353_make_jsonl.log"
+        },
+        {
+          "name": "M354_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M354] trimmed 1 media images (black border) | [M354] auto-converted 1 WMF/EMF images to PNG | [M354] Extracted: 200 tokens in orig, 0 lines in sol, 30 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 57.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M354_build_papers.log"
+        },
+        {
+          "name": "M354_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M354] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M354\\M354.html (23 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M354_make_html.log"
+        },
+        {
+          "name": "M354_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M354），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 5.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M354_make_jsonl.log"
+        },
+        {
+          "name": "M327_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M327] trimmed 1 media images (black border) | [M327] auto-converted 3 WMF/EMF images to PNG | [M327] Extracted: 330 tokens in orig, 0 lines in sol, 29 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 47.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M327_build_papers.log"
+        },
+        {
+          "name": "M327_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "C:\\Users\\zy\\.workbuddy\\binaries\\python\\envs\\default\\Lib\\site-packages\\PIL\\Image.py:3578: DecompressionBombWarning: Image size (92057680 pixels) exceeds limit of 89478485 pixels, could be decompression bomb DOS attack. | warnings.warn( | [M327] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M327\\M327.html (32 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M327_make_html.log"
+        },
+        {
+          "name": "M327_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M327），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 7.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M327_make_jsonl.log"
+        },
+        {
+          "name": "M335_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M335] trimmed 1 media images (black border) | [M335] auto-converted 1 WMF/EMF images to PNG | [M335] Extracted: 111 tokens in orig, 0 lines in sol, 25 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 59.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M335_build_papers.log"
+        },
+        {
+          "name": "M335_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M335] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M335\\M335.html (17 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M335_make_html.log"
+        },
+        {
+          "name": "M335_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M335），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 4.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M335_make_jsonl.log"
+        },
+        {
+          "name": "M266_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M266] auto-converted 12 WMF/EMF images to PNG | [M266] Extracted: 57 tokens in orig, 0 lines in sol, 17 media files saved.",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M266_build_papers.log"
+        },
+        {
+          "name": "M266_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M266] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M266\\M266.html (25 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M266_make_html.log"
+        },
+        {
+          "name": "M266_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M266/62539E#L12 → 小题编号出现跳跃中断（从 Q8 突变为 Q12，缺失题号 Q9），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（32 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M266_make_jsonl.log"
+        },
+        {
+          "name": "M303_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M303] trimmed 2 media images (black border) | [M303] auto-converted 12 WMF/EMF images to PNG | [M303] Extracted: 59 tokens in orig, 0 lines in sol, 17 media files saved, 2 images trimmed black borders.",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M303_build_papers.log"
+        },
+        {
+          "name": "M303_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M303] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M303\\M303.html (25 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M303_make_html.log"
+        },
+        {
+          "name": "M303_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M303/A52631#L12 → 小题编号出现跳跃中断（从 Q8 突变为 Q12，缺失题号 Q9），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（32 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 6.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M303_make_jsonl.log"
+        },
+        {
+          "name": "M333_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M333] trimmed 1 media images (black border) | [M333] Extracted: 120 tokens in orig, 0 lines in sol, 27 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 69.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M333_build_papers.log"
+        },
+        {
+          "name": "M333_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M333] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M333\\M333.html (16 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M333_make_html.log"
+        },
+        {
+          "name": "M333_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M333），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 4.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M333_make_jsonl.log"
+        },
+        {
+          "name": "M269_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M269] auto-converted 14 WMF/EMF images to PNG | [M269] Extracted: 157 tokens in orig, 0 lines in sol, 37 media files saved.",
+          "blocked": false,
+          "secs": 4.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M269_build_papers.log"
+        },
+        {
+          "name": "M269_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M269] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M269\\M269.html (54 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M269_make_html.log"
+        },
+        {
+          "name": "M269_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M269/C2D43F#L3 → 题干退化（仅 1 字符：'C'） | ❌ 质检未通过（76 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 11.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M269_make_jsonl.log"
+        },
+        {
+          "name": "M263_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M263] auto-converted 13 WMF/EMF images to PNG | [M263] Extracted: 203 tokens in orig, 0 lines in sol, 15 media files saved.",
+          "blocked": false,
+          "secs": 1.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M263_build_papers.log"
+        },
+        {
+          "name": "M263_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M263] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M263\\M263.html (74 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M263_make_html.log"
+        },
+        {
+          "name": "M263_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M263/529EB0#L3 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（58 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 14.2,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M263_make_jsonl.log"
+        },
+        {
+          "name": "M310_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M310] auto-converted 13 WMF/EMF images to PNG | [M310] Extracted: 25 tokens in orig, 15 lines in sol, 13 media files saved.",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M310_build_papers.log"
+        },
+        {
+          "name": "M310_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M310] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M310\\M310.html (17 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M310_make_html.log"
+        },
+        {
+          "name": "M310_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M310/B22898#L7 → 章节错挂：第二十五章 概率初步 / 25.3 用频率估计概率 <- 圆周角定理及其推论 | ❌ 质检未通过（21 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M310_make_jsonl.log"
+        },
+        {
+          "name": "M311_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M311] auto-converted 13 WMF/EMF images to PNG | [M311] Extracted: 30 tokens in orig, 12 lines in sol, 14 media files saved.",
+          "blocked": false,
+          "secs": 1.3,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M311_build_papers.log"
+        },
+        {
+          "name": "M311_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M311] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M311\\M311.html (16 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M311_make_html.log"
+        },
+        {
+          "name": "M311_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M311/2889A7#L5 → 章节错挂：第二十五章 概率初步 / 25.3 用频率估计概率 <- 圆周角定理及其推论 | ❌ 质检未通过（24 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M311_make_jsonl.log"
+        },
+        {
+          "name": "M274_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M274] auto-converted 15 WMF/EMF images to PNG | [M274] Extracted: 149 tokens in orig, 0 lines in sol, 32 media files saved.",
+          "blocked": false,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M274_build_papers.log"
+        },
+        {
+          "name": "M274_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M274] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M274\\M274.html (45 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M274_make_html.log"
+        },
+        {
+          "name": "M274_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M274/6C79F1#L8 → 题干退化（仅 1 字符：'D'） | ❌ 质检未通过（63 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 10.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M274_make_jsonl.log"
+        },
+        {
+          "name": "M268_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M268] auto-converted 28 WMF/EMF images to PNG | [M268] Extracted: 112 tokens in orig, 0 lines in sol, 37 media files saved.",
+          "blocked": false,
+          "secs": 19.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M268_build_papers.log"
+        },
+        {
+          "name": "M268_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M268] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M268\\M268.html (38 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M268_make_html.log"
+        },
+        {
+          "name": "M268_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M268/170117#L5 → 题干退化（仅 1 字符：'A'） | ❌ 质检未通过（56 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 11.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M268_make_jsonl.log"
+        },
+        {
+          "name": "M308_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M308] trimmed 1 media images (black border) | [M308] auto-converted 18 WMF/EMF images to PNG | [M308] Extracted: 30 tokens in orig, 86 lines in sol, 25 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 1.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M308_build_papers.log"
+        },
+        {
+          "name": "M308_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M308] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M308\\M308.html (16 questions)",
+          "blocked": false,
+          "secs": 0.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M308_make_html.log"
+        },
+        {
+          "name": "M308_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M308/BC0A17#L2 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（17 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M308_make_jsonl.log"
+        },
+        {
+          "name": "M270_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M270] auto-converted 20 WMF/EMF images to PNG | [M270] Extracted: 127 tokens in orig, 0 lines in sol, 29 media files saved.",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M270_build_papers.log"
+        },
+        {
+          "name": "M270_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M270] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M270\\M270.html (48 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M270_make_html.log"
+        },
+        {
+          "name": "M270_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M270/96581E#L3 → 题干退化（仅 1 字符：'A'） | ❌ 质检未通过（68 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 10.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M270_make_jsonl.log"
+        },
+        {
+          "name": "M273_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M273] auto-converted 21 WMF/EMF images to PNG | [M273] Extracted: 151 tokens in orig, 0 lines in sol, 43 media files saved.",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M273_build_papers.log"
+        },
+        {
+          "name": "M273_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M273] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M273\\M273.html (45 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M273_make_html.log"
+        },
+        {
+          "name": "M273_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M273/15EED6#L2 → 题干退化（仅 1 字符：'B'） | ❌ 质检未通过（66 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 9.5,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M273_make_jsonl.log"
+        },
+        {
+          "name": "M306_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M306] trimmed 1 media images (black border) | [M306] auto-converted 22 WMF/EMF images to PNG | [M306] Extracted: 46 tokens in orig, 117 lines in sol, 33 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 1.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M306_build_papers.log"
+        },
+        {
+          "name": "M306_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M306] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M306\\M306.html (17 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M306_make_html.log"
+        },
+        {
+          "name": "M306_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M306/C1FB50#L1 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（15 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.8,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M306_make_jsonl.log"
+        },
+        {
+          "name": "M264_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M264] auto-converted 25 WMF/EMF images to PNG | [M264] Extracted: 88 tokens in orig, 0 lines in sol, 40 media files saved.",
+          "blocked": false,
+          "secs": 1.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M264_build_papers.log"
+        },
+        {
+          "name": "M264_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M264] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M264\\M264.html (31 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M264_make_html.log"
+        },
+        {
+          "name": "M264_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M264/6F5C10#L11 → 小题编号出现跳跃中断（从 Q8 突变为 Q11，缺失题号 Q9），判定为源卷漏排题号导致题目被吞并粘连 | ❌ 质检未通过（46 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 7.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M264_make_jsonl.log"
+        },
+        {
+          "name": "M307_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M307] auto-converted 26 WMF/EMF images to PNG | [M307] Extracted: 56 tokens in orig, 43 lines in sol, 41 media files saved.",
+          "blocked": false,
+          "secs": 1.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M307_build_papers.log"
+        },
+        {
+          "name": "M307_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M307] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M307\\M307.html (20 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M307_make_html.log"
+        },
+        {
+          "name": "M307_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M307/190DB1#L6 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（22 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 5.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M307_make_jsonl.log"
+        },
+        {
+          "name": "M271_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M271] auto-converted 26 WMF/EMF images to PNG | [M271] Extracted: 90 tokens in orig, 0 lines in sol, 35 media files saved.",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M271_build_papers.log"
+        },
+        {
+          "name": "M271_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M271] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M271\\M271.html (43 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M271_make_html.log"
+        },
+        {
+          "name": "M271_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 3,
+          "ok": false,
+          "tail": "❌ 1 个卷存在缺失图片资产（M271），已中止，未写出。 | 修复：补齐/重绘 media/ 下对应图片（本卷的重绘脚本见 fix_m002_figs.py），再重跑。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked。",
+          "blocked": true,
+          "secs": 9.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M271_make_jsonl.log"
+        },
+        {
+          "name": "M299_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M299] trimmed 1 media images (black border) | [M299] auto-converted 30 WMF/EMF images to PNG | [M299] Extracted: 62 tokens in orig, 16 lines in sol, 51 media files saved, 1 images trimmed black borders.",
+          "blocked": false,
+          "secs": 2.0,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M299_build_papers.log"
+        },
+        {
+          "name": "M299_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M299] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M299\\M299.html (23 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M299_make_html.log"
+        },
+        {
+          "name": "M299_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M299/FF28B1#L1 → 单选题答案非法：'（源卷未提供可提取的答案，请对照原题求解；解析见下方）'（单选题答案必须为单个选项字母 A-F，防止长文解析串行污染） | ❌ 质检未通过（18 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 4.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M299_make_jsonl.log"
+        },
+        {
+          "name": "M277_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M277] auto-converted 32 WMF/EMF images to PNG | [M277] Extracted: 55 tokens in orig, 0 lines in sol, 36 media files saved.",
+          "blocked": false,
+          "secs": 1.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M277_build_papers.log"
+        },
+        {
+          "name": "M277_make_html",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 0,
+          "ok": true,
+          "tail": "[M277] Rendered Math HTML -> D:\\zy\\test\\work_math9_scan\\papers\\M277\\M277.html (28 questions)",
+          "blocked": false,
+          "secs": 0.9,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M277_make_html.log"
+        },
+        {
+          "name": "M277_make_jsonl",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 2,
+          "ok": false,
+          "tail": "· M277/6822EE#L17 → 题干退化（仅 1 字符：'.'） | ❌ 质检未通过（61 项阻断），已中止。修复后重跑 make_jsonl.py。 | 若确认为源卷固有缺陷、需先入库后清洗，追加 --allow-blocked（会给每条记录写入 _qc_override 留痕）。",
+          "blocked": true,
+          "secs": 7.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M277_make_jsonl.log"
+        },
+        {
+          "name": "M298_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1007,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M298\\\\media\"],\"targetCount\":1} | [M298] trimmed 1 media images (black border) | [M298] auto-converted 32 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M298_build_papers.log"
+        },
+        {
+          "name": "M265_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1026,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M265\\\\media\"],\"targetCount\":1} | [M265] auto-converted 42 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 1.6,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M265_build_papers.log"
+        },
+        {
+          "name": "M300_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1026,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M300\\\\media\"],\"targetCount\":1} | [M300] trimmed 4 media images (black border) | [M300] auto-converted 43 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M300_build_papers.log"
+        },
+        {
+          "name": "M272_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1032,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M272\\\\media\"],\"targetCount\":1} | [M272] auto-converted 47 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 3.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M272_build_papers.log"
+        },
+        {
+          "name": "M278_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1026,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M278\\\\media\"],\"targetCount\":1} | [M278] auto-converted 43 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 2.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M278_build_papers.log"
+        },
+        {
+          "name": "M279_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1028,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M279\\\\media\"],\"targetCount\":1} | [M279] auto-converted 44 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 2.4,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M279_build_papers.log"
+        },
+        {
+          "name": "M284_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1042,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M284\\\\media\"],\"targetCount\":1} | [M284] auto-converted 52 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 1.7,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M284_build_papers.log"
+        },
+        {
+          "name": "M286_build_papers",
+          "cwd": "D:\\zy\\test\\work_math9_scan",
+          "rc": 1,
+          "ok": false,
+          "tail": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":1064,\"threshold\":1000,\"scope\":\"turn\",\"targets\":[\"D:\\\\zy\\\\test\\\\work_math9_scan\\\\_tmp_wmf_stage\\\\papers\\\\M286\\\\media\"],\"targetCount\":1} | [M286] auto-converted 63 WMF/EMF images to PNG",
+          "blocked": false,
+          "secs": 2.1,
+          "log": "D:\\zy\\test\\state\\logs\\20261116\\数学__M286_build_papers.log"
+        }
+      ],
+      "started_at": "2026-11-16T04:00:40",
+      "note": "章级启发式默认 META（按源卷章号），精细度待人工复核",
+      "error": "only 0/5 papers passed generation gate",
+      "finished_at": "2026-11-16T04:20:26",
+      "preview_html": "D:\\zy\\project\\scheduled-outputs\\question-bank\\20261116_数学_preview.html"
+    }
+  },
+  "finalize": {
+    "at": "2026-11-16T04:26:23",
+    "steps": [
+      {
+        "name": "aggregate_chinese",
+        "ok": true
+      },
+      {
+        "name": "gate_物理",
+        "ok": false,
+        "rc": 1
+      },
+      {
+        "name": "gate_化学",
+        "ok": false,
+        "rc": 1
+      },
+      {
+        "name": "gate_数学",
+        "ok": true,
+        "rc": 0
+      },
+      {
+        "name": "gate_语文",
+        "ok": false,
+        "rc": 1
+      },
+      {
+        "name": "gate_全部",
+        "ok": false,
+        "rc": 1
+      }
+    ],
+    "gates": {
+      "物理": false,
+      "化学": false,
+      "数学": true,
+      "语文": false,
+      "全部": false
+    }
+  },
+  "warnings": [
+    "chinese incomplete (0/3), skip 语文 push/gate"
+  ]
+}
