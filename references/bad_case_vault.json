@@ -318932,6 +318932,330 @@
         }
       },
       "recorded_at": "2026-12-12 10:22:54"
+    },
+    {
+      "case_id": "CASE_FP_READABILITY_8A57C924C6_1797043075",
+      "fingerprint": "FP_READABILITY_8A57C924C6",
+      "defect": {
+        "dimension": "READABILITY",
+        "severity": "BLOCKER",
+        "target_field": "content.stem",
+        "evidence": "2 小问，answer 只到「（1）{{IMG_004}}」，第（2）问「A 的振幅」答案未进入 answer 字段；解析末段（振幅推导）完整但不可作答案核对。",
+        "root_cause": "ANS_SUBCOUNT",
+        "suggested_fix": "review_flags=['ANSWER_INCOMPLETE_MULTI_SUB', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题"
+      },
+      "question_snapshot": {
+        "question_id": "Q_PHYG2_C6AF5A79C8",
+        "subject": "物理",
+        "grade": "高二",
+        "domain": "物理学科基础",
+        "chapter_path": "第四章 运动和力的关系 / 3.牛顿第二定律",
+        "textbook_node_id": "T_SEC_53_03",
+        "topic_ids": [
+          "C_128"
+        ],
+        "topic_names": [
+          "牛顿第二定律与力学单位制"
+        ],
+        "q_type": "calculation",
+        "difficulty": "中",
+        "ai_quality_score": 95.0,
+        "content": {
+          "stem": "两木块<img src=\"media/image81.png\" style=\"display:inline-block;max-height:2.5em;vertical-align:middle;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">质量分别为<img src=\"media/image82.png\" style=\"display:inline-block;max-height:2.5em;vertical-align:middle;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">，用劲度系数为k的轻弹簧连在一起，放在水平地面上，如图所示，用外力将木块A压下一段距离静止，释放后A在竖直方向做简谐运动，在A振动过程中，木块B刚好未离开地面。重力加速度为g，求：\n<img class=\"qfig\" src=\"media/image83.png\" alt=\"题图\">\n（1）木块A的最大加速度；\n（2）A的振幅。",
+          "options": [],
+          "svg_diagram": "",
+          "source_chapter": {
+            "schema": "source_chapter/v1",
+            "raw": "A．0.1s B．0.2s C．0.3s D．0.4s",
+            "volume": "",
+            "unit_no": "0",
+            "unit_label": "第0章",
+            "unit_title": "s B．0.2s C．0.3s D．0.4s",
+            "section_no": "1",
+            "section_label": "0.1",
+            "section_title": "s B．0.2s C．0.3s D．0.4s",
+            "lesson_title": "",
+            "is_comprehensive": false,
+            "origin": "paper_header",
+            "confidence": 0.95,
+            "resolved": null,
+            "atree_query": "第0章 s B．0.2s C．0.3s D．0.4s > 0.1 s B．0.2s C．0.3s D．0.4s",
+            "source_filename": "第二章 机械运动 单元测试卷(word版含答案).docx"
+          }
+        },
+        "solution": {
+          "answer": "（1）<img class=\"sol_formula\" src=\"media_sol/image186.png\" alt=\"image186.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">",
+          "explanation": "（2）<img class=\"sol_fig\" src=\"media_sol/image187.png\" alt=\"image187.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n【解析】（1）由于A做简谐运动，在最高点和最低点加速度最大，在最高点时，木块B刚好对地面的压力为零，此时弹簧弹力<img class=\"sol_fig\" src=\"media_sol/image188.png\" alt=\"image188.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n对A物体，根据牛顿第二定律可得<img class=\"sol_fig\" src=\"media_sol/image189.png\" alt=\"image189.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n木块A的最大加速度<img class=\"sol_formula\" src=\"media_sol/image190.png\" alt=\"image190.png\" style=\"height:auto;max-height:4.5em;vertical-align:middle;margin:0 2px;\">\n（2）在最高点弹簧的伸长量为<img class=\"sol_fig\" src=\"media_sol/image191.png\" alt=\"image191.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n而平衡位置弹簧的压缩量<img class=\"sol_fig\" src=\"media_sol/image192.png\" alt=\"image192.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n因此振幅<img class=\"sol_fig\" src=\"media_sol/image193.png\" alt=\"image193.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">",
+          "rubric": [
+            {
+              "step": "写出公式",
+              "score": 1
+            },
+            {
+              "step": "代入数据（带单位）",
+              "score": 1
+            },
+            {
+              "step": "得出结果（带单位）",
+              "score": 1
+            }
+          ]
+        },
+        "_provenance": {
+          "paper": "PG2001",
+          "number": 18,
+          "local_fig": true,
+          "img_src": {
+            "image81.png": "uncertain",
+            "image82.png": "uncertain",
+            "image83.png": "original_extracted"
+          },
+          "diff_level": 3,
+          "mapping_source": "dual_mapping",
+          "mapping_score": 1.0,
+          "_topic_mapping": {
+            "status": "matched",
+            "match_type": "one_to_one",
+            "orig_topic_ids": [
+              "C_128"
+            ],
+            "remapped_topic_ids": [
+              "C_128"
+            ],
+            "remapped_topic_names": [
+              "牛顿第二定律与力学单位制"
+            ],
+            "reason": "命中规则: C_128(标准概念直通)",
+            "malformed": false,
+            "malformed_detail": "",
+            "ai_fallback": false,
+            "source_chapter_constrained": false,
+            "remapped_at": "2026-12-12 10:36:03",
+            "source_chapter_aligned": false,
+            "textbook_node_id": "T_SEC_53_03",
+            "chapter_path": "第四章 运动和力的关系 / 3.牛顿第二定律"
+          },
+          "source_chapter": {
+            "raw": "A．0.1s B．0.2s C．0.3s D．0.4s",
+            "origin": "paper_header",
+            "confidence": 0.95,
+            "atree_aligned": false
+          }
+        },
+        "_sampling_info": {
+          "is_sampled": true,
+          "sample_rate": 1.0,
+          "original_index": 14,
+          "sampled_at": "2026-12-12 10:37:50"
+        }
+      },
+      "recorded_at": "2026-12-12 10:37:55"
+    },
+    {
+      "case_id": "CASE_FP_READABILITY_E8D2437D4F_1797043079",
+      "fingerprint": "FP_READABILITY_E8D2437D4F",
+      "defect": {
+        "dimension": "READABILITY",
+        "severity": "BLOCKER",
+        "target_field": "content.stem",
+        "evidence": "4 小问，answer 只到「（1）A」；（2）9.87、（3）相同、（4）2 全部缺失。且题干内嵌两组互不相关的 A~D 选项（科学方法组 / 操作正确组）未分流进 options，学生端无法区分哪组对应哪问。",
+        "root_cause": "ANS_SUBCOUNT+OPTIONS_IN_STEM",
+        "suggested_fix": "review_flags=['ANSWER_INCOMPLETE_MULTI_SUB', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题"
+      },
+      "question_snapshot": {
+        "question_id": "Q_PHYG2_6E6E96A6A3",
+        "subject": "物理",
+        "grade": "高二",
+        "domain": "物理学科基础",
+        "chapter_path": "第一章 运动的描述 / 3.位置变化快慢的描述——速度",
+        "textbook_node_id": "T_SEC_50_03",
+        "topic_ids": [
+          "C_117"
+        ],
+        "topic_names": [
+          "速度、加速度与 v-t 图像"
+        ],
+        "q_type": "experiment_essay",
+        "difficulty": "中",
+        "ai_quality_score": 95.0,
+        "content": {
+          "stem": "在“利用单摆测重力加速度”的实验中，由单摆做简谐运动的周期公式得到<img src=\"media/image84.png\" class=\"qb-block-figure\" alt=\"题图\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">。只要测量出多组单摆的摆长l和运动周期T，作出<img src=\"media/image85.png\" style=\"display:inline-block;max-height:2.5em;vertical-align:middle;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">图象，就可求出当地的重力加速度，理论上<img src=\"media/image86.png\" style=\"display:inline-block;max-height:2.5em;vertical-align:middle;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">图象是一条过坐标原点的直线。某同学在实验中，用一个直径为d的带孔实心钢球作为摆球，多次改变悬点到摆球顶部的距离<img src=\"media/image87.png\" style=\"display:inline-block;max-height:2.8em;vertical-align:-0.2em;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">，分别测出摆球做简谐运动的周期T后，作出<img src=\"media/image88.png\" style=\"display:inline-block;max-height:2.5em;vertical-align:middle;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">图象，如图所示。\n<img class=\"qfig\" src=\"media/image89.png\" alt=\"题图\">\n（1）造成图象不过坐标原点的原因可能是(   )\n（2）由图像求出重力加速度<img src=\"media/image92.png\" style=\"display:inline-block;max-height:2.8em;vertical-align:-0.2em;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">______<img src=\"media/image93.png\" style=\"display:inline-block;max-height:2.8em;vertical-align:-0.2em;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">（取<img src=\"media/image94.png\" style=\"display:inline-block;max-height:2.5em;vertical-align:middle;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">）\n（3）实验结果与真实情况相比，将________。(选填“偏大”、“偏小”或“相同”)\n（4）根据图象可以推得小球的直径是__________cm。\nA.将<img src=\"media/image90.png\" style=\"display:inline-block;max-height:2.8em;vertical-align:-0.2em;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">记为摆长l\nB.摆球的振幅过小\nC.将<img src=\"media/image91.png\" style=\"display:inline-block;max-height:2.5em;vertical-align:middle;margin:0 0.15em;width:auto;\" class=\"inline-img qb-inline-formula\" alt=\"公式\">计为摆长l\nD.摆球质量过大",
+          "options": [],
+          "svg_diagram": "",
+          "source_chapter": {
+            "schema": "source_chapter/v1",
+            "raw": "A．0.1s B．0.2s C．0.3s D．0.4s",
+            "volume": "",
+            "unit_no": "0",
+            "unit_label": "第0章",
+            "unit_title": "s B．0.2s C．0.3s D．0.4s",
+            "section_no": "1",
+            "section_label": "0.1",
+            "section_title": "s B．0.2s C．0.3s D．0.4s",
+            "lesson_title": "",
+            "is_comprehensive": false,
+            "origin": "paper_header",
+            "confidence": 0.95,
+            "resolved": null,
+            "atree_query": "第0章 s B．0.2s C．0.3s D．0.4s > 0.1 s B．0.2s C．0.3s D．0.4s",
+            "source_filename": "第二章 机械运动 单元测试卷(word版含答案).docx"
+          }
+        },
+        "solution": {
+          "answer": "（1）A",
+          "explanation": "（2）9.87\n（3）相同\n（4）2\n【解析】（1）图象不通过坐标原点，将图象向右平移1cm就会通过坐标原点，故相同周期下，摆长偏小1cm，故可能是测摆长时漏掉了摆球的半径，将<img class=\"sol_fig\" src=\"media_sol/image194.png\" alt=\"image194.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">记为摆长l，故A正确，BCD错误；\n（2）由单摆周期公式<img class=\"sol_fig\" src=\"media_sol/image195.png\" alt=\"image195.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">可得<img class=\"sol_fig\" src=\"media_sol/image196.png\" alt=\"image196.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n则<img class=\"sol_fig\" src=\"media_sol/image197.png\" alt=\"image197.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">图象的斜率\n解得<img class=\"sol_fig\" src=\"media_sol/image199.png\" alt=\"image199.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n（3）由<img class=\"sol_fig\" src=\"media_sol/image200.png\" alt=\"image200.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">可得<img class=\"sol_fig\" src=\"media_sol/image201.png\" alt=\"image201.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n图象应该是过原点的直线，如果测摆长l时，没有包括摆球半径r，则\n则<img class=\"sol_formula\" src=\"media_sol/image204.png\" alt=\"image204.png\" style=\"height:auto;max-height:1.25em;vertical-align:-0.15em;margin:0 1px;\">是l的一次函数，而不是正比例函数，图象的斜率k与是否过原点无关，而\n<img class=\"sol_fig\" src=\"media_sol/image205.png\" alt=\"image205.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">\n因此根据该图象求得的重力加速度与正确操作时求得的重力加速度相同；\n（4）小测摆长时没有考虑摆球的半径导致图象不过原点，将图象向右平移1cm就会通过坐标原点，故相同的周期下，摆长偏小1cm，则摆球直径\n<img class=\"sol_formula\" src=\"media_sol/image206.png\" alt=\"image206.png\" style=\"height:auto;max-height:2.5em;vertical-align:middle;margin:0 2px;\">",
+          "rubric": [
+            {
+              "step": "明确测量工具与控制变量",
+              "score": 1
+            },
+            {
+              "step": "描述现象并得出正确结论",
+              "score": 2
+            }
+          ]
+        },
+        "_provenance": {
+          "paper": "PG2001",
+          "number": 19,
+          "local_fig": true,
+          "img_src": {
+            "image84.png": "uncertain",
+            "image85.png": "uncertain",
+            "image86.png": "uncertain",
+            "image87.png": "uncertain",
+            "image88.png": "uncertain",
+            "image89.png": "original_extracted",
+            "image92.png": "uncertain",
+            "image93.png": "uncertain",
+            "image94.png": "uncertain",
+            "image90.png": "uncertain",
+            "image91.png": "uncertain"
+          },
+          "diff_level": 3,
+          "mapping_source": "dual_mapping",
+          "mapping_score": 1.0,
+          "_topic_mapping": {
+            "status": "matched",
+            "match_type": "one_to_one",
+            "orig_topic_ids": [
+              "C_117"
+            ],
+            "remapped_topic_ids": [
+              "C_117"
+            ],
+            "remapped_topic_names": [
+              "速度、加速度与 v-t 图像"
+            ],
+            "reason": "命中规则: C_117(标准概念直通)",
+            "malformed": false,
+            "malformed_detail": "",
+            "ai_fallback": false,
+            "source_chapter_constrained": false,
+            "remapped_at": "2026-12-12 10:36:03",
+            "source_chapter_aligned": false,
+            "textbook_node_id": "T_SEC_50_03",
+            "chapter_path": "第一章 运动的描述 / 3.位置变化快慢的描述——速度"
+          },
+          "source_chapter": {
+            "raw": "A．0.1s B．0.2s C．0.3s D．0.4s",
+            "origin": "paper_header",
+            "confidence": 0.95,
+            "atree_aligned": false
+          }
+        },
+        "_sampling_info": {
+          "is_sampled": true,
+          "sample_rate": 1.0,
+          "original_index": 15,
+          "sampled_at": "2026-12-12 10:37:50"
+        }
+      },
+      "recorded_at": "2026-12-12 10:37:59"
+    },
+    {
+      "case_id": "CASE_FP_LOGIC_RIGOR_E6642F647C_1797043083",
+      "fingerprint": "FP_LOGIC_RIGOR_E6642F647C",
+      "defect": {
+        "dimension": "LOGIC_RIGOR",
+        "severity": "BLOCKER",
+        "target_field": "content.stem",
+        "evidence": "4 小问，answer 只含 (1)(2)(3)，(4)「线框产生的焦耳热 1J」缺失；且 answer 的「(2) F＝(t＋0.4)N」实为源卷第（3）问答案、(3)「1J」实为第（4）问答案，分问编号整体错位一位（解析正文顺序为 1→2→3，答案行顺序不同）。",
+        "root_cause": "ANS_SUBCOUNT+ANSWER_MISALIGNED",
+        "suggested_fix": "review_flags=['ANSWER_MISALIGNED', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题"
+      },
+      "question_snapshot": {
+        "question_id": "Q_PHYG2_9650815CD0",
+        "subject": "物理",
+        "grade": "高二",
+        "domain": "物理学科基础",
+        "chapter_path": "第二章 匀变速直线运动的研究 / 1.实验：探究小车速度随时间变化的规律",
+        "textbook_node_id": "T_SEC_282_01",
+        "topic_ids": [
+          "C_D19762B88"
+        ],
+        "topic_names": [
+          "探究小车速度随时间变化规律"
+        ],
+        "q_type": "short_answer",
+        "difficulty": "中",
+        "ai_quality_score": 95.0,
+        "content": {
+          "stem": "如图甲所示，一边长L＝1m、质量m＝5 kg的正方形金属线框，放在光滑绝缘的水平面上，整个装置放在方向竖直向上、磁感应强度B＝10T的匀强磁场中，它的一边与磁场的边界MN重合，在水平力F作用下由静止开始向左运动，经过5 s线框被拉出磁场，测得金属线框中的电流随时间变化的图象如图乙所示．在金属线框被拉出的过程中\n<img class=\"qfig\" src=\"media/image19.png\" alt=\"题图\">\n(1)求通过线框截面的电荷量及线框的电阻；\n(2)试判断线框做什么运动并速度v随时间t变化的表达式；\n(3)写出水平力F随时间变化的表达式；\n(4)已知在这5 s内力F做功1.4 J，那么在此过程中，线框产生的焦耳热是多少？",
+          "options": [],
+          "svg_diagram": ""
+        },
+        "solution": {
+          "answer": "(1) 8 Ω. (2) F＝(t＋0.4)N. (3)1J",
+          "explanation": "【解析】\n(1)根据q＝Δt，由It图象得：q＝1.25 C\n又根据<img class=\"sol_fig\" src=\"media_sol/image67.png\" alt=\"image67.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\"> ，  得R＝8 Ω.\n(2)由电流图象可知，感应电流随时间变化的规律：I＝0.1 t(A)\n由感应电流<img class=\"sol_fig\" src=\"media_sol/image68.png\" alt=\"image68.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">，可得金属线框的速度随时间也是线性变化的，v＝<img class=\"sol_fig\" src=\"media_sol/image69.png\" alt=\"image69.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">＝0.08t(m/s)\n线框做匀加速直线运动，加速度a＝0.08 m/s²\n线框在外力F和安培力FA作用下做匀加速直线运动，F－FA＝ma\n所以水平力F随时间变化的表达式为F＝(t＋0.4)N.\n(3)当t＝5 s时，线框从磁场中拉出时的速度\nv₅＝at＝0.4m/s\n线框中产生的焦耳热为Q＝W－<img class=\"sol_fig\" src=\"media_sol/image70.png\" alt=\"image70.png\" style=\"display:block;margin:8px auto;max-width:100%;height:auto;max-height:480px;object-fit:contain;\">mv₅²＝1J.",
+          "rubric": [
+            {
+              "step": "要点完整、术语准确",
+              "score": 2
+            }
+          ]
+        },
+        "_provenance": {
+          "paper": "PG2098",
+          "number": 11,
+          "local_fig": true,
+          "img_src": {
+            "image19.png": "original_extracted"
+          },
+          "diff_level": 3,
+          "mapping_source": "dual_mapping",
+          "mapping_score": 1.0,
+          "_topic_mapping": {
+            "status": "matched",
+            "match_type": "one_to_one",
+            "orig_topic_ids": [
+              "C_D19762B88"
+            ],
+            "remapped_topic_ids": [
+              "C_D19762B88"
+            ],
+            "remapped_topic_names": [
+              "探究小车速度随时间变化规律"
+            ],
+            "reason": "命中规则: C_D19762B88(标准概念直通)",
+            "malformed": false,
+            "malformed_detail": "",
+            "ai_fallback": false,
+            "source_chapter_constrained": false,
+            "remapped_at": "2026-12-12 10:34:17",
+            "source_chapter_aligned": false,
+            "textbook_node_id": "T_SEC_282_01",
+            "chapter_path": "第二章 匀变速直线运动的研究 / 1.实验：探究小车速度随时间变化的规律"
+          }
+        },
+        "_sampling_info": {
+          "is_sampled": true,
+          "sample_rate": 1.0,
+          "original_index": 61,
+          "sampled_at": "2026-12-12 10:37:50"
+        }
+      },
+      "recorded_at": "2026-12-12 10:38:03"
     }
   ],
   "clusters": {
@@ -328219,6 +328543,15 @@
     ],
     "FP_READABILITY_CFA2D685A4": [
       "CASE_FP_READABILITY_CFA2D685A4_1797042174"
+    ],
+    "FP_READABILITY_8A57C924C6": [
+      "CASE_FP_READABILITY_8A57C924C6_1797043075"
+    ],
+    "FP_READABILITY_E8D2437D4F": [
+      "CASE_FP_READABILITY_E8D2437D4F_1797043079"
+    ],
+    "FP_LOGIC_RIGOR_E6642F647C": [
+      "CASE_FP_LOGIC_RIGOR_E6642F647C_1797043083"
     ]
   },
   "merged_20261108": "2026-11-08 16:36:59"

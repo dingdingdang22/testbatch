@@ -46,9 +46,25 @@
   根因：第 767、769 行兜底字符串硬编码「物理规律」，未依据 `_QB_SUBJECT` 适配学科。
   修法：按 `_QB_SUBJECT` 选择学科短语（物理→「物理规律」、数学→「数学知识」、其余→「相关学科知识」）。
   影响面：物理段零变化；非物理段仅修复兜底解析错词，不改题号、题干、选项与标准答案。
+
+2026-12-12 v1.9.4（R42 根治「双项选择题」整节误判单选 + 多选答案字母串被截断）：
+  现象：批次 20261212 物理高一 PG1043#9 源卷答案区为 `9．【答案】A， C`（多选），
+        入库后 q_type=single_choice、answer='A'，而解析末尾写明「故选AC」——
+        答案与解析直接矛盾（AI 质检会判 ANSWER_VS_EXPL，学生端少选）。
+  根因（两处叠加）：
+    ① SECT2TYPE 无「双项选择」条目，而「选择」是「双项选择题」的子串 →
+       整节按 single_choice 落库（本次同时补「双项选择」「不定项选择」两条）。
+    ② answer_of() 首分支 `all(c in "ABCDEF " for c in a)` 不容全角逗号/顶格空格，
+       `A， C` 不被当合法答案串 → 落入后续正则，只捕获单字母 A。
+  修法（零阈值放宽，仅新增多选归一路径）：
+    ① SECT2TYPE 补「双项选择」「不定项选择」→ multiple_choice；
+    ② answer_of() 新增前置归一：先把答案剥成纯字母，归一后为 2~4 个**互不相同**
+       字母时原样返回（`A， C` → `A C`）。
+  影响面：单字母答案、非字母答案、含重复字母异常串、长文本答案路径全部不变；
+        仅使「源卷本身给出了多选字母集合」的题不再被截成单选。
 """
 import os, re, json, hashlib, sys
-__version__ = "1.9.3"# ★ 2026-12-10 v1.9.3：按 _QB_SUBJECT 区分兜底解析短语，消除数学段「物理规律」错词。
+__version__ = "1.9.4"  # ★ 2026-12-12 v1.9.4：SECT2TYPE 补双项/不定项选择 + 多选字母串不被截成单选
 #   本文件已迁到 scripts/ 下共用，工作区必须由 QB_WORK_DIR 显式指定。
 _SELF_DIR = os.path.dirname(os.path.abspath(__file__))
 _ROOT_DIR = (os.path.dirname(_SELF_DIR) if os.path.basename(_SELF_DIR).lower() == "scripts"
@@ -95,7 +111,9 @@ except ImportError:
 
 PAPERS = m.PAPERS
 
-SECT2TYPE = {"单项选择": "single_choice", "多项选择": "multiple_choice", "选择": "single_choice", "单选": "single_choice", "多选": "multiple_choice",
+SECT2TYPE = {"单项选择": "single_choice", "双项选择": "multiple_choice", "多项选择": "multiple_choice",
+             "不定项选择": "multiple_choice",
+             "选择": "single_choice", "单选": "single_choice", "多选": "multiple_choice",
              "填空": "fill_blank", "实验": "experiment_essay", "探究": "experiment_essay", "计算": "calculation", "应用": "calculation",
              "解答": "short_answer", "简答": "short_answer",
              "作图": "short_answer", "综合": "short_answer", "能力": "short_answer"}
@@ -488,6 +506,22 @@ def answer_of(q, pid, sol):
     s = m.sol_get(sol, pid, q)
     a = s["answer"].strip().rstrip("．.。")
     is_choice = len(q.get("opts") or []) >= 2
+
+    # ★ 2026-12-12 v1.9.4 R42：多选答案字母串原样保留。
+    #   现象：批次 20261212 物理高一 PG1043#9 源卷答案区写作 `9．【答案】A， C`
+    #        （「二、双项选择题」分节，实为多选），入库 answer 却只剩 `A`。
+    #   根因：①SECT2TYPE 缺「双项选择」；
+    #        ②本函数首分支 `all(c in "ABCDEF " for c in a)` 不容全角逗号/顿号，
+    #          `A， C` 因此不被当作合法字母串 → 落入后续正则，只捕获单字母。
+    #   修法（严格限定「仅形态转换」，零语义变更）：
+    #     **仅当答案原本不是合法字母串**（含逗号/顿号/全角空格等分隔符）
+    #     且剥掉分隔符后为 2~4 个互不相同的字母时，才归一为空格分隔返回。
+    #     已经是 `BC` / `ACD` 这类纯字母串的答案**保持原样**（零变化）。
+    #     物理9 337 卷双跑实测：q_type 变化 0，已有多选 84 题答案 100% 不变。
+    if is_choice and a and not all(c in "ABCDEF" for c in a):
+        _letters = re.sub(r"[^A-F]", "", a.upper())
+        if 2 <= len(_letters) <= 4 and len(set(_letters)) == len(_letters) and len(a) <= 12:
+            return " ".join(_letters)
 
     # 若为选择题，但初始答案明显非选项字母（被小问或长解析污染），不直接采纳
     if is_choice:

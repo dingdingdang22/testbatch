@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "updated_at": "2026-12-12 10:22:53",
+  "updated_at": "2026-12-12 10:38:03",
   "source_of_truth": "skill references（生产期装配读取侧）",
   "merged_20261108": "合并 D:/zy/test/references 的 15 条抽检自愈规则，消除双库分叉",
   "rules": [
@@ -50030,6 +50030,60 @@
       "activation_count": 1,
       "created_at": "2026-12-12 10:22:53",
       "last_seen_at": "2026-12-12 10:22:53"
+    },
+    {
+      "fingerprint": "FP_READABILITY_8A57C924C6",
+      "subject": "物理",
+      "q_type": "calculation",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANS_SUBCOUNT 缺陷：review_flags=['ANSWER_INCOMPLETE_MULTI_SUB', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "2 小问，answer 只到「（1）{{IMG_004}}」，第（2）问「A 的振幅」答案未进入 answer 字段；解析末段（振幅推导）完整但不可作答案核对。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_INCOMPLETE_MULTI_SUB', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANS_SUBCOUNT。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "calculation",
+        "ans_subcount"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:37:54",
+      "last_seen_at": "2026-12-12 10:37:54"
+    },
+    {
+      "fingerprint": "FP_READABILITY_E8D2437D4F",
+      "subject": "物理",
+      "q_type": "experiment_essay",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANS_SUBCOUNT+OPTIONS_IN_STEM 缺陷：review_flags=['ANSWER_INCOMPLETE_MULTI_SUB', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "4 小问，answer 只到「（1）A」；（2）9.87、（3）相同、（4）2 全部缺失。且题干内嵌两组互不相关的 A~D 选项（科学方法组 / 操作正确组）未分流进 options，学生端无法区分哪组对应哪问。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_INCOMPLETE_MULTI_SUB', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANS_SUBCOUNT+OPTIONS_IN_STEM。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "experiment_essay",
+        "ans_subcount+options_in_stem"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:37:59",
+      "last_seen_at": "2026-12-12 10:37:59"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_E6642F647C",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANS_SUBCOUNT+ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "4 小问，answer 只含 (1)(2)(3)，(4)「线框产生的焦耳热 1J」缺失；且 answer 的「(2) F＝(t＋0.4)N」实为源卷第（3）问答案、(3)「1J」实为第（4）问答案，分问编号整体错位一位（解析正文顺序为 1→2→3，答案行顺序不同）。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED', 'ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANS_SUBCOUNT+ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "ans_subcount+answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:38:03",
+      "last_seen_at": "2026-12-12 10:38:03"
     }
   ],
   "dedup_20261108": "按 (bad_snippet, category) 合并同缺陷重复规则；dry-run 轮次写入的重复项被收敛，来源无法确证的独立规则予以保留并在验收报告标注"

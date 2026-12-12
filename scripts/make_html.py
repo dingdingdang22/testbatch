@@ -126,8 +126,41 @@ r"""
   根因：数学切题器 build_papers.py 写入 `orig_stream.json` 的表格 token 类型为 `"table"`，而本文件 `parse_paper` 与讲义分支仅识别 `"tbl"`，导致所有 `"table"` token 被静默跳过。
   修法：将两处 `tk["t"] == "tbl"` 扩展为 `tk["t"] in ("tbl", "table")`。
   影响面：仅恢复此前被静默跳过的 `"table"` 数据表；对物理 `"tbl"` 及无表题目行为零变化。
+
+2026-12-12 v2.4.3（R40 根治「题答合一卷题干侧吞入答案区」→ G8.13/G1 整卷零留存）：
+  现象：批次 20261212 物理高一 PG1043/PG1042/PG1034/PG1053/PG1032 五卷
+        build_papers rc=0、make_html questions=34~36 全绿，但 make_jsonl 整卷阻断：
+        G8.13「题干混入【解析】」60~74 项 + G1「答案为空或占位语『见解析』」×24，
+        quarantine 逐题隔离后剩余 0 题 < 下限 5 → 五卷全部 reject，段产 0 题。
+  根因（解析侧正常、题干侧单侧缺陷）：
+        这五卷是题答合一单文件卷（orig == solution_src，文件名「Word版含答案」），
+        文档结构为「原卷题干 1..18」+ 独立一行「答案」+「第一部分」…+ 答案区 1..18。
+        解析侧 `score_cleaner.preprocess_single_file_solution()` 已有该分界剥离逻辑，
+        实测对 PG1043 正确命中（pos=4484/ratio=0.55 → out 3855 字，首行 `1．【答案】C`），
+        故 solution 侧槽位齐备；**唯独题干侧 `parse_paper` 从不截断答案区**：
+        答案区的「四、实验题」等分节标题被 is_section() 认作新分节，
+        答案区的 1..18 题号被当作新题切出 → questions 36 = 原卷 18 + 答案区 18，
+        且答案区的【解析】正文经 body 逐行拼进末题题干 → G8.13 触发；
+        同时 _solkey 计数器被答案区重号污染 → parse_solution 对齐失效（实测 slots=0）。
+  修法（只加题干侧截断，不动切题/题号/选项/配图/答案提取任何既有逻辑）：
+        在 parse_paper 的 R25.3b 题头归一之前，调用 `_truncate_answer_tail()`：
+        仅当 orig_stream 中出现与 `score_cleaner._ANS_DIVIDER_RE` 完全同口径的分界行、
+        且该行位置 > 全文 35%、且其前已存在 `1．` 式题号行时，才截断到分界行之前。
+        判据与解析侧逐字同源，两侧口径永不漂移；未命中的卷令牌序列零变化。
+  影响面：仅题答合一卷（题干含独立答案分界行）行为改变，且改变方向唯一 ——
+        由「题干吞答案区」变为「题干只含原卷部分」；分节/题号/选项/表格/图片零改动。
+
+2026-12-12 v2.4.4 候选修改（R41 多小问答案跨【解析】续拼）—— **已完整回退，未生效**：
+  尝试：把【解析】块之后形如「（N） 内容」的行追加为分问答案，以补齐多小问答案。
+  实测反例（物理9 337 卷全量审计）：P020#29 本体已有完整（1）~（4）答案，
+        却被把紧随其后的**下一题解析正文**追加为分问答案（污染）；
+        P021#11 把第 12/13 题的分问吞成本题答案。
+  根因：源卷答案区「本题分问行」与「其他题解析行」行形态完全同构（都形如「（N） …」），
+        仅靠行形态无法区分归属；需答案区题号分块边界信息，超出本函数可见范围。
+  结论：无法做到零误伤 → 整体回退，仅保留 R40。
+  遗留问题（如实登记）：题答合一卷的多小问答案目前仅留存首问，待专门治理。
 """
-__version__ = "2.4.2"  # ★ 2026-12-10 v2.4.2：兼容 tk["t"] == "table" 方言，根治数学7/8丢表格
+__version__ = "2.4.3"  # ★ 2026-12-12 v2.4.3：题干侧答案区截断，根治题答合一卷 G8.13 整卷零留存
 
 import os, re, json, html, sys
 # ★ 2026-12-06 v2.3.1：脱离「脚本必须住在工作区」的位置耦合。
@@ -144,7 +177,8 @@ for _p in (WORK, _ROOT_DIR, os.path.join(_ROOT_DIR, "core"), os.path.join(_ROOT_
     if _p not in sys.path:
         sys.path.insert(0, _p)
 from blank_render import mark_blanks, mark_blanks_html_esc, BLANK_CSS
-from score_cleaner import strip_score_annotations, preprocess_single_file_solution, clean_answer_text, clean_stem
+from score_cleaner import (strip_score_annotations, preprocess_single_file_solution,
+                           clean_answer_text, clean_stem, _ANS_DIVIDER_RE)
 import topics as T
 from mapping import META, TITLES, DIFF_LABEL, IMG_FIX, ANS_OVERRIDE, STEM_FIX, OPT_OVERRIDE
 
@@ -557,6 +591,15 @@ def _parse_handout_sol_items(pid):
     if not os.path.exists(spath):
         return []
     lines = preprocess_single_file_solution(open(spath, encoding="utf-8").read()).splitlines()
+    # ★ 2026-12-12 v2.4.3 R40：题答合一卷答案区无分节标题 → started 恒 False →
+    #   解析全部被跳过（实测 PG1043 slots=0）。preprocess_single_file_solution()
+    #   只有在「题答合一 + 独立答案分界线 + 后段题号从 1 重新开始」三条件全命中时
+    #   才剥离前段原卷题干；一旦它真动过文本，说明剩下的就是纯答案区，必须开始收集。
+    #   未命中的卷（绝大多数）行为零变化。
+    _sol_raw = open(spath, encoding="utf-8").read()
+    _sol_pre = preprocess_single_file_solution(_sol_raw)
+    _ans_only_mode = (_sol_pre != _sol_raw)
+    lines = _sol_pre.splitlines()
     items = []
     mode = "NOTES"
     block_idx = 0
@@ -718,10 +761,80 @@ def _preprocess_tokens_for_swallow(toks):
     return out
 
 
+def _truncate_answer_tail(toks, pid=""):
+    """R40（2026-12-12）：题干侧答案区截断（题答合一单文件卷）。
+
+    与解析侧 `score_cleaner.preprocess_single_file_solution()` 的分界判据**逐字同源**：
+      ① 分界行必须匹配 `_ANS_DIVIDER_RE`（【参考答案】/【答案与解析】/参考答案/答案 等）；
+      ② 分界行位置 > 全文 35%（避免卷首出现「答案」二字被误裁）；
+      ③ 分界行之前必须已有 `1．` 式题号行（确认前面确实是原卷部分）；
+      ④ 分界行之前不得已有【解析】/【详解】等解析标签（否则不是题答合一形态）。
+
+    命中则返回截断后的令牌列表（截断点之前），否则原样返回同一对象。
+    零副作用：只读、不改写传入令牌；不涉及题号/选项/表格/图片任何处理。
+    """
+    if not toks:
+        return toks
+    # 用「\n」拼接全部段落文本，与 solution 侧同一套行语义对齐
+    ps = [tk for tk in toks if tk.get("t") == "p" and tk.get("v")]
+    if len(ps) < 8:
+        return toks
+    text = "\n".join(tk["v"] for tk in ps)
+    if not text.strip():
+        return toks
+
+    cut_p_idx = None
+    for m in _ANS_DIVIDER_RE.finditer(text):
+        pre = text[:m.start()]
+        if m.start() <= len(text) * 0.35:
+            continue
+        if not re.search(r"(?m)^\s*1\s*[．.、]", pre):
+            continue
+        if re.search(r"(?m)【\s*(?:解析|详解|解答|分析|点拨|考点)\s*】"
+                     r"|^\s*1\s*[．.、]\s*(?:答案|【答案】)", pre):
+            continue
+        cut_p_idx = m.start()
+        break
+    if cut_p_idx is None:
+        return toks
+
+    # 把字符偏移映回「第几个 p 令牌内的哪个字符位置」
+    acc = 0
+    for i, tk in enumerate(toks):
+        if tk.get("t") != "p" or not tk.get("v"):
+            continue
+        v = tk["v"]
+        if acc + len(v) >= cut_p_idx:
+            off = cut_p_idx - acc
+            if off <= 0:
+                out = toks[:i]
+            else:
+                head = v[:off].rstrip()
+                out = list(toks[:i])
+                if head:
+                    tk2 = dict(tk)
+                    tk2["v"] = head
+                    out.append(tk2)
+            if pid:
+                print("[%s] R40 题干侧截断答案区：%d -> %d 个令牌"
+                      % (pid, len(toks), len(out)))
+            return out
+        acc += len(v) + 1  # 与 text 拼接使用的 "\n" 保持一致
+    return toks
+
+
 def parse_paper(pid):
     toks = json.load(open(os.path.join(PAPERS, pid, "orig_stream.json"), encoding="utf-8"))
     if _is_handout_tokens(toks):
         return _parse_handout_paper(pid, toks)
+
+    # ★ 2026-12-12 v2.4.3 R40：题干侧答案区截断。
+    #   题答合一单文件卷（orig == solution_src）在 orig_stream 里同样含有
+    #   「答案 / 参考答案」分界行与后续答案区；旧逻辑从不截断 → 答案区被
+    #   is_section() 认作新分节、答案区题号被当新题切出 → 末题题干混入
+    #   【解析】正文（G8.13 整卷阻断）且 _solkey 重号污染致解析对齐失效。
+    #   判据与 score_cleaner 解析侧逐字同源，未命中的卷零变化。
+    toks = _truncate_answer_tail(toks, pid)
 
     # ── R25.3b（2026-12-07）：讲义/专项卷题头归一 ────────────────────────
     #   ① 源卷用「【即学即练1】」「【典例1】」「【变式2】」「【例1】」作题目起点，
@@ -967,6 +1080,15 @@ def parse_solution(pid):
     if not os.path.exists(spath):
         spath = os.path.join(PAPERS, pid, "solution.txt")
     lines = preprocess_single_file_solution(open(spath, encoding="utf-8").read()).splitlines()
+    # ★ 2026-12-12 v2.4.3 R40：题答合一卷答案区无分节标题 → started 恒 False →
+    #   解析全部被跳过（实测 PG1043 slots=0）。preprocess_single_file_solution()
+    #   只有在「题答合一 + 独立答案分界线 + 后段题号从 1 重新开始」三条件全命中时
+    #   才剥离前段原卷题干；一旦它真动过文本，说明剩下的就是纯答案区，必须开始收集。
+    #   未命中的卷（绝大多数）行为零变化。
+    _sol_raw = open(spath, encoding="utf-8").read()
+    _sol_pre = preprocess_single_file_solution(_sol_raw)
+    _ans_only_mode = (_sol_pre != _sol_raw)
+    lines = _sol_pre.splitlines()
     # ★ 2026-12-08 v2.4.1 R38-2：解析侧同步 R38 的 M2/M3 题号形态归一。
     #   背景：R38 v2.4.0 只修了**题干侧**（orig_stream 令牌预处理），
     #   解析侧走的是 solution_inline.txt 按行路径，未同步 —— 于是
@@ -983,7 +1105,7 @@ def parse_solution(pid):
     cur = None          # 当前槽位键：首次出现 int(n)，重复出现 (n, k)
     cur_num = None      # 当前题号整数（单调护栏用；分节后重置）
     occ_ct = {}         # 每个题号已出现的次数
-    started = False
+    started = _ans_only_mode   # R40：题答合一卷剥离后只剩答案区，直接开始收集
     in_example = False
     ans_open = False    # R4：答案多行续拼状态
     for line in lines:
@@ -1072,6 +1194,34 @@ def parse_solution(pid):
             #     不改变任一判据本身；R26/R27/R28b 原本命中的题答合一卷
             #     （无任何显式答案标签）行为完全不变。
             _inline_answer = ""
+            # ★ 2026-12-12 v2.4.3 R40：题号行同行显式答案 `1．【答案】C`。
+            #   背景：题答合一卷的答案区经 preprocess_single_file_solution() 后，
+            #   选择题被展开为「题号 + 【答案】X」同行写法（如 PG1043 全 18 题）。
+            #   旧逻辑只在**续行**（line 1231+）识别【答案】标签，题号行本身
+            #   的 group(2) 仅用于 R26/R27/R28b 内联兜底提取，因此【答案】C 被
+            #   直接丢弃 → 全卷 answer 为空 → make_jsonl 落占位「见解析」→
+            #   G1/G1.1/G7 整卷阻断（本批五卷实测 slots=18 但 answer 全空）。
+            #   判据极窄：仅题号行 group(2) **以** 显式答案标签开头。
+            _m_head_ans = re.match(r"^\s*【(?:参考)?答案】\s*(.*)$", m.group(2) or "")
+            if _m_head_ans:
+                _hv = _m_head_ans.group(1).strip().rstrip("。．.")
+                # ★ R40b：源卷排版会把下一分节标题挤在同一行（实测 PG1043#8
+                #   `8．【答案】A；第二部分`，而下一行才是真答案区标题）。
+                #   判据极窄：仅当尾部形如「；第N部分/第N卷」才切掉，且切后非空。
+                _hv = re.split(r"[；;，,]\s*第\s*[一二三四五六七八九十\d]+\s*(?:部分|卷)\s*$",
+                               _hv)[0].strip().rstrip("。．.")
+                # ★ R40e：同行内已接【详解】/【解析】全文时，只取标签前的真实答案。
+                #   实测 PG2098#12/#13：源卷写成
+                #     `12．【答案】(1) M→P；(2)…；(3)…，方向向左；【详解】；(1) …`
+                #   整个详解正文被拼进 answer（长 472~591 字），answer 与解析完全重复，
+                #   学生端「答案」处会看到整段推导。
+                #   判据极窄：仅当同行出现 `【详解】`/`【解析】`/`【解答】`/`【分析】`
+                #   标签且标签前已有实质内容时，截断到标签之前。
+                _hv = re.split(r"[；;]?\s*【(?:详解|解析|解答|分析)】",
+                               _hv)[0].strip().rstrip("。．.；;，,")
+                if _hv:
+                    res[cur]["answer"] = _hv
+                    ans_open = False
             _m_embed = re.search(
                 r"[（(]\s*([A-F])\s*[）)]"
                 r"(?:\s|[。．.，,；;、]|\[IMG:[^\]]+\]|<img[^>]*>)*$", s)
@@ -1160,6 +1310,14 @@ def parse_solution(pid):
                 ans = mm.group(1).strip().rstrip("。．.")
                 res[cur]["answer"] = ans if ans else "（见下方解析）"
                 ans_open = bool(ans)
+            # ★ 2026-12-12 v2.4.4 R41（**已回退**）：多小问答案跨【解析】续拼。
+            #   实测反例：P020#29 本体已有完整的（1）~（4）答案，但本修复把
+            #   紧随其后的**下一题解析正文**追加为分问答案，造成污染；
+            #   P021#11 同样把第 12/13 题的分问吞成本题答案。
+            #   根因：源卷答案区「本题分问行」与「其他题解析行」在行形态上
+            #   完全同构（都形如 `（N） …`），仅靠行形态无法区分归属。
+            #   结论：该改法无法做到零误伤，**整体回退**，仅保留 R40（题干侧截断）。
+            #   遗留问题如实登记：题答合一卷多小问答案仅留存首问，待专门治理。
             elif ans_open and not in_example:
                 # 续拼边界：解析/解答/分析/答案标签、独立图片行（[[IMG ...]] / [IMG:...]）、
                 # 空行都不属于答案正文。2026-11-24 实测：P125#29 / P182#30 / P184#31
