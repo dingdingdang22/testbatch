@@ -1,6 +1,6 @@
 {
   "version": "1.2.0",
-  "updated_at": "2026-12-12 00:13:06",
+  "updated_at": "2026-12-12 10:22:53",
   "source_of_truth": "skill references（生产期装配读取侧）",
   "merged_20261108": "合并 D:/zy/test/references 的 15 条抽检自愈规则，消除双库分叉",
   "rules": [
@@ -82,7 +82,7 @@
     },
     {
       "fingerprint": "FP_READABILITY_B1ACFB385B",
-      "subject": "语文",
+      "subject": "数学",
       "q_type": "short_answer",
       "category": "READABILITY",
       "negative_instruction": "【质检教师高压禁令】针对 WATERMARK_ICON_INTRUSION 缺陷：在 build_papers 阶段过滤 width/height<=3pt 的防盗 shape！严禁在生成中出现类似违规！",
@@ -90,13 +90,13 @@
       "corrected_snippet": "遵从标准：在 build_papers 阶段过滤 width/height<=3pt 的防盗 shape",
       "reflection_notes": "抽检查获硬伤，根因：WATERMARK_ICON_INTRUSION。通过专业质检教师审计自愈触发。",
       "match_keywords": [
-        "语文",
+        "数学",
         "short_answer",
         "watermark_icon_intrusion"
       ],
-      "activation_count": 12,
+      "activation_count": 13,
       "created_at": "2026-11-25 00:06:59",
-      "last_seen_at": "2026-12-07 01:00:15"
+      "last_seen_at": "2026-12-12 10:17:43"
     },
     {
       "fingerprint": "FP_READABILITY_693F11A483",
@@ -48734,6 +48734,1302 @@
       "activation_count": 1,
       "created_at": "2026-12-12 00:13:06",
       "last_seen_at": "2026-12-12 00:13:06"
+    },
+    {
+      "fingerprint": "FP_READABILITY_28D101FADE",
+      "subject": "化学",
+      "q_type": "single_choice",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 MISSING_TABLE_OR_DIAGRAM 缺陷：review_flags=['MISSING_TABLE_OR_DIAGRAM']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干仅保留 3 个图片占位符（对应①②③），而选项 A．②③④⑤ / B．③④⑤ / C．①②③ / D．④⑤ 共引用五个结构式，④⑤ 两张结构图在切题时丢失，学生无法判断哪些是烷烃，属配图缺失不可作答。",
+      "corrected_snippet": "遵从标准：review_flags=['MISSING_TABLE_OR_DIAGRAM']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：MISSING_TABLE_OR_DIAGRAM。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "single_choice",
+        "missing_table_or_diagram"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:12:50",
+      "last_seen_at": "2026-12-12 10:12:50"
+    },
+    {
+      "fingerprint": "FP_READABILITY_595A71C265",
+      "subject": "化学",
+      "q_type": "fill_blank",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 TRUNCATED_TEXT 缺陷：review_flags=['TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "原卷为「典型有机化合物／结构简式／官能团／特征反应」四列表格，入库后每个数据行只剩前两列，官能团与特征反应两列的填空位整体丢失；而答案按四列给出 5 组共 20 项，学生无法定位作答位置。",
+      "corrected_snippet": "遵从标准：review_flags=['TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：TRUNCATED_TEXT。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "fill_blank",
+        "truncated_text"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:12:56",
+      "last_seen_at": "2026-12-12 10:12:56"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_0271A225DB",
+      "subject": "化学",
+      "q_type": "single_choice",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "本题为「探究锌与稀硫酸反应及原电池原理」四问大题（含离子方程式、电极反应、能量转化、原理判断），被标为 single_choice，答案字段只写「A」，而解析给出四问完整答案（第(4)问才是 ABD）。学生看到四个设问却只得到一个字母，答案与设问严重错位。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "single_choice",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:13:01",
+      "last_seen_at": "2026-12-12 10:13:01"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_FB0AB53BBF",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏只剩「B______3.D」这一答案+题号残壳，真正的设问「分子式为C₇H₁₆的烷烃中含有3个甲基结构的同分异构体数目」落在答案栏，选项 A．2 B．3 C．4 D．5 落在解析栏；三段整体串位，题干不可读。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:01",
+      "last_seen_at": "2026-12-12 10:14:01"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_46E6DBDD83",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是第5题的解析正文（含12种酯的推导），答案栏只剩「) A．8种 B．10种 C．12种 D．14种」这一设问片段，题干/答案/解析三段错位。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:07",
+      "last_seen_at": "2026-12-12 10:14:07"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_A9AD28982B",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是第6题解析（C₄H₈O₃ 与 NaHCO₃/Na 反应生成气体体积比推导），答案栏才是本题设问，题干与答案对调，学生无法作答。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:12",
+      "last_seen_at": "2026-12-12 10:14:12"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_93E3080609",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是第7题解析（C₅H₁₀O₂ 酯的同分异构体推导），答案栏是本题设问，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:18",
+      "last_seen_at": "2026-12-12 10:14:18"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_A18EDC4057",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏只剩「C______10.D」答案残壳，答案栏是本题设问（C₉H₁₂O 苯环二取代含羟基），三段错位。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:23",
+      "last_seen_at": "2026-12-12 10:14:23"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_1C38E696EA",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是第13题解析（苯环二取代醇 3×3=9 种推导），答案栏是 2-异丙基苯酚 的题干正文，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:29",
+      "last_seen_at": "2026-12-12 10:14:29"
+    },
+    {
+      "fingerprint": "FP_READABILITY_7E66425543",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE 缺陷：review_flags=['ANSWER_INCOMPLETE']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为 CaF₂ 溶于 Al³⁺ 溶液、[Cr(H₂O)₆]³⁺ 配位原子两问，答案栏却是「(填元素符号)。深度解析 题组二」这一从题干尾部误截的残句，两问的标准答案整体丢失。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_INCOMPLETE']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_incomplete"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:34",
+      "last_seen_at": "2026-12-12 10:14:34"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_467609DD02",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为「铜单质及其化合物」多小问大题，答案栏却是另一题（配位键判断 ①②④）的答案，解析栏也是该选择题的解析，答案与设问完全不对应。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:40",
+      "last_seen_at": "2026-12-12 10:14:40"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_E222B46E59",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为 A~E 五种元素推断大题（含电离能排序、表格、多小问），答案栏却是「(填元素符号)。深度解析 题组二」，且解析栏是另一题（CaF₂ 溶解）的解析，题干/答案/解析三段错位。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:45",
+      "last_seen_at": "2026-12-12 10:14:45"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_44E246B615",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是配位键判断选择题的解析正文（以「B___」开头），答案栏是另一题的多小问答案，真正的设问只出现在解析栏，三段错位。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:50",
+      "last_seen_at": "2026-12-12 10:14:50"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_9FA0F29139",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案______(2)O解析___」开头，是答案与解析的拼接残壳，答案栏是「(填元素符号)。深度解析 题组二」，本题设问整体缺失。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:14:56",
+      "last_seen_at": "2026-12-12 10:14:56"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_75BCA54EB9",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案______[Co(NH₃)₄Cl₂]Cl(2)它们结构不同(3)6解析___」开头，是另一题答案+解析，答案栏是本题多小问设问，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:02",
+      "last_seen_at": "2026-12-12 10:15:02"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_D941D38EE3",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案___(一)(1)NH₃(2)2Cu²⁺+2Cl⁻+SO₂…解析」开头，是铜化合物大题的答案+解析，答案栏却是配位键选择题的答案，三段错位。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:07",
+      "last_seen_at": "2026-12-12 10:15:07"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_F4C2B49471",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案______[Ar]3d⁷(2)水分子间形成氢键…」开头，是元素推断题的答案+解析，答案栏是「(填元素符号)。深度解析 题组二」残句，本题设问缺失。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:12",
+      "last_seen_at": "2026-12-12 10:15:12"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_BE34C47175",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案___(1)直线___V(2)平面三角…解析」开头，是本题的答案与解析，答案栏却是本题的设问正文，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:22",
+      "last_seen_at": "2026-12-12 10:15:22"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_F78F70B951",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案___(1)V形___(2)V形…解析」开头，是价层电子对推断题的答案+解析，答案栏是 H₂S/NH₂⁻/CHCl₃/SiF₄ 的设问骨架，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:27",
+      "last_seen_at": "2026-12-12 10:15:28"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_4A02F324D2",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是第3题解析正文（以「C___SO₃分子的空间结构为平面三角形…」开头），答案栏是「多样的分子空间结构 下列分子的空间结构模型正确的是(」这一真题干，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:33",
+      "last_seen_at": "2026-12-12 10:15:33"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_A568C62303",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是第7题解析正文（以「C___SO₂是V形分子…」开头），答案栏是本题填空设问，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:39",
+      "last_seen_at": "2026-12-12 10:15:39"
+    },
+    {
+      "fingerprint": "FP_READABILITY_625FE539EB",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_EMPTY 缺陷：review_flags=['ANSWER_EMPTY']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为硅烷沸点与相对分子质量关系图的原因解释，答案栏只有「。题组二」分节残留，答案整体为空。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_EMPTY']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_EMPTY。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_empty"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:44",
+      "last_seen_at": "2026-12-12 10:15:44"
+    },
+    {
+      "fingerprint": "FP_READABILITY_E6B22E6FD4",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_EMPTY 缺陷：review_flags=['ANSWER_EMPTY']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为 CH₄/HF 溶解性与 NH₃ 极易溶于水三点理由两问，答案栏只有「（1）。/(2)…；（2）。」空壳，答案为空。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_EMPTY']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_EMPTY。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_empty"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:49",
+      "last_seen_at": "2026-12-12 10:15:49"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_D3DF1C775F",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案___(1)H—Br键比H—I键键长短…解析」开头，是本题答案+解析，答案栏是本题设问（溴化氢受热/沸点解释），题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:15:55",
+      "last_seen_at": "2026-12-12 10:15:55"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_040FBE7CDF",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案___硅烷分子的组成和结构相似…解析」开头，是硅烷沸点题的答案+解析，答案栏是「。题组二」空壳，本题设问缺失。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:00",
+      "last_seen_at": "2026-12-12 10:16:00"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_750226B52F",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是 NH₃·H₂O 氢键结构题的选择题解析（以「B___」开头），答案栏只有「易错」，本题设问（A~D 四个结构式）只在解析栏出现，题干不可读。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:05",
+      "last_seen_at": "2026-12-12 10:16:05"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_9D24441BA5",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「C___乙烯分子、二氧化碳分子和氢气分子都是非极性分子…」开头，是本题解析，答案栏是「（1）) A.乙烯；（2）B.二氧化碳；（3）C.二氧化硫」设问碎片，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:10",
+      "last_seen_at": "2026-12-12 10:16:10"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_BE22411185",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「答案___(1)CH₄是非极性分子…解析」开头，是本题答案+解析，答案栏是本题设问碎片，题干与答案对调。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:16",
+      "last_seen_at": "2026-12-12 10:16:16"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_7D6AFD48BC",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「D___σ键不一定比π键强度大…」开头，是另一选择题的解析，答案栏是本题两问解释题的设问骨架，答案与设问完全不对应。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:22",
+      "last_seen_at": "2026-12-12 10:16:22"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_29052BFAA5",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏以「CD___Ⅰ和Ⅱ在某些性质上有所不同…」开头，是对映异构选择题的解析，答案栏是「。题组二」空壳，与硅烷沸点题设问不对应。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:29",
+      "last_seen_at": "2026-12-12 10:16:29"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_4011117875",
+      "subject": "化学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干栏是元素推断选择题的解析（以「D___W元素的原子…」开头），答案栏只有「易错」，本题设问（NH₃·H₂O 结构式）只在解析栏，题干不可读。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "化学",
+        "short_answer",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:37",
+      "last_seen_at": "2026-12-12 10:16:37"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_A1E6C56E00",
+      "subject": "数学",
+      "q_type": "fill_blank",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 SUSPECT_ANSWER 缺陷：review_flags=['SUSPECT_ANSWER', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案文本为「角形的一条边长为…，这条边上的高为…，则此三角形的面积为…」，缺「三」字；经 orig.txt / solution.txt 原文核对，源卷【答案】与【详解】均写作「角形」，属源卷固有缺字，按 §6.1 严禁改答案，故淘汰",
+      "corrected_snippet": "遵从标准：review_flags=['SUSPECT_ANSWER', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：SUSPECT_ANSWER。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "fill_blank",
+        "suspect_answer"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:42",
+      "last_seen_at": "2026-12-12 10:16:42"
+    },
+    {
+      "fingerprint": "FP_READABILITY_A9A8D4F418",
+      "subject": "数学",
+      "q_type": "fill_blank",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 TRUNCATED_TEXT 缺陷：review_flags=['TRUNCATED_TEXT', 'MATERIAL_STRUCTURE_ERROR']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干末问写作「{{IMG_002}}是的绝对值是______」，语序错乱（应为「{{IMG_002}}的绝对值是」）；经 orig.txt 核对源卷即如此，非解析引入，题干不可靠故淘汰",
+      "corrected_snippet": "遵从标准：review_flags=['TRUNCATED_TEXT', 'MATERIAL_STRUCTURE_ERROR']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：TRUNCATED_TEXT。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "fill_blank",
+        "truncated_text"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:48",
+      "last_seen_at": "2026-12-12 10:16:48"
+    },
+    {
+      "fingerprint": "FP_READABILITY_24BC50A4FC",
+      "subject": "数学",
+      "q_type": "calculation",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE 缺陷：review_flags=['ANSWER_INCOMPLETE', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "四问计算题，第 (2)(3)(4) 问答案字段写入的是「根据有理数的乘法分配律进行计算即可求解」等方法说明句，而非最终结果；最终结果只出现在解析区，学生端答案不可用",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_INCOMPLETE', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "calculation",
+        "answer_incomplete"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:16:55",
+      "last_seen_at": "2026-12-12 10:16:55"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_83610BBF03",
+      "subject": "数学",
+      "q_type": "short_answer",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 NOT_A_QUESTION 缺陷：review_flags=['NOT_A_QUESTION', 'ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干是讲义【学习目标】第 1 条陈述句「能运用二次函数分析和解决简单的实际问题…」，无设问无作答要求；答案与解析却是「变式1 矩形小花园」的内容，与题干不同源",
+      "corrected_snippet": "遵从标准：review_flags=['NOT_A_QUESTION', 'ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：NOT_A_QUESTION。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "short_answer",
+        "not_a_question"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:17:30",
+      "last_seen_at": "2026-12-12 10:17:31"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_4613A92516",
+      "subject": "数学",
+      "q_type": "fill_blank",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 NOT_A_QUESTION 缺陷：review_flags=['NOT_A_QUESTION', 'ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干是讲义【学习目标】第 2 条 + 【要点梳理】要点一全文（列二次函数解应用题的六个步骤），属知识讲解而非试题；答案与解析却是「变式2 三棱锥模型刷油漆」的内容",
+      "corrected_snippet": "遵从标准：review_flags=['NOT_A_QUESTION', 'ANSWER_MISALIGNED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：NOT_A_QUESTION。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "fill_blank",
+        "not_a_question"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:17:37",
+      "last_seen_at": "2026-12-12 10:17:37"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_609339CC1A",
+      "subject": "数学",
+      "q_type": "fill_blank",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER', 'ANSWER_INCOMPLETE']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干问「劣弧为圆周的 1/4、半径 12，求圆心角与弦长」（应 90°、12√2）；答案却是「∠AOM=∠BON，∴…」、解析为「C、D 是直径 AB 上两点，AC=BD，MC⊥AB，ND⊥AB」的证明，属解答题第 3 题的解析错挂到填空题第 3 题（两处题号同为 3）",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER', 'ANSWER_INCOMPLETE']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "fill_blank",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:17:50",
+      "last_seen_at": "2026-12-12 10:17:50"
+    },
+    {
+      "fingerprint": "FP_READABILITY_83A64247AE",
+      "subject": "数学",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE 缺陷：review_flags=['ANSWER_INCOMPLETE', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干两问；第 (2) 问答案字段仅剩「∠COD」三字，完整结论应为「弧AB=弧CD、AB=CD、∠AOB=∠COD」，解析虽完整但答案区对学生不可用，须补录后回写",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_INCOMPLETE', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "short_answer",
+        "answer_incomplete"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:17:56",
+      "last_seen_at": "2026-12-12 10:17:56"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_86C5CF2972",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为斐波那契分钱问题，解析却是「快马慢马」他题推导，答案 C 无依据",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:18:38",
+      "last_seen_at": "2026-12-12 10:18:38"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_CD2937A30F",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为衬衫进价问题，解析为「江水流量」他题推导，答案 D 无依据",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:18:46",
+      "last_seen_at": "2026-12-12 10:18:46"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_646B25DAAA",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为游泳池挖空问题，解析为「植树缺条件」他题推导，答案 D 无依据",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:18:53",
+      "last_seen_at": "2026-12-12 10:18:54"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_8D5D5F7B78",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为环山路工程问题，解析为「绫罗尺价」他题推导，答案 C 无依据",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED', 'SUSPECT_ANSWER']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:00",
+      "last_seen_at": "2026-12-12 10:19:00"
+    },
+    {
+      "fingerprint": "FP_LOGIC_RIGOR_87D3E772BD",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "LOGIC_RIGOR",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_MISALIGNED 缺陷：review_flags=['ANSWER_MISALIGNED', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干为《九章算术》快马慢马，解析为「路线A/B 速度」他题；题干「求规定时间设规定时间为x天」缺断句",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MISALIGNED', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_MISALIGNED。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "answer_misaligned"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:05",
+      "last_seen_at": "2026-12-12 10:19:05"
+    },
+    {
+      "fingerprint": "FP_READABILITY_44C29FECB5",
+      "subject": "数学",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "∠CAD=40° 计算正确，但题干在填空位后粘连第二张块级图（答案区解析图 image5），学生端在题干看到答案图形",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "short_answer",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:13",
+      "last_seen_at": "2026-12-12 10:19:13"
+    },
+    {
+      "fingerprint": "FP_READABILITY_D65E1C4C75",
+      "subject": "数学",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "B(7,3) 正确，但题干尾部粘连 3 张块级图（含答案区解析图 image9），题干被答案图污染",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "short_answer",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:21",
+      "last_seen_at": "2026-12-12 10:19:21"
+    },
+    {
+      "fingerprint": "FP_READABILITY_6B7F199E92",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案 B 正确，但题干尾部粘连答案区解析图 image14，题干被答案图污染",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:29",
+      "last_seen_at": "2026-12-12 10:19:29"
+    },
+    {
+      "fingerprint": "FP_READABILITY_AD3E92DE53",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案 C（4√3）经复算正确，但题干尾部粘连答案区解析图 image17，题干被答案图污染",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:37",
+      "last_seen_at": "2026-12-12 10:19:37"
+    },
+    {
+      "fingerprint": "FP_READABILITY_D596ADA7D5",
+      "subject": "数学",
+      "q_type": "fill_blank",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 MISSING_TABLE_OR_DIAGRAM 缺陷：review_flags=['MISSING_TABLE_OR_DIAGRAM']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干称「x 与 y 的部分对应值如下表」，但入库记录无 <table> 也无配图，学生端看不到表，不可作答",
+      "corrected_snippet": "遵从标准：review_flags=['MISSING_TABLE_OR_DIAGRAM']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：MISSING_TABLE_OR_DIAGRAM。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "fill_blank",
+        "missing_table_or_diagram"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:44",
+      "last_seen_at": "2026-12-12 10:19:44"
+    },
+    {
+      "fingerprint": "FP_READABILITY_8EF6EFF26C",
+      "subject": "数学",
+      "q_type": "fill_blank",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "x<−1 正确，但题干尾部粘连 3 张块级图（含答案区解析图 image7/image8），题干被答案图污染",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "fill_blank",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:51",
+      "last_seen_at": "2026-12-12 10:19:51"
+    },
+    {
+      "fingerprint": "FP_READABILITY_06CB12D459",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案 B 正确，但题干尾部粘连 3 张块级图（含答案区解析图），题干被答案图污染",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:19:57",
+      "last_seen_at": "2026-12-12 10:19:57"
+    },
+    {
+      "fingerprint": "FP_READABILITY_F82639C03C",
+      "subject": "数学",
+      "q_type": "single_choice",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案 D 正确，但题干尾部粘连 2 张块级图（含答案区解析图 image14），题干被答案图污染",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'FIG_MISATTACHED']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "single_choice",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:20:02",
+      "last_seen_at": "2026-12-12 10:20:02"
+    },
+    {
+      "fingerprint": "FP_READABILITY_D4C8413994",
+      "subject": "数学",
+      "q_type": "fill_blank",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 BOUNDARY_MIXING 缺陷：review_flags=['BOUNDARY_MIXING', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "题干尾部吞入第 15 题整段正文（「15．画出函数y=2x+6的图象…(1)(2)(3)」），题答边界混淆",
+      "corrected_snippet": "遵从标准：review_flags=['BOUNDARY_MIXING', 'TRUNCATED_TEXT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：BOUNDARY_MIXING。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "数学",
+        "fill_blank",
+        "boundary_mixing"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:20:08",
+      "last_seen_at": "2026-12-12 10:20:08"
+    },
+    {
+      "fingerprint": "FP_READABILITY_856A1528D8",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 见解析」，（2）全过程平均速度答案缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:04",
+      "last_seen_at": "2026-12-12 10:21:04"
+    },
+    {
+      "fingerprint": "FP_READABILITY_C6935DAA5C",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 0.8 m/s」，（2）A 到 C 平均速度 1 m/s 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:10",
+      "last_seen_at": "2026-12-12 10:21:10"
+    },
+    {
+      "fingerprint": "FP_READABILITY_040D47AD4B",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 12.5 m/s…」，（2）中间 2s 与全过程平均速度缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:16",
+      "last_seen_at": "2026-12-12 10:21:16"
+    },
+    {
+      "fingerprint": "FP_READABILITY_6F71F0B837",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 3 m/s」，（2）答案缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:22",
+      "last_seen_at": "2026-12-12 10:21:22"
+    },
+    {
+      "fingerprint": "FP_READABILITY_20F0CD7DED",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：3 小问，answer 仅「（1） 0.5 s」，（2）加速度与（3）斜面长度缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:27",
+      "last_seen_at": "2026-12-12 10:21:27"
+    },
+    {
+      "fingerprint": "FP_READABILITY_F1642799E8",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 两车会相撞」，（2）加速度 0.84 m/s² 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:33",
+      "last_seen_at": "2026-12-12 10:21:33"
+    },
+    {
+      "fingerprint": "FP_READABILITY_4834E464CC",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 160 m」，（2）41 s 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:39",
+      "last_seen_at": "2026-12-12 10:21:39"
+    },
+    {
+      "fingerprint": "FP_READABILITY_0E283F8930",
+      "subject": "物理",
+      "q_type": "experiment_essay",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：4 小问，answer 仅「（1） A」，（2）2.51（3）0.43（4）甲 全部缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "experiment_essay",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:45",
+      "last_seen_at": "2026-12-12 10:21:45"
+    },
+    {
+      "fingerprint": "FP_READABILITY_3CB36115DE",
+      "subject": "物理",
+      "q_type": "multiple_choice",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_VS_EXPL 缺陷：review_flags=['ANSWER_MULTI_CORRECT_IN_SINGLE']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "单选题答案为 D，但解析正文明确写出「选项B正确」——滑动摩擦力方向与压力垂直，B 项成立；本题按单选入库，学生端若选 B 会被判错，实际 B、D 均可成立，属源卷题设瑕疵（单选却有两个正确表述）。",
+      "corrected_snippet": "遵从标准：review_flags=['ANSWER_MULTI_CORRECT_IN_SINGLE']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_VS_EXPL。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "multiple_choice",
+        "answer_vs_expl"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:51",
+      "last_seen_at": "2026-12-12 10:21:51"
+    },
+    {
+      "fingerprint": "FP_READABILITY_5650A98362",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 200 N/m」，（2）0.4 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:21:57",
+      "last_seen_at": "2026-12-12 10:21:57"
+    },
+    {
+      "fingerprint": "FP_READABILITY_2259468A3C",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：3 小问，answer 仅（1），（2）（3）缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:02",
+      "last_seen_at": "2026-12-12 10:22:02"
+    },
+    {
+      "fingerprint": "FP_READABILITY_DB6CD1D108",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅（1），（2）缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:07",
+      "last_seen_at": "2026-12-12 10:22:07"
+    },
+    {
+      "fingerprint": "FP_READABILITY_702D301ECB",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅「（1） 25√2 N；5√2 N」，（2）G₂=10 N 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:13",
+      "last_seen_at": "2026-12-12 10:22:13"
+    },
+    {
+      "fingerprint": "FP_READABILITY_C01A904865",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：3 小问，answer 仅「（1） 10 N」，（2）8 N（3）7.5 N 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:19",
+      "last_seen_at": "2026-12-12 10:22:19"
+    },
+    {
+      "fingerprint": "FP_READABILITY_3F03F88114",
+      "subject": "物理",
+      "q_type": "experiment_essay",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：3 小问，answer 仅「（1） F」，（2）B（3）AD 缺失；且三组选项 A~D 全堆在题干末尾未分流。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "experiment_essay",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:25",
+      "last_seen_at": "2026-12-12 10:22:25"
+    },
+    {
+      "fingerprint": "FP_READABILITY_3B8CF21F90",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：2 小问，answer 仅（1），（2）3t 末距离缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:30",
+      "last_seen_at": "2026-12-12 10:22:31"
+    },
+    {
+      "fingerprint": "FP_READABILITY_276A91131B",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：3 小问，answer 仅「（1） 见解析」，（2）5 m/s（3）27.5 m 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:36",
+      "last_seen_at": "2026-12-12 10:22:36"
+    },
+    {
+      "fingerprint": "FP_READABILITY_ED8F4D9AFA",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：3 小问，answer 仅「（1） 4 m/s²」，（2）2.8 m/s（3）1.37 s 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:42",
+      "last_seen_at": "2026-12-12 10:22:42"
+    },
+    {
+      "fingerprint": "FP_READABILITY_DAF5DA5682",
+      "subject": "物理",
+      "q_type": "short_answer",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：4 小问，answer 仅「（1） 4 m/s²」，（2）（3）（4）缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "short_answer",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:47",
+      "last_seen_at": "2026-12-12 10:22:47"
+    },
+    {
+      "fingerprint": "FP_READABILITY_CFA2D685A4",
+      "subject": "物理",
+      "q_type": "experiment_essay",
+      "category": "READABILITY",
+      "negative_instruction": "【质检教师高压禁令】针对 ANSWER_INCOMPLETE_MULTI_SUB 缺陷：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题！严禁在生成中出现类似违规！",
+      "bad_snippet": "答案残缺：3 小问，answer 仅「（1） 0.60」，（2）0.67（3）0.09 缺失。解析正文中后续小问答案完整，但未进入 answer 字段，学生端只能核对第 1 问，需上游补全后重入。",
+      "corrected_snippet": "遵从标准：review_flags=['ANS_SUBCOUNT']; 若脚本可无副作用修复请修脚本升级技能，否则淘汰该题",
+      "reflection_notes": "抽检查获硬伤，根因：ANSWER_INCOMPLETE_MULTI_SUB。通过专业质检教师审计自愈触发。",
+      "match_keywords": [
+        "物理",
+        "experiment_essay",
+        "answer_incomplete_multi_sub"
+      ],
+      "activation_count": 1,
+      "created_at": "2026-12-12 10:22:53",
+      "last_seen_at": "2026-12-12 10:22:53"
     }
   ],
   "dedup_20261108": "按 (bad_snippet, category) 合并同缺陷重复规则；dry-run 轮次写入的重复项被收敛，来源无法确证的独立规则予以保留并在验收报告标注"
