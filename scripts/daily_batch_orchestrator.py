@@ -34,7 +34,20 @@ import argparse
 import subprocess
 from datetime import datetime, timedelta
 
-__version__ = "2.0.4"   # 2026-12-09：R39 版式变体标记扩至「试题版/试卷版/学生版」+ 新增「试题版自配对」候选拦截；R36 A3/A4 去重保持
+__version__ = "2.0.5"   # 2026-12-12：state 读写新增 Windows 共享冲突重试（根治数学7 Prepare 被 PermissionError(13) 整段击穿）
+#   修复记录（R40，现象/根因/修法/影响面）：
+#   现象：批次 20261212 数学7 Prepare 直接 rc=9 status=FAILED，日志仅一行
+#         `[数学7] !! unhandled exception: PermissionError(13, '拒绝访问。')`，无任何卷级日志，
+#         该段当批 0 卷产出（数学9/数学8 均正常 AWAITING_AGENT_QC）。
+#   根因：同一批次日多个学科（物理/语文/化学/数学）的编排器进程并发运行，共享同一份
+#         `state/daily_batch_<batch>.json`。`load_state()` / `_save()` 虽然用 `os.mkdir` 做了
+#         批内互斥，但锁只覆盖**本学科**进程；跨学科进程之间仍会同时读写同一 state 文件。
+#         Windows 上 `os.replace(tmp, p)` 目标文件被另一进程正打开（读或替换）时，会抛
+#         PermissionError(13)，旧实现对 OSError 零容忍 —— 一次共享冲突已足以把整段打成 FAILED。
+#   修法：新增 `_read_json_retry()` / `_atomic_write_json()`，对「目标被占用」类瞬时
+#         冲突做有界退避重试（最多 40 次 / 约 4s，命中即返回），重试耗尽后原样抛出，
+#         绝不吞异常、不改任何状态语义；`load_state()` 与 `_save()` 改走这两个入口。
+#   影响面：仅新增瞬时冲突重试；state 结构与写盘时机不变，失败仍如实抛错。
 #   修复记录（R39，现象/根因/修法/影响面）：
 #   现象：批次 20261209 语文9 选中 CH326/CH329，两卷 17 题题干与已归档 CH021/CH022/CH176/CH250/CH178 逐条同源
 #         （9/9 与 6/8 重合），且答案全落「见详细解答 / 参考解答见第N题解析」占位；全量 AI 质检 17 题按
@@ -187,22 +200,62 @@ def _segment_unlock(lp):
         pass
 
 
+def _read_json_retry(path, retries=40, delay=0.1):
+    """读取 JSON，对 Windows 瞬时共享冲突（PermissionError/OSError）做有界退避重试。
+
+    2026-12-12 v2.0.5（R40）：多学科并发共用同一 state 文件；Windows 上目标文件被
+    另一进程短暂打开时 `open(..., 'r')` 会抛 PermissionError(13)，旧实现零重试直接把
+    整段打成 FAILED（批次 20261212 数学7 实证）。重试耗尽后原样抛出，绝不吞异常。
+    """
+    last = None
+    for i in range(retries):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except (PermissionError, OSError) as ex:
+            last = ex
+            time.sleep(delay)
+    raise last if last else OSError("read failed: %s" % path)
+
+
+def _atomic_write_json(path, obj, retries=40, delay=0.1):
+    """原子写入 JSON（tmp + os.replace），对 Windows 瞬时共享冲突做有界退避重试。
+
+    2026-12-12 v2.0.5（R40）：`os.replace(tmp, p)` 在目标被另一进程打开时抛
+    PermissionError(13)。改为「写 tmp 重试 + replace 重试」，每次换独立 tmp 名避免
+    残留半成品覆盖；重试耗尽后原样抛出。
+    """
+    last = None
+    for i in range(retries):
+        tmp = "%s.%d.tmp" % (path, os.getpid())
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(obj, f, ensure_ascii=False, indent=2)
+            os.replace(tmp, path)
+            return
+        except (PermissionError, OSError) as ex:
+            last = ex
+            try:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
+            except OSError:
+                pass
+            time.sleep(delay)
+    raise last if last else OSError("write failed: %s" % path)
+
+
 def load_state(batch, write=False):
     os.makedirs(STATE_DIR, exist_ok=True)
     lp = _lock(batch)
     try:
         p = state_path(batch)
         if os.path.exists(p):
-            with open(p, "r", encoding="utf-8") as f:
-                st = json.load(f)
+            st = _read_json_retry(p)
         else:
             st = default_state(batch)
         if write:
             st["updated_at"] = now().isoformat(timespec="seconds")
-            tmp = p + ".tmp"
-            with open(tmp, "w", encoding="utf-8") as f:
-                json.dump(st, f, ensure_ascii=False, indent=2)
-            os.replace(tmp, p)
+            _atomic_write_json(p, st)
         return st
     finally:
         if lp:
@@ -216,11 +269,7 @@ def _save(batch, st):
     lp = _lock(batch)
     try:
         st["updated_at"] = now().isoformat(timespec="seconds")
-        p = state_path(batch)
-        tmp = p + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(st, f, ensure_ascii=False, indent=2)
-        os.replace(tmp, p)
+        _atomic_write_json(state_path(batch), st)
     finally:
         if lp:
             try:
