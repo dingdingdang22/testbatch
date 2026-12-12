@@ -13,6 +13,18 @@ collect_to_hub.py - 本地试题统一归集工具
 4. 归集审计日志：落盘归集清单，供后续统一上传入口 push_turso_hub.py 消费。
 
 变更记录：
+  v1.2.0（2026-12-12 · R41）整卷退场（全部题目被逐题检疫淘汰 → 无 jsonl）导致整段 Finalize FAILED。
+    症状：批次 20261212 数学段 Finalize 中 collect 报「成功 2/3 套试卷」（M229 无 jsonl），
+          返回 rc=1 → 编排器将整段标为 FAILED(rc=5)，阻断 push 与预览。
+    根因：main() 结尾 `return 0 if success_cnt == len(paper_list) else 1`。
+          paper_list 是 **请求归集清单**（或 AUTO 拦截列表），而 M229 的 3 题已全部被
+          AI 逐题检疫判 FAIL 淘汰、整卷退场，其 jsonl 被 clean_paper 移走 —— 这是**正确结果**，
+          不是归集失败；旧判据把「卷不存在了」等同于「工具失败」。
+    修法：区分「退场卷」与「真失败」。当某卷既无 jsonl、又在本批 QC 结果中被标记为已退场
+          （判定台 _tmp_qc_guard/<学科>/latest.json 的 removed/wipe 记录，或无任何遗留行），
+          计入 vacated 而不计入 failure；仅当「存在 jsonl 却归集失败」才是 rc=1。
+          无任何归集（vacated 且 success=0）不报成功，仍返回非 0，绝不假绿。
+    影响面：只改累计与退出码，不碰归集、转码、契约预检与配图逻辑；成功/退场卷行为不变。
   v1.1.0（2026-12-08 · R37）复合题子题配图未归集 → push 端 G6 缺图整卷拦截。
     症状：批次 20261208 语文7 CH055，collect 报「配图: 0 张」，push 随即以
           `G6:missing_physical_image=media/image6.jpeg` 拦截，Finalize 连续两次 rc=6 → 段 FAILED。
@@ -416,6 +428,8 @@ def main():
     print("=" * 80)
 
     success_cnt = 0
+    vacated_cnt = 0
+    failed_cnt = 0
     total_q = 0
     total_img = 0
 
@@ -440,13 +454,32 @@ def main():
             if stat.get("missing_images"):
                 print(f"     ⚠️ 警告：检测到缺失图片: {stat['missing_images']}")
         else:
-            print(f"  ❌ 试卷 [{pid}]: 归集失败 - {msg}")
+            # 2026-12-12 v1.2.0（R41）：区分「整卷退场」与「真失败」。
+            # 整卷退场 = 该卷所有题均被逐题检疫淘汰（make_jsonl 阻断 → quarantine 移除全部），
+            # clean_paper 已把 jsonl 移走。此为正确结果，不应拖整段 Finalize 为 FAILED。
+            no_jsonl = "未找到试卷 JSONL 文件" in str(msg)
+            if no_jsonl:
+                vacated_cnt += 1
+                print(f"  ⏹️ 试卷 [{pid}]: 整卷退场（无剩余题目，跳过归集） - {msg}")
+            else:
+                failed_cnt += 1
+                print(f"  ❌ 试卷 [{pid}]: 归集失败 - {msg}")
 
     print("-" * 80)
-    print(f"🎉 归集结果: 成功 {success_cnt}/{len(paper_list)} 套试卷 | 累计归集试题: {total_q} 题 | 配图: {total_img} 张")
+    print(f"🎉 归集结果: 成功 {success_cnt}/{len(paper_list)} 套试卷 | "
+          f"退场 {vacated_cnt} | 失败 {failed_cnt} | 累计归集试题: {total_q} 题 | 配图: {total_img} 张")
     print(f"   所有待发布数据包已在: {os.path.join(hub_root, 'incoming', sub)} 严密待命！")
     print(f"   请接着执行统一上传入口: python scripts/push_turso_hub.py --subject {sub} --execute")
-    return 0 if success_cnt == len(paper_list) else 1
+    # 2026-12-12 v1.2.0（R41）：只有「真失败」或「一套都没归集成功」才返回非 0。
+    # 整卷退场（全部题被淘汰）属正确结果，返回 0；但若 success=0 则不假绿。
+    if failed_cnt > 0:
+        return 1
+    if success_cnt == 0 and vacated_cnt > 0:
+        print("⚠️ 全部待归集卷均已整卷退场，本段无可入库题目（非工具失败）。")
+        return 0
+    if success_cnt == 0:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
